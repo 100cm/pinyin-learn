@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Activity, Results } from '../components/Activity'
 import { QuestionRun } from '../components/QuestionRun'
+import { Icon, Pic } from '../components/art'
 import { Btn, Page, Speaker } from '../components/ui'
 import { TIPS, stationOf } from '../data/stations'
 import { DRILLS, DRILL_MAP, drillQuestions, type Drill as DrillMeta, type Question } from '../lib/questions'
@@ -8,15 +9,24 @@ import { makeRng } from '../lib/rng'
 import { go } from '../lib/router'
 import { gameStars } from '../lib/score'
 import type { SessionResult } from '../lib/session'
+import { sfx } from '../lib/sfx'
 import { act, useProfile } from '../store/game'
 import { applyDrill } from '../store/logic'
 import { isPassed, reachStation } from '../store/selectors'
 import type { Profile } from '../store/types'
 import { toast } from '../store/ui'
+import { RESULT_HEADS } from '../voice/lines'
 
 const DRILL_LENGTH = 10
 
 const drillOpen = (p: Profile, d: DrillMeta) => p.settings.unlockAll || isPassed(p, d.after)
+
+/** Restart the "still locked" wiggle, even on repeated taps. */
+function nope(el: HTMLElement) {
+  el.classList.remove('nope')
+  el.getBoundingClientRect()
+  el.classList.add('nope')
+}
 
 export function Camp() {
   const p = useProfile()
@@ -32,17 +42,40 @@ export function Camp() {
               key={d.id}
               type="button"
               className={open ? 'drill-card card' : 'drill-card card locked'}
-              onClick={() => (open ? go(`/camp/${d.id}`) : toast(`通过第 ${d.after} 站「${stationOf(d.after).name}」就能解锁`, '🔒'))}
+              data-sfx={open ? 'nav' : undefined}
+              onClick={(e) => {
+                if (open) return go(`/camp/${d.id}`)
+                sfx('bonk')
+                nope(e.currentTarget)
+                toast(`通过第 ${d.after} 站「${stationOf(d.after).name}」就能解锁`, '🔒')
+              }}
             >
-              <span className="emoji drill-emoji">{open ? d.emoji : '🔒'}</span>
+              <span className="drill-emoji">
+                <Pic e={d.emoji} />
+                {!open && (
+                  <span className="drill-lock">
+                    <Icon name="lock-simple-fill" />
+                  </span>
+                )}
+              </span>
               <strong>{d.name}</strong>
               <span className="small muted">{d.desc}</span>
               {best !== undefined ? (
-                <span className={best >= 100 ? 'chip ok' : 'chip'}>{best >= 100 ? '💯 全对过' : `最好 ${best}%`}</span>
+                best >= 100 ? (
+                  <span className="chip ok">
+                    <Pic e="💯" /> 全对过
+                  </span>
+                ) : (
+                  <span className="chip">最好 {best}%</span>
+                )
               ) : open ? (
-                <span className="chip new">🆕 去挑战</span>
+                <span className="chip new">
+                  <Icon name="sparkle-fill" /> 去挑战
+                </span>
               ) : (
-                <span className="chip">第 {d.after} 站后开放</span>
+                <span className="chip">
+                  <Icon name="lock-simple-fill" /> 第 {d.after} 站后开放
+                </span>
               )}
             </button>
           )
@@ -95,7 +128,7 @@ export function Drill({ id }: { id: string }) {
           stars={res.stars}
           coins={res.coins}
           xp={res.xp}
-          title={res.pct >= 100 ? '全对！特训成功！' : undefined}
+          title={res.pct >= 100 ? RESULT_HEADS.drillPerfect : undefined}
           text={`第一次就答对 ${res.right}/${res.total} 题（${res.pct}%）。`}
           missed={res.missed}
           onAgain={start}
@@ -112,7 +145,9 @@ export function Drill({ id }: { id: string }) {
         <Activity title={d.name} emoji={d.emoji} confirmExit={false} onExit={back}>
           <div className="card center-text">
             <p>这个特训的题目还没准备好，先去学习新的拼音吧！</p>
-            <Btn onClick={back}>返回特训营</Btn>
+            <Btn sound="back" onClick={back}>
+              返回特训营
+            </Btn>
           </div>
         </Activity>
       )
@@ -123,13 +158,13 @@ export function Drill({ id }: { id: string }) {
   return (
     <Activity title={d.name} emoji={d.emoji} confirmExit={false} onExit={back}>
       <div className="drill-intro card">
-        <div className="emoji big">{d.emoji}</div>
+        <Pic e={d.emoji} className="m-big-pic drill-intro-pic" />
         <h2>{d.name}</h2>
         <p className="muted">{d.desc}</p>
         {tip && (
           <div className="tip-box">
             <h3>
-              {tip.emoji} {tip.title}
+              <Pic e={tip.emoji} className="m-h-pic" /> {tip.title}
             </h3>
             <ul className="tip-lines">
               {tip.lines.map((line) => (
@@ -140,7 +175,7 @@ export function Drill({ id }: { id: string }) {
           </div>
         )}
         <Btn color="#ff6900" size="lg" sound="whoosh" onClick={start}>
-          🎯 开始特训（{DRILL_LENGTH} 题）
+          <Pic e="🎯" className="m-pic-lg" /> 开始特训（{DRILL_LENGTH} 题）
         </Btn>
       </div>
     </Activity>

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Activity, Results } from '../components/Activity'
 import { QuestionRun } from '../components/QuestionRun'
+import { Icon, Pic } from '../components/art'
 import { Btn } from '../components/ui'
 import { PASS_RATIO, QUIZ_LENGTH, STATION_COUNT, stationOf } from '../data/stations'
 import { speak } from '../lib/audio'
@@ -12,6 +13,7 @@ import { PetArt } from '../pet/PetArt'
 import { act, useProfile } from '../store/game'
 import { applyQuiz } from '../store/logic'
 import { petFeeling, petInfo, petNow, quizUnlocked, station } from '../store/selectors'
+import { RESULT_HEADS, quizIntroSay } from '../voice/lines'
 
 interface QuizResult {
   stars: number
@@ -30,22 +32,28 @@ function QuizIntro({ n, total, onStart }: { n: number; total: number; onStart: (
   const pet = petNow(p.pet)
   const need = Math.ceil(total * PASS_RATIO)
   useEffect(() => {
-    const t = setTimeout(() => void speak(`${s.name}站闯关考试！一共${total}道题，每道题只能选一次。答对${need}道就能过关。加油！`), 300)
+    const t = setTimeout(() => void speak(quizIntroSay(s, total, need)), 300)
     return () => clearTimeout(t)
-  }, [s.name, total, need])
+  }, [s, total, need])
   return (
     <div className="quiz-intro card">
-      <div className="emoji big">{s.emoji}</div>
+      <div className="emoji big quiz-hero">
+        <Pic e={s.emoji} />
+      </div>
       <h2>{s.name}站 · 闯关考试</h2>
       <ul className="rules">
         <li>
-          📝 一共 <b>{total}</b> 道题
+          <Pic e="📝" /> 一共 <b>{total}</b> 道题
         </li>
-        <li>☝️ 每道题只能选一次，想好了再点</li>
         <li>
-          🎯 答对 <b>{need}</b> 道就能过关
+          <Pic e="☝️" /> 每道题只能选一次，想好了再点
         </li>
-        <li>⭐ 答对得越多，星星越多</li>
+        <li>
+          <Pic e="🎯" /> 答对 <b>{need}</b> 道就能过关
+        </li>
+        <li>
+          <Pic e="⭐" /> 答对得越多，星星越多
+        </li>
       </ul>
       {prog.quizTries > 0 && (
         <p className="muted small">
@@ -57,7 +65,8 @@ function QuizIntro({ n, total, onStart }: { n: number; total: number; onStart: (
         <span className="bubble">加油！我相信你！</span>
       </div>
       <Btn color="#e4002b" size="lg" sound="whoosh" onClick={onStart}>
-        🏁 开始闯关！
+        <Icon name="flag-checkered-fill" />
+        开始闯关！
       </Btn>
     </div>
   )
@@ -104,13 +113,14 @@ export function Quiz({ n }: { n: number }) {
           stars={res.stars}
           coins={res.coins}
           xp={res.xp}
-          title={passed ? (res.firstPass ? '过关啦！' : undefined) : '差一点点！'}
+          title={passed ? (res.firstPass ? RESULT_HEADS.passed : undefined) : RESULT_HEADS.almost}
           text={text}
           missed={res.missed}
           onAgain={start}
           onBack={back}
           onNext={passed ? () => go(last ? '/certificate' : `/station/${n + 1}`) : undefined}
-          nextLabel={last ? '📜 毕业证书' : '下一站 ➜'}
+          nextLabel={last ? '毕业证书' : '下一站'}
+          nextEmoji={last ? '📜' : stationOf(n + 1).emoji}
         />
       </Activity>
     )

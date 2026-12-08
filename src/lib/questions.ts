@@ -35,7 +35,7 @@ import {
 } from './items'
 import { baseOf, composeBase, decompose, makeId, markTone, TONE_NAMES, toneOf, type Tone } from './pinyin'
 import { pick, shuffle, type Rng } from './rng'
-import { sentenceSay, zonesText } from './text'
+import { letterWordSay, sentenceSay, zonesText } from './text'
 import type { Card } from './srs'
 
 export type QKind =
@@ -295,7 +295,7 @@ export function qLetterPic(letterId: string, ctx: Ctx): Question | null {
       options: [l, ...ds].map((x) => ({ key: x.id, emoji: x.emoji, sub: x.word })),
       answer: l.id,
       keys: [`L:${l.id}`],
-      after: `[${l.id}]，${l.word}`,
+      after: `[${l.id}] ${letterWordSay(l)}`,
     },
     ctx.rng,
   )

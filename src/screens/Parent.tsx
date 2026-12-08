@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { ParentGateBody } from '../components/ParentGate'
+import { Icon, Pic } from '../components/art'
 import { Bar, Btn, Modal, Page, Speaker, Stars, Tabs } from '../components/ui'
+import { INTRO_IDS } from '../data/intro'
 import { LETTERS } from '../data/letters'
 import { SPECIES_MAP } from '../data/pets'
 import { STATIONS, STATION_COUNT } from '../data/stations'
@@ -10,7 +12,7 @@ import { go } from '../lib/router'
 import { MAX_BOX, tierOf, weakItems } from '../lib/srs'
 import { dateText, pad2 } from '../lib/text'
 import { MAX_PROFILES, useGame } from '../store/game'
-import { exportBackup, grantTime, makeFx, mergeBackup, parseBackup } from '../store/logic'
+import { exportBackup, grantTime, makeFx, mergeBackup, parseBackup, resetSeen } from '../store/logic'
 import { cardStats, minutesToday, passedCount, recentAccuracy, reviewDue, today } from '../store/selectors'
 import type { Profile, RootData, Settings } from '../store/types'
 import { toast, useUi } from '../store/ui'
@@ -54,16 +56,51 @@ function ParentCenter() {
     go(data.currentId ? '/map' : '/profiles')
   }
 
-  const tabs: { id: Tab; label: string }[] = [
+  const tabs: { id: Tab; label: ReactNode }[] = [
     ...(view
       ? [
-          { id: 'report' as const, label: '📊 学习报告' },
-          { id: 'settings' as const, label: '⚙️ 设置' },
+          {
+            id: 'report' as const,
+            label: (
+              <>
+                <Icon name="chart-bar-fill" className="tab-ico" /> 学习报告
+              </>
+            ),
+          },
+          {
+            id: 'settings' as const,
+            label: (
+              <>
+                <Icon name="gear-six-fill" className="tab-ico" /> 设置
+              </>
+            ),
+          },
         ]
       : []),
-    { id: 'kids', label: '👧 孩子' },
-    { id: 'backup', label: '💾 备份' },
-    { id: 'guide', label: '📖 学习方法' },
+    {
+      id: 'kids',
+      label: (
+        <>
+          <Icon name="users-three-fill" className="tab-ico" /> 孩子
+        </>
+      ),
+    },
+    {
+      id: 'backup',
+      label: (
+        <>
+          <Icon name="floppy-disk-fill" className="tab-ico" /> 备份
+        </>
+      ),
+    },
+    {
+      id: 'guide',
+      label: (
+        <>
+          <Icon name="book-open-text-fill" className="tab-ico" /> 学习方法
+        </>
+      ),
+    },
   ]
   const active = tabs.some((t) => t.id === tab) ? tab : 'kids'
 
@@ -72,8 +109,8 @@ function ParentCenter() {
       title="家长中心"
       emoji="👨‍👩‍👧"
       actions={
-        <Btn size="sm" color="#666" onClick={lock}>
-          🔒 锁定
+        <Btn size="sm" color="#666" sound="close" onClick={lock}>
+          <Icon name="lock-simple-fill" /> 锁定
         </Btn>
       }
     >
@@ -82,8 +119,16 @@ function ParentCenter() {
           {data.order.map((id) => {
             const k = data.profiles[id]
             return (
-              <button key={id} type="button" role="radio" aria-checked={id === view.id} className={id === view.id ? 'chip on' : 'chip'} onClick={() => setViewId(id)}>
-                <span className="emoji">{k.avatar}</span> {k.name}
+              <button
+                key={id}
+                type="button"
+                role="radio"
+                aria-checked={id === view.id}
+                className={id === view.id ? 'chip on' : 'chip'}
+                data-sfx="select"
+                onClick={() => setViewId(id)}
+              >
+                <Pic e={k.avatar} /> {k.name}
               </button>
             )
           })}
@@ -136,7 +181,10 @@ function advice(p: Profile, weak: string[]): string[] {
   const out: string[] = []
   const due = reviewDue(p)
   const acc = recentAccuracy(p, 7)
-  if (!p.stats.answers) return ['还没有开始学习。陪孩子从第 1 站「人民广场」出发吧！']
+  const introLeft = INTRO_IDS.some((id) => !p.intro.includes(id))
+  if (!p.stats.answers)
+    return [introLeft ? '还没有开始学习。零基础的孩子可以先学线路图最上面的「认识拼音」入门课，再从第 1 站「人民广场」出发。' : '还没有开始学习。陪孩子从第 1 站「人民广场」出发吧！']
+  if (introLeft && passedCount(p) < 2) out.push('零基础的孩子建议先学完线路图最上面的「认识拼音」入门课：拼音是什么、声母和韵母、四个声调、四线三格和拼读。')
   if (due > 0) out.push(`今天有 ${due} 张卡片到了复习时间，建议先做「每日复习」（约 3–5 分钟）。`)
   const drills = DRILLS.filter((d) => weak.some((k) => DRILL_KEYS[d.id].test(k)))
   if (drills.length) out.push(`容易混淆的内容可以去「特训营」专项练习：${drills.map((d) => d.name).join('、')}。`)
@@ -169,24 +217,40 @@ function Report({ p }: { p: Profile }) {
   })
   const maxMin = Math.max(20, ...week.map((d) => d.min))
   const tried = STATIONS.filter((s) => p.stations[s.n]?.quizTries)
+  const introDone = INTRO_IDS.filter((id) => p.intro.includes(id)).length
 
   return (
     <>
       <section className="card">
-        <h2>
-          {p.avatar} {p.name} 的学习概况
+        <h2 className="report-head">
+          <Pic e={p.avatar} className="report-avatar" /> {p.name} 的学习概况
         </h2>
         <div className="stat-tiles">
-          <Tile emoji="🚇" value={`${passedCount(p)}/${STATION_COUNT}`} label="已通过站点" />
-          <Tile emoji="🔤" value={`${letterStrong}/${LETTERS.length}`} label="字母已记牢（银卡以上）" />
-          <Tile emoji="🎯" value={acc7 === null ? '—' : pct(acc7)} label="近 7 天正确率" />
-          <Tile emoji="📅" value={`${p.stats.daysActive} 天`} label={`学习天数（连续 ${p.streak.count} 天）`} />
-          <Tile emoji="⏱️" value={`${Math.round(minutesToday(p))} 分钟`} label={p.settings.dailyLimit ? `今天（上限 ${p.settings.dailyLimit} 分钟）` : '今天'} />
-          <Tile emoji="🃏" value={`${cards.collected}/${cards.total}`} label={`卡片（🥇${cards.gold}）`} />
+          <StatTile pic="🚇" value={`${passedCount(p)}/${STATION_COUNT}`} label="已通过站点" />
+          <StatTile pic="🔤" value={`${letterStrong}/${LETTERS.length}`} label="字母已记牢（银卡以上）" />
+          <StatTile pic="🎯" value={acc7 === null ? '—' : pct(acc7)} label="近 7 天正确率" />
+          <StatTile pic="📅" value={`${p.stats.daysActive} 天`} label={`学习天数（连续 ${p.streak.count} 天）`} />
+          <StatTile pic="⏱️" value={`${Math.round(minutesToday(p))} 分钟`} label={p.settings.dailyLimit ? `今天（上限 ${p.settings.dailyLimit} 分钟）` : '今天'} />
+          <StatTile pic="🃏" value={`${cards.collected}/${cards.total}`} label={`卡片（金卡 ${cards.gold} 张）`} />
+        </div>
+        <div className={introDone >= INTRO_IDS.length ? 'intro-progress done' : 'intro-progress'}>
+          <Pic e="🌱" className="intro-progress-pic" />
+          <div className="grow">
+            <strong>
+              入门课 {introDone}/{INTRO_IDS.length}
+            </strong>
+            <span className="small muted">
+              {introDone >= INTRO_IDS.length ? '「认识拼音」已经全部学完。' : '「认识拼音」在线路图最上面，零基础的孩子建议先学。'}
+            </span>
+            <Bar value={introDone} max={INTRO_IDS.length} color="#2fb85a" label="入门课进度" />
+          </div>
         </div>
         <ul className="advice">
           {advice(p, weak).map((a) => (
-            <li key={a}>💡 {a}</li>
+            <li key={a}>
+              <Pic e="💡" className="advice-pic" />
+              <span>{a}</span>
+            </li>
           ))}
         </ul>
       </section>
@@ -249,7 +313,7 @@ function Report({ p }: { p: Profile }) {
               const c = p.srs[k]
               return (
                 <div key={k} className="weak-item">
-                  <span className="emoji">{keyEmoji(k) || '🔤'}</span>
+                  <Pic e={keyEmoji(k) || '🔤'} className="weak-pic" />
                   <span className="py">{keyText(k)}</span>
                   <span className="small muted">错 {c.wrong} 次</span>
                   <Speaker say={keySay(k)} size="sm" />
@@ -298,7 +362,7 @@ function Report({ p }: { p: Profile }) {
             const best = p.stats.drills[d.id]
             return (
               <span key={d.id} className={best === undefined ? 'chip' : best >= 100 ? 'chip ok' : 'chip'}>
-                {d.emoji} {d.name}：{best === undefined ? '未练习' : `${best}%`}
+                <Pic e={d.emoji} /> {d.name}：{best === undefined ? '未练习' : `${best}%`}
               </span>
             )
           })}
@@ -308,10 +372,10 @@ function Report({ p }: { p: Profile }) {
   )
 }
 
-function Tile({ emoji, value, label }: { emoji: string; value: string; label: string }) {
+function StatTile({ pic, value, label }: { pic: string; value: string; label: string }) {
   return (
-    <div className="tile">
-      <span className="emoji">{emoji}</span>
+    <div className="stat-tile">
+      <Pic e={pic} className="stat-pic" />
       <strong>{value}</strong>
       <span className="small muted">{label}</span>
     </div>
@@ -432,18 +496,7 @@ function SettingsPanel({ p }: { p: Profile }) {
 
       <section className="card">
         <h3>声音</h3>
-        <Toggle label="朗读题目和提示" desc="用设备的中文语音读出题目要求。拼音读音都是真人录音，不受影响。" value={s.tts} onChange={(v) => set('tts', v)} />
-        <Choice
-          label="朗读速度"
-          value={s.rate}
-          options={[
-            [0.7, '很慢'],
-            [0.8, '慢'],
-            [0.9, '标准'],
-            [1, '快'],
-          ]}
-          onChange={(v) => set('rate', v)}
-        />
+        <Toggle label="朗读题目和提示" desc="用配音老师的声音读出题目要求和提示。拼音读音都是真人录音，不受影响。" value={s.tts} onChange={(v) => set('tts', v)} />
         <Toggle label="音效" value={s.sfx} onChange={(v) => set('sfx', v)} />
         <Toggle label="背景音乐" value={s.music} onChange={(v) => set('music', v)} />
       </section>
@@ -456,6 +509,22 @@ function SettingsPanel({ p }: { p: Profile }) {
           value={s.unlockAll}
           onChange={(v) => set('unlockAll', v)}
         />
+        <div className="set-row">
+          <span className="set-text">
+            <strong>新手引导</strong>
+            <span className="small muted">第一次打开各个页面时的引导和玩法说明，可以让孩子再看一遍。</span>
+          </span>
+          <Btn
+            size="sm"
+            color="#7c5cff"
+            onClick={() => {
+              edit((pp) => resetSeen(pp))
+              toast('新手引导会重新出现')
+            }}
+          >
+            <Icon name="arrow-counter-clockwise-bold" /> 重新播放新手引导
+          </Btn>
+        </div>
       </section>
     </>
   )
@@ -476,7 +545,7 @@ function Kids({ data }: { data: RootData }) {
           const current = id === data.currentId
           return (
             <div key={id} className="kid-row">
-              <span className="emoji big">{k.avatar}</span>
+              <Pic e={k.avatar} className="kid-pic" />
               <div className="grow">
                 <strong>{k.name}</strong>
                 {current && <span className="chip ok">正在用</span>}
@@ -487,6 +556,7 @@ function Kids({ data }: { data: RootData }) {
               {!current && (
                 <Btn
                   size="sm"
+                  sound="select"
                   onClick={() => {
                     selectProfile(id)
                     toast(`现在是 ${k.name} 在学习`, k.avatar)
@@ -503,19 +573,19 @@ function Kids({ data }: { data: RootData }) {
         })}
       </div>
       {data.order.length < MAX_PROFILES ? (
-        <Btn color="#2fb85a" onClick={() => go('/new')}>
-          ➕ 添加孩子
+        <Btn color="#2fb85a" sound="nav" onClick={() => go('/new')}>
+          <Icon name="user-plus-bold" /> 添加孩子
         </Btn>
       ) : (
         <p className="small muted">最多可以有 {MAX_PROFILES} 个孩子。</p>
       )}
       {del && (
         <Modal onClose={() => setDel(null)}>
-          <div className="emoji big">⚠️</div>
+          <Pic e="⚠️" className="m-big-pic" />
           <h2>删除 {del.name} 的全部记录？</h2>
           <p>学习进度、卡片、宠物和金币都会被删除，无法恢复。建议先在「备份」里导出一份。</p>
           <div className="row center">
-            <Btn color="#888" onClick={() => setDel(null)}>
+            <Btn color="#888" sound="close" onClick={() => setDel(null)}>
               取消
             </Btn>
             <Btn
@@ -588,7 +658,7 @@ function Backup() {
           <span className="small muted">把所有孩子的记录保存成一个文件。</span>
         </span>
         <Btn color="#0094d8" onClick={exportNow}>
-          💾 导出
+          <Icon name="download-simple-bold" /> 导出
         </Btn>
       </div>
       <div className="set-row">
@@ -596,18 +666,27 @@ function Backup() {
           <strong>恢复备份</strong>
           <span className="small muted">选择之前导出的文件，可以在另一台设备上继续学习。</span>
         </span>
-        <Btn color="#ff9d2e" onClick={() => file.current?.click()}>
-          📂 选择文件
+        <Btn color="#ff9d2e" sound="open" onClick={() => file.current?.click()}>
+          <Icon name="folder-open-fill" /> 选择文件
         </Btn>
         <input ref={file} type="file" accept="application/json,.json" hidden onChange={(e) => void pickFile(e.target.files?.[0])} />
       </div>
-      {error && <p className="error">⚠️ {error}</p>}
+      {error && (
+        <p className="error">
+          <Icon name="warning-fill" /> {error}
+        </p>
+      )}
       {incoming && (
         <Modal onClose={() => setIncoming(null)}>
           <h2>恢复备份</h2>
-          <p>
+          <p className="backup-kids">
             备份里有：
-            {incoming.order.map((id) => `${incoming.profiles[id].avatar}${incoming.profiles[id].name}`).join('、')}
+            {incoming.order.map((id, i) => (
+              <span key={id}>
+                {i > 0 && '、'}
+                <Pic e={incoming.profiles[id].avatar} /> {incoming.profiles[id].name}
+              </span>
+            ))}
           </p>
           <p className="small muted">「合并」会保留这台设备上其他孩子的记录（同一个孩子以备份为准）；「全部替换」会清掉这台设备上现有的记录。</p>
           <div className="row center wrap">
@@ -617,7 +696,7 @@ function Backup() {
             <Btn color="#ff5c5c" onClick={() => apply('replace')}>
               全部替换
             </Btn>
-            <Btn color="#888" onClick={() => setIncoming(null)}>
+            <Btn color="#888" sound="close" onClick={() => setIncoming(null)}>
               取消
             </Btn>
           </div>
@@ -633,7 +712,7 @@ function G({ emoji, title, children }: { emoji: string; title: string; children:
   return (
     <section className="card guide">
       <h3>
-        <span className="emoji">{emoji}</span> {title}
+        <Pic e={emoji} className="guide-pic" /> {title}
       </h3>
       {children}
     </section>
@@ -643,6 +722,12 @@ function G({ emoji, title, children }: { emoji: string; title: string; children:
 function Guide() {
   return (
     <>
+      <G emoji="🌱" title="零基础？先学「认识拼音」">
+        <p>
+          还没接触过拼音的孩子，请从线路图最上面的「认识拼音」入门课开始：拼音是什么、声母和韵母、四个声调、四线三格、怎样拼读，最后有一个小测验。一共 6
+          课，每课几分钟，学完再从第 1 站出发会轻松很多。已经学过拼音的孩子可以直接上车。
+        </p>
+      </G>
       <G emoji="🚇" title="跟着课本走">
         <p>
           18 个站点按照统编版语文一年级上册的顺序：单韵母 → 声母 → 整体认读音节 → 复韵母 → 前后鼻韵母，中间穿插复习站，最后是终点大考。每一站都是「学一学 →
@@ -651,7 +736,8 @@ function Guide() {
       </G>
       <G emoji="🧠" title="科学复习，防止学了就忘">
         <p>
-          每个拼音、音节、词语都有一张「记忆卡」。答对后，系统会隔 1、2、4、7、15、30 天再考一次；答错的当天再练。卡册里的 🥉🥈🥇
+          每个拼音、音节、词语都有一张「记忆卡」。答对后，系统会隔 1、2、4、7、15、30 天再考一次；答错的当天再练。卡册里的铜卡{' '}
+          <Pic e="🥉" />、银卡 <Pic e="🥈" />、金卡 <Pic e="🥇" />{' '}
           就是记忆牢固程度。每天做一次「每日复习」（3–5 分钟），效果比一次学很久好得多。
         </p>
       </G>
@@ -660,7 +746,7 @@ function Guide() {
         <ul>
           {DRILLS.map((d) => (
             <li key={d.id}>
-              {d.emoji} {d.name}：{d.desc}
+              <Pic e={d.emoji} /> {d.name}：{d.desc}
             </li>
           ))}
         </ul>
@@ -669,7 +755,10 @@ function Guide() {
         <p>描红游戏在四线三格里练写字母，和课本、作业本的格式一样。注意占格：b d 等占上格和中格，p q 等占中格和下格。</p>
       </G>
       <G emoji="🔊" title="标准读音">
-        <p>所有拼音和词语的读音都是真人录音（普通话），不是机器合成，可以放心跟读。录音来自 audio-cmn 开源项目。</p>
+        <p>
+          拼音字母和音节的读音都是真人录音（普通话，来自 audio-cmn 开源项目），可以放心跟读。题目要求、提示语和词语由 MiniMax
+          语音合成配音；题目和提示的朗读可以在「设置」里关掉。
+        </p>
       </G>
       <G emoji="👨‍👩‍👧" title="家长可以这样帮忙">
         <ul>

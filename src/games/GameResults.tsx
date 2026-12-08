@@ -8,19 +8,20 @@ export function GameResults({ n, id, res, onAgain }: { n: number; id: GameId; re
   const list = stationOf(n).games
   const next = list[(list.indexOf(id) + 1) % list.length]
   const back = () => go(`/station/${n}`)
-  const text = [res.text, res.best && res.stars > 0 ? '🏅 新纪录！' : ''].filter(Boolean).join(' ')
   return (
     <Activity title={GAMES[id].name} emoji={GAMES[id].emoji} confirmExit={false} onExit={back}>
       <Results
         stars={res.stars}
         coins={res.coins}
         xp={res.xp}
-        text={text || undefined}
+        text={res.text || undefined}
+        best={res.best && res.stars > 0}
         missed={res.missed}
         onAgain={onAgain}
         onBack={back}
         onNext={next && next !== id ? () => go(`/station/${n}/game/${next}`) : undefined}
-        nextLabel={next ? `${GAMES[next].emoji} ${GAMES[next].name}` : undefined}
+        nextLabel={next ? GAMES[next].name : undefined}
+        nextEmoji={next ? GAMES[next].emoji : undefined}
       />
     </Activity>
   )

@@ -28,17 +28,18 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
+        // The app and its pictures (≈2 MB of webp) work offline after the first visit.
+        globPatterns: ['**/*.{js,css,html,svg,png,webp,woff2}'],
         globIgnores: ['audio/**'],
         navigateFallback: 'index.html',
-        // Recordings are cached the first time they are played (≈20 MB in total).
+        // Recordings and narrator clips are cached the first time they are played (≈30 MB in total).
         runtimeCaching: [
           {
             urlPattern: /\/audio\/.+\.mp3$/,
             handler: 'CacheFirst',
             options: {
               cacheName: 'pinyin-audio',
-              expiration: { maxEntries: 2500 },
+              expiration: { maxEntries: 5000 },
               cacheableResponse: { statuses: [0, 200] },
             },
           },

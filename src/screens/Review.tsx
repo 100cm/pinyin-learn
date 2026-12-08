@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Activity, Results } from '../components/Activity'
 import { QuestionRun } from '../components/QuestionRun'
+import { Icon, Pic } from '../components/art'
 import { Bar, Btn, Page, Speaker } from '../components/ui'
 import { keyEmoji, keySay, keyText } from '../lib/items'
 import { buildQuiz, questionForKey, type Question } from '../lib/questions'
@@ -54,15 +55,23 @@ export function Review() {
         </div>
         <div className="grow">
           <p className="review-why">学过的拼音，隔几天再见一面，就会记得牢牢的！</p>
-          {done > 0 ? <span className="chip ok">✅ 今天已经复习 {done} 次</span> : <span className="chip">🎁 今天第一次复习：+15 金币</span>}
+          {done > 0 ? (
+            <span className="chip ok">
+              <Icon name="check-circle-fill" /> 今天已经复习 {done} 次
+            </span>
+          ) : (
+            <span className="chip gift-chip">
+              <Pic e="🎁" /> 今天第一次复习：+15 金币
+            </span>
+          )}
         </div>
         {empty ? (
-          <Btn color="#2fb85a" size="lg" onClick={() => go('/map')}>
-            🚇 先去学第一站
+          <Btn color="#2fb85a" size="lg" sound="nav" onClick={() => go('/map')}>
+            <Pic e="🚇" className="m-pic-lg" /> 先去学第一站
           </Btn>
         ) : (
           <Btn color="#0094d8" size="lg" sound="whoosh" onClick={() => go('/review/go')}>
-            {due > 0 ? '🔁 开始复习' : '🔁 再练一练'}
+            <Icon name="arrow-counter-clockwise-bold" /> {due > 0 ? '开始复习' : '再练一练'}
           </Btn>
         )}
       </section>
@@ -75,32 +84,42 @@ export function Review() {
       </div>
 
       <section className="card">
-        <h2>🃏 卡片会升级</h2>
+        <h2>
+          <Pic e="🃏" className="m-h-pic" /> 卡片会升级
+        </h2>
         <p className="small muted">答对一次得铜卡；隔几天还记得，就会变成银卡、金卡。每天复习，卡片升级最快！</p>
         <div className="tier-row">
-          <span className="tier-pill bronze">🥉 铜卡 {cards.collected - cards.silver}</span>
-          <span className="tier-pill silver">🥈 银卡 {cards.silver - cards.gold}</span>
-          <span className="tier-pill gold">🥇 金卡 {cards.gold}</span>
+          <span className="tier-pill bronze">
+            <Pic e="🥉" /> 铜卡 {cards.collected - cards.silver}
+          </span>
+          <span className="tier-pill silver">
+            <Pic e="🥈" /> 银卡 {cards.silver - cards.gold}
+          </span>
+          <span className="tier-pill gold">
+            <Pic e="🥇" /> 金卡 {cards.gold}
+          </span>
         </div>
         <Bar value={cards.collected} max={cards.total} label="收集进度" />
         <div className="row between middle">
           <span className="small muted">
             已收集 {cards.collected}/{cards.total} 张
           </span>
-          <Btn size="sm" className="ghost" onClick={() => go('/cards')}>
-            打开卡册 ➜
+          <Btn size="sm" className="ghost" sound="nav" onClick={() => go('/cards')}>
+            打开卡册 <Icon name="arrow-right-bold" />
           </Btn>
         </div>
       </section>
 
       {weak.length > 0 && (
         <section className="card">
-          <h2>🧐 容易出错的</h2>
+          <h2>
+            <Pic e="🧐" className="m-h-pic" /> 容易出错的
+          </h2>
           <p className="small muted">点一点，听一听。复习的时候会多练它们。</p>
           <div className="weak-list">
             {weak.map((k) => (
               <span key={k} className="weak-item">
-                {keyEmoji(k) && <span className="emoji">{keyEmoji(k)}</span>}
+                <Pic e={keyEmoji(k) || '🔤'} className="weak-pic" />
                 <span className="py">{keyText(k)}</span>
                 <Speaker say={keySay(k)} size="sm" />
               </span>
@@ -141,11 +160,11 @@ export function ReviewRun() {
     return (
       <Activity title="每日复习" emoji="🔁" confirmExit={false} onExit={back}>
         <div className="card center-text">
-          <div className="emoji big">🌱</div>
+          <Pic e="🌱" className="m-big-pic m-bob" />
           <h2>还没有可以复习的内容</h2>
           <p className="muted">先去地图上学几个拼音，再来复习吧！</p>
-          <Btn color="#2fb85a" onClick={() => go('/map')}>
-            🚇 去地图
+          <Btn color="#2fb85a" sound="nav" onClick={() => go('/map')}>
+            <Pic e="🚇" className="m-pic-lg" /> 去地图
           </Btn>
         </div>
       </Activity>

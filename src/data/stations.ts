@@ -153,7 +153,7 @@ export const TIPS: Record<string, Tip> = {
     title: 'i 的小圆点',
     emoji: '🎩',
     lines: ['i 上标声调，', '小圆点要去掉：', 'ī  í  ǐ  ì'],
-    say: 'i 上标声调，小圆点要去掉。{yi1} {yi2} {yi3} {yi4}',
+    say: '[i] 上标声调，小圆点要去掉。{yi1} {yi2} {yi3} {yi4}',
   },
   'two-part': {
     id: 'two-part',
@@ -174,7 +174,7 @@ export const TIPS: Record<string, Tip> = {
     title: 'n l 和 ü',
     emoji: '🐟',
     lines: ['小 ü 遇到 n 和 l，', '两点可不能省：', 'nǚ  lǜ', '不加点就变成 nǔ  lù 啦！'],
-    say: '小 ü 遇到 [n] 和 [l]，两点可不能省。{nv3} {lv4}。不加点就变成 {nu3} {lu4} 啦！',
+    say: '[ü] 遇到 [n] 和 [l]，两点可不能省。{nv3} {lv4}。不加点就变成 {nu3} {lu4} 啦！',
   },
   'three-part': {
     id: 'three-part',
@@ -188,7 +188,7 @@ export const TIPS: Record<string, Tip> = {
     title: '小 ü 见了 j q x',
     emoji: '👀',
     lines: ['小 ü 见了 j q x，', '去掉两点还念 ü。', 'j+ü→ju  q+ü→qu  x+ü→xu'],
-    say: '小 ü 见了 [j] [q] [x]，去掉两点还念 ü。{ju2} {qu4} {xu1}。',
+    say: '[ü] 见了 [j] [q] [x]，去掉两点还念 [ü]。{ju2} {qu4} {xu1}。',
   },
   'flat-tongue': {
     id: 'flat-tongue',
@@ -230,14 +230,14 @@ export const TIPS: Record<string, Tip> = {
     title: '标调歌',
     emoji: '🎯',
     lines: ['有 a 不放过，', '没 a 找 o e，', 'i u 并列标在后。', 'hǎo  xiě  liú  duì'],
-    say: '有 a 不放过，没 a 找 o e，i u 并列标在后。{hao3} {xie3} {liu2} {dui4}。',
+    say: '有 [a] 不放过，没 [a] 找 [o] [e]，[i] [u] 并列标在后。{hao3} {xie3} {liu2} {dui4}。',
   },
   er: {
     id: 'er',
     title: '特殊韵母 er',
     emoji: '👂',
     lines: ['er 是特殊韵母，', '它不和声母拼，', '自己就能当音节：ěr  èr'],
-    say: 'er 是特殊韵母，它不和声母拼，自己就能当音节。{er3} {er4}。',
+    say: '[er] 是特殊韵母，它不和声母拼，自己就能当音节。{er3} {er4}。',
   },
   'front-nasal': {
     id: 'front-nasal',

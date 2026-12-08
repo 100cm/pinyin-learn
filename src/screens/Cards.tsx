@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
+import { Icon, Pic } from '../components/art'
 import { Bar, Btn, Modal, Page, Speaker, Tabs } from '../components/ui'
 import { LETTERS, LETTER_MAP } from '../data/letters'
 import { stationOf } from '../data/stations'
@@ -15,7 +16,7 @@ import type { Profile } from '../store/types'
 
 type Tab = 'initial' | 'final' | 'whole' | 'word'
 
-const TIER_EMOJI: Record<Tier, string> = { none: '', bronze: '🥉', silver: '🥈', gold: '🥇' }
+const TIER_PIC: Record<Tier, string> = { none: '', bronze: '🥉', silver: '🥈', gold: '🥇' }
 
 const WORD_KEYS = VOCAB.map((w, i) => ({ w, i, st: wordStation(w) }))
   .sort((a, b) => a.st - b.st || a.i - b.i)
@@ -50,11 +51,26 @@ function dueText(due: number): string {
   return `${d} 天后再复习`
 }
 
-const UPGRADE: Record<Tier, string> = {
+const UPGRADE: Record<Tier, ReactNode> = {
   none: '',
-  bronze: '过一两天再答对它，就能升级成🥈银卡！',
-  silver: '隔几天还能答对，就会变成🥇金卡！',
+  bronze: (
+    <>
+      过一两天再答对它，就能升级成 <Pic e="🥈" /> 银卡！
+    </>
+  ),
+  silver: (
+    <>
+      隔几天还能答对，就会变成 <Pic e="🥇" /> 金卡！
+    </>
+  ),
   gold: '已经牢牢记住啦！偶尔复习一下，金卡就不会掉色。',
+}
+
+/** Restart the "still locked" wiggle, even on repeated taps. */
+function nope(el: HTMLElement) {
+  el.classList.remove('nope')
+  el.getBoundingClientRect()
+  el.classList.add('nope')
 }
 
 function CardFace({ k, big = false }: { k: string; big?: boolean }) {
@@ -63,7 +79,7 @@ function CardFace({ k, big = false }: { k: string; big?: boolean }) {
     const l = LETTER_MAP[id]
     return (
       <>
-        <span className="pcard-emoji emoji">{l?.emoji}</span>
+        <span className="pcard-emoji">{l?.emoji && <Pic e={l.emoji} />}</span>
         <span className="pcard-text py">{id}</span>
         {big && l && (
           <span className="pcard-word">
@@ -76,7 +92,7 @@ function CardFace({ k, big = false }: { k: string; big?: boolean }) {
   const w = WORD_MAP[id]
   return (
     <>
-      <span className="pcard-emoji emoji">{w?.emoji}</span>
+      <span className="pcard-emoji">{w?.emoji && <Pic e={w.emoji} />}</span>
       <span className="pcard-text py word">{w?.py}</span>
       <span className="pcard-word">{w?.hanzi}</span>
     </>
@@ -92,9 +108,10 @@ export function Cards() {
   const silver = stats.silver - stats.gold
   const count = (t: Tab) => KEYS[t].filter((k) => tierOf(p.srs[k]) !== 'none').length
 
-  const tap = (k: string) => {
+  const tap = (k: string, el: HTMLElement) => {
     if (tierOf(p.srs[k]) === 'none') {
       sfx('bonk')
+      nope(el)
       toast(lockedHint(p, k), '🔒')
       return
     }
@@ -114,13 +131,31 @@ export function Cards() {
             已收集 {stats.collected} / {stats.total} 张
           </strong>
           <div className="tier-row">
-            <span className="tier-pill bronze">🥉 {bronze}</span>
-            <span className="tier-pill silver">🥈 {silver}</span>
-            <span className="tier-pill gold">🥇 {stats.gold}</span>
+            <span className="tier-pill bronze">
+              <Pic e="🥉" /> {bronze}
+            </span>
+            <span className="tier-pill silver">
+              <Pic e="🥈" /> {silver}
+            </span>
+            <span className="tier-pill gold">
+              <Pic e="🥇" /> {stats.gold}
+            </span>
           </div>
         </div>
         <Bar value={stats.collected} max={stats.total} color="#ffb300" label="收集进度" />
-        <p className="small muted legend">🥉 答对一次 → 🥈 隔几天还记得 → 🥇 牢牢记住</p>
+        <p className="small muted legend">
+          <span>
+            <Pic e="🥉" /> 答对一次
+          </span>
+          <Icon name="arrow-right-bold" />
+          <span>
+            <Pic e="🥈" /> 隔几天还记得
+          </span>
+          <Icon name="arrow-right-bold" />
+          <span>
+            <Pic e="🥇" /> 牢牢记住
+          </span>
+        </p>
       </section>
 
       <Tabs<Tab>
@@ -140,16 +175,24 @@ export function Cards() {
         {KEYS[tab].map((k) => {
           const t = tierOf(p.srs[k])
           return (
-            <button key={k} type="button" className={`pcard tier-${t}`} onClick={() => tap(k)} aria-label={t === 'none' ? '还没收集的卡片' : `${TIER_NAMES[t]}`}>
+            <button
+              key={k}
+              type="button"
+              className={`pcard tier-${t}`}
+              onClick={(e) => tap(k, e.currentTarget)}
+              aria-label={t === 'none' ? '还没收集的卡片' : `${TIER_NAMES[t]}`}
+            >
               {t === 'none' ? (
                 <>
-                  <span className="pcard-emoji emoji">❔</span>
+                  <span className="pcard-emoji pcard-lock">
+                    <Icon name="lock-simple-fill" />
+                  </span>
                   <span className="pcard-text">第 {cardStation(k)} 站</span>
                 </>
               ) : (
                 <>
                   <CardFace k={k} />
-                  <span className="pcard-tier">{TIER_EMOJI[t]}</span>
+                  <Pic e={TIER_PIC[t]} className="pcard-tier" />
                 </>
               )}
             </button>
@@ -162,7 +205,7 @@ export function Cards() {
           <div className={`pcard big tier-${tier}`}>
             <CardFace k={open} big />
             <span className="pcard-tier">
-              {TIER_EMOJI[tier]} {TIER_NAMES[tier]}
+              <Pic e={TIER_PIC[tier]} /> {TIER_NAMES[tier]}
             </span>
           </div>
           <div className="row center wrap">
@@ -170,17 +213,25 @@ export function Cards() {
             {letter && <Speaker say={letter.rhyme} label="听儿歌" />}
           </div>
           {letter && <p className="rhyme-text">{markupText(letter.rhyme)}</p>}
-          <p className="small">
-            ✅ 答对 {card.right} 次 · ❌ 答错 {card.wrong} 次 · 📅 {dueText(card.due)}
+          <p className="small card-facts">
+            <span>
+              <Icon name="check-circle-fill" className="ok" /> 答对 {card.right} 次
+            </span>
+            <span>
+              <Icon name="x-circle-fill" className="bad" /> 答错 {card.wrong} 次
+            </span>
+            <span>
+              <Icon name="calendar-dots-fill" className="due" /> {dueText(card.due)}
+            </span>
           </p>
           <p className="small muted">{UPGRADE[tier]}</p>
           <div className="row center">
             {card.due <= today() && (
-              <Btn color="#2fb85a" onClick={() => go('/review')}>
-                🔁 去复习
+              <Btn color="#2fb85a" sound="nav" onClick={() => go('/review')}>
+                <Icon name="arrow-counter-clockwise-bold" /> 去复习
               </Btn>
             )}
-            <Btn color="#888" onClick={() => setOpen(null)}>
+            <Btn color="#888" sound="close" onClick={() => setOpen(null)}>
               关闭
             </Btn>
           </div>

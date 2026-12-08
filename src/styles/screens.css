@@ -236,11 +236,11 @@
   display: flex;
   justify-content: center;
   align-items: flex-end;
-  width: min(380px, 100%);
-  height: clamp(84px, 24vw, 110px);
-  padding-bottom: 16px;
+  width: min(400px, 100%);
+  height: clamp(96px, 28vw, 132px);
+  padding-bottom: 12px;
   overflow: hidden;
-  font-size: clamp(3rem, 13vw, 4.4rem);
+  font-size: clamp(3.6rem, 19vw, 5.6rem);
 }
 
 /* rail + sleepers */
@@ -257,18 +257,25 @@
     repeating-linear-gradient(90deg, #d6b88f 0 8px, transparent 8px 20px) 0 4px / 100% 8px no-repeat;
 }
 
-.welcome-train .emoji {
-  display: inline-block;
+.welcome-train .car {
+  /* the pictures have a little air under the wheels: sit them on the rail */
+  margin-bottom: -0.07em;
+  filter: drop-shadow(0 4px 3px rgba(90, 55, 20, 0.2));
   animation:
     s-drive-in 1.2s cubic-bezier(0.15, 0.75, 0.3, 1) both,
     s-rattle 0.45s ease-in-out 1.2s infinite;
 }
 
-.welcome-train .emoji:nth-child(2) {
+/* couple the cars */
+.welcome-train .car + .car {
+  margin-left: -0.06em;
+}
+
+.welcome-train .car:nth-child(2) {
   animation-delay: 0s, 1.3s;
 }
 
-.welcome-train .emoji:nth-child(3) {
+.welcome-train .car:nth-child(3) {
   animation-delay: 0s, 1.4s;
 }
 
@@ -349,16 +356,17 @@
   animation-delay: 0.75s;
 }
 
-.welcome-features li .emoji {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 52px;
-  height: 52px;
-  border-radius: 16px;
-  background: #fff;
-  font-size: 1.8rem;
-  box-shadow: 0 3px 0 color-mix(in srgb, var(--wf) 30%, #ead9bf);
+.welcome-features .wf-tile {
+  font-size: 27px;
+  box-shadow:
+    inset 0 -0.12em 0 rgba(0, 0, 0, 0.1),
+    0 3px 0 color-mix(in srgb, var(--wf) 30%, #ead9bf);
+}
+
+.welcome-features .wf-tile > .pic {
+  width: 1.45em;
+  height: 1.45em;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.18));
 }
 
 .welcome > .btn {
@@ -369,6 +377,13 @@
 
 .welcome > .link {
   margin-top: -4px;
+}
+
+.welcome-go .ticket {
+  font-size: 1.5em;
+  margin: -0.2em 0;
+  rotate: -12deg;
+  filter: drop-shadow(0 2px 1px rgba(0, 0, 0, 0.25));
 }
 
 /* ══ Profiles ═══════════════════════════════════════════════════════════ */
@@ -395,9 +410,8 @@
   animation: pop-in 0.4s both;
 }
 
-.profiles > h1 .emoji {
-  display: inline-block;
-  font-size: 1.25em;
+.profiles > h1 .profiles-pic {
+  font-size: 1.35em;
   animation: bob 2.4s ease-in-out infinite;
 }
 
@@ -472,7 +486,7 @@
   height: 76px;
   border-radius: 50%;
   background: color-mix(in srgb, var(--pc, #ffb800) 14%, #fff);
-  font-size: 2.8rem;
+  font-size: 3rem;
   box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.05);
 }
 
@@ -490,8 +504,26 @@
   margin-top: auto;
 }
 
-.profile-card > .small {
+.profile-card > .profile-stats {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
   font-weight: 700;
+}
+
+.profile-stats > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.profile-stats .pic,
+.profile-stats .ico-svg {
+  font-size: 1.3em;
+}
+
+.profile-stats .gold {
+  color: #ffb800;
 }
 
 .profile-grid .profile-card.add {
@@ -501,9 +533,14 @@
   box-shadow: none;
 }
 
+.profiles > .row .btn .ico-svg {
+  font-size: 1.3em;
+}
+
 .profile-card.add .avatar {
   border: 3px dashed #e3cfae;
   background: #fff;
+  color: #d2b48a;
   font-size: 2.2rem;
 }
 
@@ -541,6 +578,16 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+}
+
+.newp-head .link .ico-svg {
+  font-size: 1.15em;
+}
+
+.newp-hello {
+  font-size: clamp(4rem, 16vw, 5.2rem);
+  transform-origin: 70% 85%;
+  animation: s-wave 2.8s ease-in-out 0.3s infinite;
 }
 
 /* step dots drawn like stations on a metro line */
@@ -658,7 +705,7 @@
   border: 3px solid #f1e2c8;
   border-radius: 22px;
   background: #fff8ec;
-  font-size: 2.4rem;
+  font-size: clamp(2.6rem, 11.5vw, 3.6rem);
   cursor: pointer;
   box-shadow: 0 5px 0 #ead9bf;
   transition:
@@ -677,16 +724,15 @@
   border-color: var(--red);
   background: #fff0f3;
   box-shadow: 0 5px 0 #b8001f;
+  animation: s-pick 0.4s ease-out;
 }
 
-.avatar-opt.on .emoji {
-  display: inline-block;
-  animation: pop-in 0.35s both;
+.avatar-opt.on .pic {
+  animation: wiggle 0.5s 0.1s ease-in-out;
 }
 
-.avatar-opt.on::after,
-.species-opt.on::after {
-  content: '✓';
+/* the tick badge on the chosen avatar / pet */
+.newp .opt-check {
   position: absolute;
   top: -9px;
   right: -9px;
@@ -697,11 +743,9 @@
   border-radius: 50%;
   background: var(--red);
   color: #fff;
-  font-family: var(--font-zh);
   font-size: 1rem;
-  font-weight: 900;
-  line-height: 1;
   box-shadow: 0 0 0 3px #fff;
+  animation: pop-in 0.3s both;
 }
 
 .species-grid {
@@ -736,10 +780,14 @@
   box-shadow:
     0 8px 0 #e3cfae,
     0 0 0 5px rgba(255, 184, 0, 0.25);
+  animation: s-pick 0.4s ease-out;
 }
 
-.species-opt.on::after {
+.newp .species-opt .opt-check {
+  width: 32px;
+  height: 32px;
   background: var(--ok);
+  font-size: 1.1rem;
 }
 
 .species-opt:active {
@@ -776,8 +824,14 @@
   height: 56px;
   border-radius: 50%;
   background: #fff3df;
-  font-size: 2rem;
+  font-size: 2.1rem;
   box-shadow: 0 3px 0 #ead9bf;
+}
+
+.newp-step .go-pic {
+  font-size: 1.45em;
+  margin: -0.2em 0;
+  filter: drop-shadow(0 2px 1px rgba(0, 0, 0, 0.25));
 }
 
 /* ══ Map: the metro line ════════════════════════════════════════════════ */
@@ -799,8 +853,14 @@
 }
 
 .map-page > .review-nudge,
-.map-page > .quests {
+.map-page > .quests,
+.map-page > .map-intro {
   margin-top: 16px;
+}
+
+/* IntroEntry renders nothing once the intro is no longer needed */
+.map-page > .map-intro:empty {
+  display: none;
 }
 
 .map-page > .review-nudge {
@@ -829,9 +889,20 @@
   box-shadow: 0 2px 0 #ffc2cc;
 }
 
-.review-nudge > .emoji {
-  display: inline-block;
-  font-size: 2rem;
+.review-nudge > .nudge-ico {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: linear-gradient(160deg, #ff6b81, var(--red));
+  color: #fff;
+  font-size: 1.6rem;
+  box-shadow: 0 3px 0 #b8001f;
+}
+
+.review-nudge > .nudge-ico .ico-svg {
   animation: spin 4s linear infinite;
 }
 
@@ -851,9 +922,16 @@
 }
 
 .map-page .quests h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   margin: 0;
   font-size: 1.25rem;
   font-weight: 900;
+}
+
+.map-page .quests h2 .pic {
+  font-size: 1.45em;
 }
 
 .quests .chest {
@@ -862,8 +940,29 @@
   font-size: 1rem;
 }
 
+.quests .chest .chest-pic {
+  font-size: 1.7em;
+  margin: -0.3em 0;
+  filter: drop-shadow(0 2px 1px rgba(0, 0, 0, 0.2));
+}
+
+.quests .chest:not(.ready) .chest-pic {
+  filter: grayscale(0.6);
+  opacity: 0.85;
+}
+
 .quests .chest.ready {
   animation: s-chest 1.6s ease-in-out infinite;
+}
+
+.quests .chest.nope {
+  animation: s-nope 0.45s ease-in-out;
+}
+
+.quests .chip.ok {
+  min-height: 36px;
+  padding: 4px 14px;
+  font-size: 0.95rem;
 }
 
 .quest-list {
@@ -889,7 +988,7 @@
   background: #fff8ec;
 }
 
-.quest-list li > .emoji {
+.quest-list li > .q-ico {
   grid-area: ico;
   display: grid;
   place-items: center;
@@ -897,8 +996,16 @@
   height: 44px;
   border-radius: 50%;
   background: #fff;
-  font-size: 1.5rem;
+  font-size: 1.7rem;
   box-shadow: 0 3px 0 #ecdcc3;
+}
+
+.quest-list li.done > .q-ico {
+  background: var(--ok);
+  color: #fff;
+  font-size: 1.4rem;
+  box-shadow: 0 3px 0 #1f8a40;
+  animation: pop-in 0.35s both;
 }
 
 .quest-list li > .grow {
@@ -1001,7 +1108,7 @@
   border: 6px solid var(--line);
   border-radius: 50%;
   background: #fff;
-  font-size: calc(var(--d) * 0.42);
+  font-size: calc(var(--d) * 0.6);
   box-shadow:
     var(--ring, 0 0 #0000),
     0 5px 0 var(--dot-dark),
@@ -1010,6 +1117,15 @@
     translate 0.08s,
     scale 0.15s,
     box-shadow 0.08s;
+}
+
+.metro .stop .stop-pic {
+  filter: drop-shadow(0 2px 1px rgba(60, 30, 0, 0.18));
+}
+
+/* "not yet!" head-shake when a locked stop is tapped */
+.metro .stop .dot.nope {
+  animation: s-nope 0.45s ease-in-out;
 }
 
 .metro .stop .label {
@@ -1075,6 +1191,10 @@
   border-width: 8px;
 }
 
+.metro .stop.here .stop-pic {
+  animation: s-here 1.8s ease-in-out infinite;
+}
+
 .metro .stop.here .dot::after {
   content: '';
   position: absolute;
@@ -1094,14 +1214,20 @@
     0 0 0 4px color-mix(in srgb, var(--line) 22%, transparent);
 }
 
+/* the train waits beside the current stop, on the side facing the middle of the map */
 .metro .stop .train {
   position: absolute;
-  top: calc(var(--d) * -0.42);
-  left: calc(50% + var(--d) * 0.18);
-  font-size: 2.1rem;
-  pointer-events: none;
-  filter: drop-shadow(0 3px 0 rgba(0, 0, 0, 0.15));
+  top: calc(var(--d) / 2 - 1.5rem);
+  left: calc(50% + var(--d) / 2 + 4px);
+  width: 3rem;
+  height: 3rem;
+  filter: drop-shadow(0 4px 2px rgba(0, 0, 0, 0.2));
   animation: s-train 1.2s ease-in-out infinite;
+}
+
+.metro .stop .train.left {
+  right: calc(50% + var(--d) / 2 + 4px);
+  left: auto;
 }
 
 /* terminus: a golden goal */
@@ -1129,8 +1255,27 @@
   --ring: 0 0 #0000;
   border-color: #ddd0bc;
   background: #f1ebe1;
-  font-size: calc(var(--d) * 0.36);
   filter: grayscale(1);
+}
+
+.metro .stop.locked .stop-pic {
+  opacity: 0.45;
+  scale: 0.85;
+}
+
+.metro .stop .lock-badge {
+  position: absolute;
+  right: -8px;
+  bottom: -6px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #a8977f;
+  color: #fff;
+  font-size: 14px;
+  box-shadow: 0 0 0 3px #fff;
 }
 
 .metro .stop.locked .label {
@@ -1170,6 +1315,17 @@
   text-align: center;
 }
 
+.map-end .end-pic {
+  font-size: 4.2rem;
+  filter: drop-shadow(0 5px 3px rgba(120, 80, 0, 0.2));
+  animation: bob 2.6s ease-in-out infinite;
+}
+
+.map-end .btn .pic {
+  font-size: 1.4em;
+  margin: -0.2em 0;
+}
+
 .map-end h2 {
   margin: 0;
   font-size: 1.3rem;
@@ -1204,6 +1360,12 @@
     0 2px 0 rgba(0, 0, 0, 0.28),
     0 0 3px rgba(0, 0, 0, 0.35);
   animation: s-breathe 2.2s ease-in-out infinite;
+}
+
+.hub > .next-stop .next-pic {
+  font-size: 1.45em;
+  margin: -0.2em 0;
+  filter: drop-shadow(0 2px 1px rgba(0, 0, 0, 0.25));
 }
 
 /* station name board */
@@ -1254,46 +1416,51 @@
   gap: 10px;
 }
 
+/* station badge: the station's picture framed in its line colour, number tag on the corner */
 .hub-sign {
   position: relative;
   display: grid;
   place-items: center;
-  width: 84px;
-  height: 84px;
-  margin: 0 12px 12px 0;
-  border-radius: 22px;
-  background: var(--line);
+  width: 92px;
+  height: 92px;
+  margin: 8px 0 0 8px;
+  border: 5px solid var(--line);
+  border-radius: 26px;
+  background: radial-gradient(circle at 50% 38%, #fff 30%, color-mix(in srgb, var(--line) 20%, #fff));
   box-shadow:
     0 6px 0 color-mix(in srgb, var(--line) 65%, #2a1400),
-    inset 0 -6px 0 rgba(0, 0, 0, 0.08);
+    0 10px 18px rgba(70, 40, 10, 0.12);
+  animation: pop-in 0.45s cubic-bezier(0.2, 0.8, 0.3, 1.3) both;
+}
+
+.hub-sign .hub-pic {
+  font-size: 58px;
+  filter: drop-shadow(0 4px 3px rgba(80, 50, 20, 0.22));
+  animation: bob 2.4s ease-in-out infinite;
 }
 
 .hub-num {
+  position: absolute;
+  top: -14px;
+  left: -14px;
+  display: grid;
+  place-items: center;
+  min-width: 38px;
+  height: 38px;
+  padding: 0 7px;
+  border-radius: 99px;
+  background: var(--line);
   color: #fff;
   font-family: var(--font-py);
-  font-size: 2.6rem;
+  font-size: 1.35rem;
   font-weight: 900;
   line-height: 1;
   text-shadow:
-    0 2px 0 rgba(0, 0, 0, 0.25),
+    0 1px 0 rgba(0, 0, 0, 0.3),
     0 0 3px rgba(0, 0, 0, 0.3);
-}
-
-.hub-sign .hub-emoji {
-  position: absolute;
-  right: -14px;
-  bottom: -14px;
-  display: grid;
-  place-items: center;
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  background: #fff;
-  font-size: 1.6rem;
   box-shadow:
-    0 0 0 3px var(--line),
-    0 4px 0 rgba(0, 0, 0, 0.12);
-  animation: bob 2.4s ease-in-out infinite;
+    0 0 0 3px #fff,
+    0 4px 0 3px rgba(70, 40, 10, 0.1);
 }
 
 .hub-head > .grow > .chip {
@@ -1341,6 +1508,15 @@
 .hub .tip-chip:active {
   transform: translateY(3px);
   box-shadow: 0 1px 0 color-mix(in srgb, var(--line) 50%, #e8d6bb);
+}
+
+.hub .tip-chip .tip-pic {
+  font-size: 1.55em;
+  margin: -6px 0 -6px -6px;
+}
+
+.tip-modal h2 .tip-pic {
+  font-size: 1.6em;
 }
 
 /* the three steps */
@@ -1410,9 +1586,9 @@
   box-shadow: 0 4px 0 #ead9bf;
 }
 
-.hub .letter-chip .emoji,
-.activity.learn .learn-done .letter-chip .emoji {
-  font-size: 1.25rem;
+.hub .letter-chip .chip-pic,
+.activity.learn .learn-done .letter-chip .chip-pic {
+  font-size: 1.05em;
 }
 
 .hub .letter-chip.done,
@@ -1423,9 +1599,8 @@
   box-shadow: 0 4px 0 #8fdca6;
 }
 
-.hub .letter-chip.done::after,
-.activity.learn .learn-done .letter-chip.done::after {
-  content: '✓';
+.hub .letter-chip .chip-check,
+.activity.learn .learn-done .letter-chip .chip-check {
   position: absolute;
   top: -9px;
   right: -9px;
@@ -1436,10 +1611,9 @@
   border-radius: 50%;
   background: var(--ok);
   color: #fff;
-  font-family: var(--font-zh);
   font-size: 0.8rem;
-  font-weight: 900;
   box-shadow: 0 0 0 2px #fff;
+  animation: pop-in 0.35s 0.2s both;
 }
 
 /* games */
@@ -1485,14 +1659,28 @@
 .hub .game-card .game-emoji {
   display: grid;
   place-items: center;
-  width: 68px;
-  height: 68px;
+  width: 72px;
+  height: 72px;
   border-radius: 50%;
-  background: var(--gc);
-  font-size: 2.2rem;
+  background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--gc) 55%, #fff), var(--gc));
+  font-size: 2.75rem;
   box-shadow:
     inset 0 -5px 0 rgba(0, 0, 0, 0.12),
     0 3px 0 rgba(0, 0, 0, 0.08);
+}
+
+.hub .game-card .game-emoji .pic {
+  filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.22));
+  transition:
+    scale 0.2s,
+    rotate 0.2s;
+}
+
+@media (hover: hover) {
+  .hub .game-card:hover .game-emoji .pic {
+    scale: 1.1;
+    rotate: -6deg;
+  }
 }
 
 .hub .game-card strong {
@@ -1516,15 +1704,12 @@
   background: linear-gradient(135deg, #fff 60%, #fff1f3);
 }
 
-.hub .quiz-step::after {
-  content: '🏁';
+.hub .quiz-step .quiz-flag {
   position: absolute;
   top: 12px;
   right: 16px;
-  font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
-  font-size: 2.4rem;
-  line-height: 1;
-  pointer-events: none;
+  font-size: 2.6rem;
+  rotate: 8deg;
 }
 
 .hub .quiz-step.locked {
@@ -1532,17 +1717,31 @@
   background: #faf6ef;
 }
 
-.hub .quiz-step.locked::after {
+.hub .quiz-step.locked .quiz-flag {
   filter: grayscale(1);
   opacity: 0.4;
 }
 
-.hub .quiz-step .chip {
-  min-height: 44px;
-  padding: 8px 14px;
+.hub .quiz-step .lock-chip {
+  min-height: 48px;
+  padding: 8px 16px;
+  border: 0;
   background: #f1e9dc;
   color: var(--ink-soft);
+  font-size: 0.95rem;
   white-space: normal;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #e3d6c3;
+}
+
+.hub .quiz-step .lock-chip .ico-svg {
+  flex: none;
+  color: #a8977f;
+  font-size: 1.25em;
+}
+
+.hub .quiz-step .lock-chip.nope {
+  animation: s-nope 0.45s ease-in-out;
 }
 
 /* station tip modal */
@@ -1551,6 +1750,9 @@
 }
 
 .tip-modal h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   margin-bottom: 12px;
 }
 
@@ -1589,6 +1791,25 @@
   gap: 14px;
   /* "backwards": a filled transform keeps the slide-in's extent in the page's scrollable overflow */
   animation: s-card-in 0.35s cubic-bezier(0.2, 0.8, 0.3, 1.1) backwards;
+}
+
+/* a freshly learnt letter: the next card flips in like a turned flash card */
+.activity.learn .learn-card.flip {
+  perspective: 1200px;
+  animation: none;
+}
+
+.activity.learn .learn-card.flip > * {
+  animation: s-card-flip 0.55s cubic-bezier(0.2, 0.8, 0.3, 1.15) backwards;
+}
+
+.activity.learn .learn-card.flip > .learn-side {
+  animation-delay: 0.08s;
+}
+
+.activity.learn .learn-card.flip > .learn-foot {
+  animation-name: fade-in;
+  animation-duration: 0.3s;
 }
 
 .activity.learn .learn-main {
@@ -1642,9 +1863,21 @@
 }
 
 .activity.learn .label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   color: var(--ink-soft);
   font-size: 0.95rem;
   font-weight: 800;
+}
+
+.activity.learn .label .pic {
+  font-size: 1.6em;
+}
+
+/* the tour spotlights the main speaker through this wrapper */
+.activity.learn .tour-wrap {
+  display: inline-flex;
 }
 
 .activity.learn .learn-rec {
@@ -1661,6 +1894,7 @@
 }
 
 .activity.learn .learn-rec > .label {
+  justify-content: center;
   width: 100%;
   color: #6a4fc4;
 }
@@ -1684,14 +1918,11 @@
   background: linear-gradient(135deg, #fff, #fff6e6);
 }
 
-.activity.learn .learn-word > .emoji {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 76px;
-  height: 76px;
-  border-radius: 20px;
-  background: #fff3df;
+.activity.learn .learn-word > .word-pic {
+  width: clamp(92px, 26vw, 120px);
+  height: clamp(92px, 26vw, 120px);
+  filter: drop-shadow(0 6px 5px rgba(120, 80, 30, 0.2));
+  animation: pop-in 0.5s 0.15s cubic-bezier(0.2, 0.8, 0.3, 1.3) both;
 }
 
 .activity.learn .learn-word .py {
@@ -1823,8 +2054,9 @@
 }
 
 .activity.learn .ex-chip .arrow {
+  display: inline-flex;
   color: #ff9d2e;
-  font-weight: 900;
+  font-size: 1.1rem;
 }
 
 .activity.learn .ex-chip .syl {
@@ -1844,8 +2076,8 @@
   font-weight: 700;
 }
 
-.activity.learn .confuse-chip .emoji {
-  font-size: 1.5rem;
+.activity.learn .confuse-chip .chip-pic {
+  font-size: 1.9rem;
 }
 
 .activity.learn .learn-note {
@@ -1856,6 +2088,12 @@
   font-family: var(--font-py);
   font-weight: 700;
   line-height: 1.6;
+}
+
+.activity.learn .learn-note .note-pic {
+  font-size: 1.5em;
+  margin-right: 6px;
+  vertical-align: -0.3em;
 }
 
 /* prev / "I learnt it" bar stays reachable while scrolling the card */
@@ -1903,6 +2141,7 @@
 
 .activity.learn .learn-dots .dot.on {
   background: var(--ok);
+  animation: s-dot-pop 0.45s ease-out;
 }
 
 .activity.learn .learn-dots .dot.cur {
@@ -1927,6 +2166,12 @@
   background: linear-gradient(180deg, #fffbe9, #fff);
   text-align: center;
   animation: pop-in 0.45s both;
+}
+
+.activity.learn .learn-done .done-pic {
+  font-size: 5rem;
+  filter: drop-shadow(0 6px 4px rgba(120, 80, 0, 0.2));
+  animation: wiggle 0.6s 0.4s ease-in-out 2;
 }
 
 .activity.learn .learn-done h2 {
@@ -1971,6 +2216,24 @@
     0 10px 24px rgba(201, 143, 0, 0.35);
   transform: translateX(-50%);
   animation: s-float-gain 1.4s ease-out both;
+}
+
+.activity.learn .float-gain .pic {
+  font-size: 1.3em;
+  margin-left: 6px;
+  vertical-align: -0.25em;
+}
+
+/* ── Quiz intro (layout lives in games.css) ──────────────────────────────── */
+
+.quiz-intro .quiz-hero .pic {
+  filter: drop-shadow(0 5px 4px rgba(90, 55, 20, 0.22));
+}
+
+.quiz-intro .rules .pic {
+  font-size: 1.4em;
+  margin-right: 4px;
+  vertical-align: -0.3em;
 }
 
 /* ── keyframes ──────────────────────────────────────────────────────────── */
@@ -2114,6 +2377,100 @@
   }
 }
 
+/* locked-tap head-shake; uses `translate` so it composes with positioning transforms */
+@keyframes s-nope {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  20% {
+    translate: -7px 0;
+  }
+  40% {
+    translate: 7px 0;
+  }
+  60% {
+    translate: -5px 0;
+  }
+  80% {
+    translate: 4px 0;
+  }
+}
+
+@keyframes s-here {
+  0%,
+  100% {
+    scale: 1;
+  }
+  50% {
+    scale: 1.12;
+  }
+}
+
+@keyframes s-pick {
+  0% {
+    scale: 1;
+  }
+  35% {
+    scale: 0.9;
+  }
+  70% {
+    scale: 1.07;
+  }
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes s-wave {
+  0%,
+  60%,
+  100% {
+    rotate: 0deg;
+  }
+  10% {
+    rotate: 18deg;
+  }
+  20% {
+    rotate: -8deg;
+  }
+  30% {
+    rotate: 16deg;
+  }
+  40% {
+    rotate: -4deg;
+  }
+  50% {
+    rotate: 10deg;
+  }
+}
+
+@keyframes s-card-flip {
+  from {
+    opacity: 0;
+    transform: rotateY(-75deg) scale(0.92);
+  }
+  60% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes s-dot-pop {
+  0% {
+    scale: 1;
+  }
+  45% {
+    scale: 1.7;
+  }
+  100% {
+    scale: 1;
+  }
+}
+
 /* ── responsive ─────────────────────────────────────────────────────────── */
 
 @media (max-width: 600px) {
@@ -2135,19 +2492,23 @@
   }
 
   .hub-sign {
-    width: 66px;
-    height: 66px;
-    border-radius: 18px;
+    width: 74px;
+    height: 74px;
+    border-width: 4px;
+    border-radius: 22px;
+  }
+
+  .hub-sign .hub-pic {
+    font-size: 46px;
   }
 
   .hub-num {
-    font-size: 2rem;
-  }
-
-  .hub-sign .hub-emoji {
-    width: 38px;
-    height: 38px;
-    font-size: 1.3rem;
+    top: -12px;
+    left: -12px;
+    min-width: 32px;
+    height: 32px;
+    padding: 0 6px;
+    font-size: 1.1rem;
   }
 
   .hub-head h1 {
@@ -2216,13 +2577,19 @@
   }
 
   .hub-sign {
-    width: 96px;
-    height: 96px;
-    border-radius: 26px;
+    width: 104px;
+    height: 104px;
+    border-radius: 28px;
+  }
+
+  .hub-sign .hub-pic {
+    font-size: 66px;
   }
 
   .hub-num {
-    font-size: 3rem;
+    min-width: 42px;
+    height: 42px;
+    font-size: 1.5rem;
   }
 
   .metro .stop .label {
@@ -2285,10 +2652,23 @@
     grid-row: 3 / 5;
   }
 
+  .map-page:not(:has(> .review-nudge)) > .quests {
+    grid-row: 2 / 5;
+  }
+
+  .map-page > .map-intro {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
   .map-page > .metro {
     grid-column: 1;
-    grid-row: 2 / 5;
+    grid-row: 3 / 5;
     margin-top: 16px;
+  }
+
+  .map-page:has(> .map-intro:empty) > .metro {
+    grid-row: 2 / 5;
   }
 
   .map-page > .map-end {

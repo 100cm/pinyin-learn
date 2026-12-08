@@ -3,13 +3,38 @@ import { useEffect, useState } from 'react'
 import { speak } from '../lib/audio'
 import { go } from '../lib/router'
 import { sfx } from '../lib/sfx'
-import { act } from '../store/game'
+import { act, useMaybeProfile } from '../store/game'
 import { grantTime } from '../store/logic'
+import { petFeeling, petInfo, petNow } from '../store/selectors'
+import type { Celebration as CelebrationItem } from '../store/types'
 import { useUi } from '../store/ui'
+import { PetArt } from '../pet/PetArt'
+import { Pic } from './art'
 import { ParentGateBody } from './ParentGate'
 import { Btn } from './ui'
+import { VOICE, celebrationSay } from '../voice/lines'
 
 const KIND_LABEL = { achievement: '获得成就', level: '宠物升级', hatch: '宠物出生', chest: '宝箱', station: '新车站' } as const
+
+/** The hero picture: the pet itself when it hatched or levelled up, otherwise the item's picture. */
+function CelebrationArt({ item }: { item: CelebrationItem }) {
+  const p = useMaybeProfile()
+  const pet = p && (item.kind === 'hatch' || item.kind === 'level') ? petNow(p.pet) : null
+  const info = pet && petInfo(pet)
+  return (
+    <div className={`big${pet ? ' with-pet' : ''}`} aria-hidden="true">
+      <span className="rays" />
+      {pet && info && info.stage !== 'egg' ? (
+        <>
+          <PetArt className="cele-pet" species={pet.species} stage={info.stage} wear={pet.wear} feeling={petFeeling(pet)} action="happy" />
+          <Pic e={item.emoji} className="cele-badge" />
+        </>
+      ) : (
+        <Pic e={item.emoji} className="cele-pic" />
+      )}
+    </div>
+  )
+}
 
 export function Celebration() {
   const item = useUi((s) => s.queue[0])
@@ -22,7 +47,7 @@ export function Celebration() {
     if (!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
       void confetti({ particleCount: 110, spread: 75, origin: { y: 0.6 }, zIndex: 2000, disableForReducedMotion: true })
     }
-    const t = setTimeout(() => void speak(`${item.title}。${item.text}`), 500)
+    const t = setTimeout(() => void speak(celebrationSay(item)), 500)
     return () => clearTimeout(t)
   }, [show, item])
   if (!show) return null
@@ -30,12 +55,13 @@ export function Celebration() {
     <div className="overlay celebrate-back" role="dialog" aria-modal="true" aria-label={item.title}>
       <div className="celebrate" key={item.id}>
         <div className="kind">{KIND_LABEL[item.kind]}</div>
-        <div className="big emoji">{item.emoji}</div>
+        <CelebrationArt item={item} />
         <h2>{item.title}</h2>
         <p>{item.text}</p>
         {item.coins ? (
           <div className="reward">
-            <span className="coin-icon">🪙</span> +{item.coins}
+            <Pic e="🪙" className="coin-icon" />
+            <span>+{item.coins}</span>
           </div>
         ) : null}
         <Btn color="#ff9d2e" size="lg" sound="pop" onClick={next} autoFocus>
@@ -54,7 +80,7 @@ function ToastItem({ id, text, emoji }: { id: number; text: string; emoji?: stri
   }, [id, drop])
   return (
     <div className="toast" role="status" onClick={() => drop(id)}>
-      {emoji && <span className="emoji">{emoji}</span>}
+      {emoji && <Pic e={emoji} className="toast-pic" />}
       <span>{text}</span>
     </div>
   )
@@ -74,7 +100,7 @@ export function Toasts() {
 export function EyeBreak({ seconds = 20, onDone }: { seconds?: number; onDone: () => void }) {
   const [left, setLeft] = useState(seconds)
   useEffect(() => {
-    void speak('休息一下，看看远处的绿树吧！')
+    void speak(VOICE.eyeBreak)
   }, [])
   useEffect(() => {
     if (left <= 0) {
@@ -88,7 +114,10 @@ export function EyeBreak({ seconds = 20, onDone }: { seconds?: number; onDone: (
   return (
     <div className="overlay eyes" role="dialog" aria-modal="true" aria-label="护眼休息">
       <div className="inner">
-        <div className="huge emoji">👀🌳</div>
+        <div className="huge" aria-hidden="true">
+          <Pic e="👀" />
+          <Pic e="🌳" />
+        </div>
         <h2>护眼小休息</h2>
         <p>看看远处的绿树，眨眨眼睛～</p>
         <div className="count">{left}</div>
@@ -100,7 +129,7 @@ export function EyeBreak({ seconds = 20, onDone }: { seconds?: number; onDone: (
 export function TimeUp() {
   const [gate, setGate] = useState(false)
   useEffect(() => {
-    void speak('今天的学习时间到啦！明天再来吧。')
+    void speak(VOICE.timeUp)
   }, [])
   return (
     <div className="overlay timeup" role="dialog" aria-modal="true" aria-label="时间到">
@@ -116,7 +145,9 @@ export function TimeUp() {
           />
         ) : (
           <>
-            <div className="huge emoji">🌙</div>
+            <div className="huge" aria-hidden="true">
+              <Pic e="🌙" />
+            </div>
             <h2>今天的学习时间到啦</h2>
             <p>你今天真努力！让眼睛休息一下，明天再来坐拼音地铁吧。</p>
             <div className="row wrap center">
@@ -137,7 +168,8 @@ export function TimeUp() {
 export function TimeBanner({ minutes }: { minutes: number }) {
   return (
     <div className="time-banner" role="status">
-      ⏰ 今天还可以玩 {Math.max(1, Math.ceil(minutes))} 分钟
+      <Pic e="⏰" />
+      <span>今天还可以玩 {Math.max(1, Math.ceil(minutes))} 分钟</span>
     </div>
   )
 }

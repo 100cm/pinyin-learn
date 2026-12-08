@@ -1,10 +1,12 @@
-import { ACHIEVEMENTS } from '../data/achievements'
+import { ACHIEVEMENTS, type Achievement } from '../data/achievements'
 import { STAGE_NAMES, petLevel, stageOf, type Species } from '../data/pets'
 import { CHEST_COINS, QUESTS, questProgress, questsFor } from '../data/quests'
+import { INTRO_COINS } from '../data/intro'
 import { FOODS, MAX_DECO, SHOP_MAP } from '../data/shop'
 import { STATION_COUNT, starsFor, stationOf, type GameId } from '../data/stations'
 import { makeRng, pick, randInt, type Rng } from '../lib/rng'
 import { dayIndex, review } from '../lib/srs'
+import { hatchSay, levelSay } from '../voice/lines'
 import { emptyDay, emptyStation, petNow } from './selectors'
 import type { Celebration, DayLog, Profile, RootData, Settings, Stats } from './types'
 
@@ -94,6 +96,8 @@ export function newProfile(
     fresh: [],
     quests: { day: -1, ids: [], claimed: false },
     settings: defaultSettings(),
+    intro: [],
+    seen: [],
   }
 }
 
@@ -142,6 +146,7 @@ export function gainXp(p: Profile, fx: Fx, amount: number) {
       emoji: '🐣',
       title: `${p.pet.name}出生啦！`,
       text: '宠物蛋孵出来了！快去家园看看它吧。',
+      say: hatchSay(),
     })
   } else {
     const grown = stageOf(after) !== stageOf(before)
@@ -150,6 +155,7 @@ export function gainXp(p: Profile, fx: Fx, amount: number) {
       emoji: '⬆️',
       title: `${p.pet.name}升到 ${after} 级！`,
       text: grown ? `长成${STAGE_NAMES[stageOf(after)]}啦，样子变了哦！` : '多学拼音，它会越长越大！',
+      say: levelSay(after, grown ? stageOf(after) : null),
     })
   }
 }
@@ -232,18 +238,8 @@ export function applyQuiz(p: Profile, fx: Fx, n: number, correct: number, total:
   earn(p, fx, coins)
   gainXp(p, fx, stars ? 10 : 3)
   if (firstPass) {
-    if (n >= STATION_COUNT) {
-      p.graduated ??= fx.now
-      celebrate(fx, { kind: 'station', emoji: '🎓', title: '拼音小博士！', text: '你通过了终点考试，学会了全部拼音！' })
-    } else {
-      const next = stationOf(n + 1)
-      celebrate(fx, {
-        kind: 'station',
-        emoji: next.emoji,
-        title: `${next.name}站开通啦！`,
-        text: `拼音地铁向第 ${next.n} 站出发！`,
-      })
-    }
+    if (n >= STATION_COUNT) p.graduated ??= fx.now
+    celebrate(fx, stationNews(n))
   }
   return { stars, coins, firstPass, ratio }
 }
@@ -280,6 +276,25 @@ export function markLearned(p: Profile, fx: Fx, n: number, letter: string): bool
   earn(p, fx, 2)
   gainXp(p, fx, 3)
   return true
+}
+
+/** First time a starter lesson is finished: a few coins and xp. Returns the coins. */
+export function completeIntro(p: Profile, fx: Fx, id: string): number {
+  ensureDay(p, fx)
+  if (p.intro.includes(id)) return 0
+  p.intro.push(id)
+  earn(p, fx, INTRO_COINS)
+  gainXp(p, fx, 3)
+  return INTRO_COINS
+}
+
+/** Guided tours and "how to play" cards are shown once per child. */
+export function markSeen(p: Profile, id: string) {
+  if (!p.seen.includes(id)) p.seen.push(id)
+}
+
+export function resetSeen(p: Profile) {
+  p.seen = []
 }
 
 export function noteTraced(p: Profile) {
@@ -394,6 +409,18 @@ export function claimChest(p: Profile, fx: Fx): { coins: number; food: string } 
 
 // ---------------------------------------------------------------- achievements
 
+/** The card shown when station `n` is passed for the first time. */
+export function stationNews(n: number): Omit<Celebration, 'id'> {
+  if (n >= STATION_COUNT) return { kind: 'station', emoji: '🎓', title: '拼音小博士！', text: '你通过了终点考试，学会了全部拼音！' }
+  const next = stationOf(n + 1)
+  return { kind: 'station', emoji: next.emoji, title: `${next.name}站开通啦！`, text: `拼音地铁向第 ${next.n} 站出发！` }
+}
+
+export function achievementNews(a: Achievement): Omit<Celebration, 'id'> {
+  const reward = a.reward ? `，还得到了${SHOP_MAP[a.reward]?.name ?? '奖品'}` : ''
+  return { kind: 'achievement', emoji: a.emoji, title: a.title, text: `${a.desc}${reward}！`, coins: a.coins }
+}
+
 export function evaluateAchievements(p: Profile, fx: Fx): string[] {
   const unlocked: string[] = []
   for (const a of ACHIEVEMENTS) {
@@ -405,14 +432,7 @@ export function evaluateAchievements(p: Profile, fx: Fx): string[] {
     unlocked.push(a.id)
     earn(p, fx, a.coins)
     if (a.reward && !p.owned.includes(a.reward)) p.owned.push(a.reward)
-    const reward = a.reward ? `，还得到了${SHOP_MAP[a.reward]?.name ?? '奖品'}` : ''
-    celebrate(fx, {
-      kind: 'achievement',
-      emoji: a.emoji,
-      title: a.title,
-      text: `${a.desc}${reward}！`,
-      coins: a.coins,
-    })
+    celebrate(fx, achievementNews(a))
   }
   return unlocked
 }
@@ -465,6 +485,8 @@ export function normalizeProfile(raw: unknown): Profile | null {
     days: { ...r.days },
     achievements: { ...r.achievements },
     fresh: [...(r.fresh ?? [])],
+    intro: Array.isArray(r.intro) ? r.intro.filter((x) => typeof x === 'string') : [],
+    seen: Array.isArray(r.seen) ? r.seen.filter((x) => typeof x === 'string') : [],
   }
 }
 

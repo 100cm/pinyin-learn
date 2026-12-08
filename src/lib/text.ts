@@ -1,5 +1,6 @@
 import { sentenceTokens } from '../data/vocab'
 import { sylText } from './items'
+import { phraseToIds } from './pinyin'
 
 /** Shows rhyme / tip markup as plain text: [b] → b, {ba1} → bā, {w:ba4_ba5} → bà ba. */
 export function markupText(markup: string, toText: (id: string) => string = sylText): string {
@@ -13,6 +14,9 @@ export function markupText(markup: string, toText: (id: string) => string = sylT
 export function sayIds(ids: string[]): string {
   return ids.length === 1 ? `{${ids[0]}}` : `{w:${ids.join('_')}}`
 }
+
+/** Speech markup for a letter's picture word (阿姨 → {w:a1_yi2}). */
+export const letterWordSay = (l: { wordPy: string }) => sayIds(phraseToIds(l.wordPy))
 
 /** Speech markup for a sentence: each clause is stitched from syllable clips. */
 export function sentenceSay(py: string): string {

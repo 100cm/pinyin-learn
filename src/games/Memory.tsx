@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { Activity } from '../components/Activity'
+import { Icon, Pic } from '../components/art'
 import { GAMES } from '../data/games'
 import { LETTER_MAP } from '../data/letters'
 import { WORD_MAP } from '../data/vocab'
@@ -14,6 +15,7 @@ import type { Card as SrsCard } from '../lib/srs'
 import { useProfile } from '../store/game'
 import { finishGame, type GameRes } from './finish'
 import { GameResults } from './GameResults'
+import { VOICE } from '../voice/lines'
 
 const PAIRS = 6
 
@@ -54,7 +56,7 @@ function Board({ n, onDone }: { n: number; onDone: (misses: number) => void }) {
 
   useEffect(() => () => clearTimeout(timer.current), [])
   useEffect(() => {
-    const t = setTimeout(() => void speak(words ? '翻开两张卡片，找到拼音和它的图片' : '翻开两张卡片，找到字母和它的图片'), 300)
+    const t = setTimeout(() => void speak(words ? VOICE.memoryWords : VOICE.memoryLetters), 300)
     return () => clearTimeout(t)
   }, [words])
 
@@ -83,6 +85,7 @@ function Board({ n, onDone }: { n: number; onDone: (misses: number) => void }) {
     } else {
       setMisses((m) => m + 1)
       timer.current = setTimeout(() => {
+        sfx('wrong')
         setMiss([j, i])
         timer.current = setTimeout(() => {
           setMiss([])
@@ -109,21 +112,29 @@ function Board({ n, onDone }: { n: number; onDone: (misses: number) => void }) {
                 className={`mem-card${up ? ' up' : ''}${isMatched ? ' matched' : ''}${miss.includes(i) ? ' miss' : ''}`}
                 style={{ '--i': i } as CSSProperties}
                 onClick={() => flip(i)}
+                data-sfx="none"
                 aria-label={up ? (c.face === 'text' ? c.pair.text : caption(c.pair.key) || '图片') : `卡片 ${i + 1}`}
                 data-pair={window.__E2E__ ? c.pair.key : undefined}
               >
                 <span className="mem-inner">
                   <span className="mem-back" aria-hidden="true">
-                    🚇
+                    <Pic e="🚇" />
                   </span>
                   <span className="mem-front">
                     {c.face === 'text' ? (
-                      <span className="mem-text py">{c.pair.text}</span>
+                      <span className="mem-text py" style={{ '--len': Math.max(...c.pair.text.split(' ').map((t) => [...t].length)) } as CSSProperties}>
+                        {c.pair.text}
+                      </span>
                     ) : (
                       <>
-                        <span className="mem-pic emoji">{c.pair.emoji}</span>
+                        <Pic e={c.pair.emoji} className="mem-pic" />
                         <span className="mem-cap zh">{caption(c.pair.key)}</span>
                       </>
+                    )}
+                    {isMatched && (
+                      <span className="mem-ok" aria-hidden="true">
+                        <Icon name="check-bold" />
+                      </span>
                     )}
                   </span>
                 </span>

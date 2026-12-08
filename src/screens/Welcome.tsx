@@ -1,21 +1,23 @@
+import { Pic, Tile, type Tone } from '../components/art'
 import { Btn } from '../components/ui'
 import { speak } from '../lib/audio'
 import { go } from '../lib/router'
+import { VOICE } from '../voice/lines'
 
-const FEATURES = [
-  { emoji: '🚇', text: '18 个上海地铁站，一站学一课' },
-  { emoji: '🎮', text: '14 种小游戏，边玩边学' },
-  { emoji: '🐲', text: '孵化宠物，喂它、打扮它' },
-  { emoji: '🏆', text: '40 多个成就徽章等你拿' },
+const FEATURES: { pic: string; tone: Tone; text: string }[] = [
+  { pic: '🚇', tone: 'red', text: '18 个上海地铁站，一站学一课' },
+  { pic: '🎮', tone: 'blue', text: '14 种小游戏，边玩边学' },
+  { pic: '🐲', tone: 'green', text: '孵化宠物，喂它、打扮它' },
+  { pic: '🏆', tone: 'purple', text: '40 多个成就徽章等你拿' },
 ]
 
 export function Welcome() {
   return (
     <div className="welcome">
       <div className="welcome-train" aria-hidden="true">
-        <span className="emoji">🚇</span>
-        <span className="emoji">🚃</span>
-        <span className="emoji">🚃</span>
+        <Pic e="🚈" className="car head" />
+        <Pic e="🚋" className="car" />
+        <Pic e="🚋" className="car" />
       </div>
       <h1 className="welcome-title">
         拼音地铁
@@ -25,7 +27,9 @@ export function Welcome() {
       <ul className="welcome-features">
         {FEATURES.map((f) => (
           <li key={f.text} className="card tight">
-            <span className="emoji">{f.emoji}</span>
+            <Tile tone={f.tone} className="wf-tile">
+              <Pic e={f.pic} />
+            </Tile>
             {f.text}
           </li>
         ))}
@@ -34,14 +38,16 @@ export function Welcome() {
         color="#e4002b"
         size="lg"
         sound="whoosh"
+        className="welcome-go"
         onClick={() => {
-          void speak('欢迎来到拼音地铁！')
+          void speak(VOICE.welcome)
           go('/new')
         }}
       >
-        🎫 开始旅程
+        <Pic e="🎫" className="ticket" />
+        开始旅程
       </Btn>
-      <button type="button" className="link small" onClick={() => go('/about')}>
+      <button type="button" className="link small" data-sfx="nav" onClick={() => go('/about')}>
         给家长的说明
       </button>
     </div>

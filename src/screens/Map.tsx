@@ -1,5 +1,7 @@
 import { useEffect, useRef } from 'react'
+import { Icon, Pic } from '../components/art'
 import { Bar, Btn, Stars } from '../components/ui'
+import { IntroEntry } from '../intro/IntroEntry'
 import { SHOP_MAP } from '../data/shop'
 import { STATIONS } from '../data/stations'
 import { go } from '../lib/router'
@@ -9,11 +11,20 @@ import { act, useProfile } from '../store/game'
 import { claimChest, questsToday } from '../store/logic'
 import { currentStation, isPassed, reviewDue, station, stationUnlocked, today } from '../store/selectors'
 import { toast, useUi } from '../store/ui'
+import { VOICE } from '../voice/lines'
 
 const ROW = 132
 const TOP = 78
 const xOf = (i: number) => 50 + 30 * Math.sin(i * 0.9)
 const yOf = (i: number) => TOP + i * ROW
+
+/** Restarts the little "not yet" shake on a locked stop. */
+function shake(el: HTMLElement | null) {
+  if (!el) return
+  el.classList.remove('nope')
+  void el.offsetWidth
+  el.classList.add('nope')
+}
 
 function greeting() {
   const h = new Date().getHours()
@@ -28,24 +39,41 @@ function Quests() {
     const r = act((pp, fx) => claimChest(pp, fx))
     if (!r) return
     const food = SHOP_MAP[r.food]
-    celebrate([{ id: `chest-${Date.now()}`, kind: 'chest', emoji: '🎁', title: '打开宝箱！', text: `得到 ${r.coins} 个金币，还有一份${food?.name ?? '小吃'}！`, coins: r.coins }])
+    celebrate([{ id: `chest-${Date.now()}`, kind: 'chest', emoji: '🎁', title: '打开宝箱！', text: `得到 ${r.coins} 个金币，还有一份${food?.name ?? '小吃'}！`, say: VOICE.chest, coins: r.coins }])
   }
   return (
-    <section className="card quests">
+    <section className="card quests" data-tour="map-quests">
       <div className="row between middle">
-        <h2>📋 今日任务</h2>
+        <h2>
+          <Pic e="📋" className="h-pic" />
+          今日任务
+        </h2>
         {q.claimed ? (
-          <span className="chip ok">宝箱已打开 ✓</span>
+          <span className="chip ok">
+            宝箱已打开
+            <Icon name="check-bold" />
+          </span>
         ) : (
-          <Btn color={q.ready ? '#ff9d2e' : '#bbb'} size="sm" sound={q.ready ? 'coin' : 'bonk'} className={q.ready ? 'chest ready' : 'chest'} onClick={() => (q.ready ? open() : toast('完成三个任务就能打开宝箱哦', '🎁'))}>
-            🎁 {q.ready ? '打开宝箱' : '宝箱'}
+          <Btn
+            color={q.ready ? '#ff9d2e' : '#bbb'}
+            size="sm"
+            sound={q.ready ? 'coin' : 'bonk'}
+            className={q.ready ? 'chest ready' : 'chest'}
+            onClick={(e) => {
+              if (q.ready) return open()
+              shake(e.currentTarget)
+              toast('完成三个任务就能打开宝箱哦', '🎁')
+            }}
+          >
+            <Pic e="🎁" className="chest-pic" />
+            {q.ready ? '打开宝箱' : '宝箱'}
           </Btn>
         )}
       </div>
       <ul className="quest-list">
         {q.items.map(({ quest, progress, done }) => (
           <li key={quest.id} className={done ? 'done' : ''}>
-            <span className="emoji">{done ? '✅' : quest.emoji}</span>
+            <span className="q-ico">{done ? <Icon name="check-bold" /> : <Pic e={quest.emoji} />}</span>
             <span className="grow">{quest.title}</span>
             <span className="small muted">
               {progress}/{quest.target}
@@ -78,8 +106,10 @@ export function MapScreen() {
         <p className="muted">今天坐拼音地铁去哪一站？</p>
       </header>
       {due > 0 && (
-        <button type="button" className="card review-nudge" onClick={() => go('/review')}>
-          <span className="emoji">🔁</span>
+        <button type="button" className="card review-nudge" data-sfx="nav" onClick={() => go('/review')}>
+          <span className="nudge-ico" aria-hidden="true">
+            <Icon name="arrows-clockwise-bold" />
+          </span>
           <span className="grow">
             有 <strong>{due}</strong> 张卡片该复习啦，复习能让记忆更牢固！
           </span>
@@ -87,6 +117,9 @@ export function MapScreen() {
         </button>
       )}
       <Quests />
+      <div className="map-intro">
+        <IntroEntry />
+      </div>
       <div className="metro" style={{ height }}>
         <svg className="metro-track" viewBox={`0 0 100 ${height}`} preserveAspectRatio="none" aria-hidden="true">
           {STATIONS.slice(0, -1).map((s, i) => {
@@ -118,46 +151,49 @@ export function MapScreen() {
               type="button"
               className={`stop ${s.kind}${passed ? ' passed' : ''}${open ? '' : ' locked'}${here ? ' here' : ''}`}
               style={{ left: `${xOf(i)}%`, top: yOf(i), ['--line' as string]: LINE_COLORS[i] }}
-              onClick={() => {
+              data-sfx="nav"
+              data-tour={here ? 'map-station' : undefined}
+              onClick={(e) => {
                 if (!open) {
                   sfx('bonk')
+                  shake(e.currentTarget.querySelector<HTMLElement>('.dot'))
                   toast('先通过前面的车站，才能到这里哦', '🔒')
                   return
                 }
-                sfx('whoosh')
                 go(`/station/${s.n}`)
               }}
               aria-label={`第 ${s.n} 站 ${s.name}${open ? '' : '，还没开通'}`}
             >
-              <span className="dot emoji">{open ? s.emoji : '🔒'}</span>
+              <span className="dot">
+                <Pic e={s.emoji} className="stop-pic" />
+                {!open && (
+                  <span className="lock-badge">
+                    <Icon name="lock-simple-fill" />
+                  </span>
+                )}
+              </span>
               <span className="label">
                 <span className="num">{s.n}</span>
                 {s.name}
               </span>
               {passed && <Stars n={stars} size="sm" />}
-              {here && (
-                <span className="train emoji" aria-hidden="true">
-                  🚇
-                </span>
-              )}
+              {here && <Pic e="🚆" className={xOf(i) > 50 ? 'train left' : 'train'} />}
             </button>
           )
         })}
       </div>
       <div className="map-end card">
+        <Pic e="🎓" className="end-pic" />
         {p.graduated ? (
           <>
-            <div className="emoji big">🎓</div>
             <h2>你已经是拼音小博士啦！</h2>
-            <Btn color="#ff9d2e" onClick={() => go('/certificate')}>
-              📜 看我的毕业证书
+            <Btn color="#ff9d2e" sound="nav" onClick={() => go('/certificate')}>
+              <Pic e="📜" />
+              看我的毕业证书
             </Btn>
           </>
         ) : (
-          <>
-            <div className="emoji big">🎓</div>
-            <p>终点站：通过全部 18 站，拿到“拼音小博士”毕业证书！</p>
-          </>
+          <p>终点站：通过全部 18 站，拿到“拼音小博士”毕业证书！</p>
         )}
       </div>
     </div>

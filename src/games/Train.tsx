@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Activity } from '../components/Activity'
+import { Pic } from '../components/art'
 import { Speaker } from '../components/ui'
 import { GAMES } from '../data/games'
 import { speak } from '../lib/audio'
@@ -10,6 +11,7 @@ import { trainStars } from '../lib/score'
 import { sfx } from '../lib/sfx'
 import { finishGame, type GameRes } from './finish'
 import { GameResults } from './GameResults'
+import { trainNextSay, trainStartSay } from '../voice/lines'
 
 const ROUNDS = 3
 const CARS = 5
@@ -42,7 +44,7 @@ function Round({ set, onDone }: { set: TrainSet; onDone: (mistakes: number) => v
 
   useEffect(() => {
     alive.current = true
-    const t = setTimeout(() => void speak(`按${set.title}的顺序接车厢。第一节是 [${set.items[0]}]`), 300)
+    const t = setTimeout(() => void speak(trainStartSay(set.title, set.items[0])), 300)
     return () => {
       alive.current = false
       clearTimeout(t)
@@ -73,7 +75,7 @@ function Round({ set, onDone }: { set: TrainSet; onDone: (mistakes: number) => v
     setTimeout(() => setShake(null), 500)
     const w = wrongHere + 1
     setWrongHere(w)
-    if (w >= 2) void speak(`下一节是 [${expected}]`)
+    if (w >= 2) void speak(trainNextSay(expected))
   }
 
   return (
@@ -83,9 +85,7 @@ function Round({ set, onDone }: { set: TrainSet; onDone: (mistakes: number) => v
       </p>
       <div className={`train-line${leaving ? ' leaving' : ''}`}>
         <div className="train" aria-label="火车">
-          <span className="loco emoji" aria-hidden="true">
-            🚂
-          </span>
+          <Pic e="🚂" className="loco" />
           {set.items.map((x, i) => (
             <span key={x} className={`carriage${i < placed ? ' on' : ' slot'}`} style={i < placed ? { background: COLORS[i % COLORS.length] } : undefined}>
               <span className="py">{i < placed ? x : '?'}</span>
@@ -106,6 +106,8 @@ function Round({ set, onDone }: { set: TrainSet; onDone: (mistakes: number) => v
               style={{ background: used ? undefined : COLORS[i % COLORS.length] }}
               disabled={used || done}
               onClick={() => tap(x)}
+              data-sfx="none"
+              data-burst="none"
               data-ok={window.__E2E__ && x === expected ? '1' : undefined}
             >
               <span className="py">{x}</span>
@@ -116,7 +118,10 @@ function Round({ set, onDone }: { set: TrainSet; onDone: (mistakes: number) => v
       {done && (
         <div className="train-done">
           <Speaker say={sayAll(set.items)} size="sm" label="再听一遍" />
-          <span className="qv-good">接好啦，开车！</span>
+          <span className="qv-good">
+            <Pic e="🎉" />
+            <span>接好啦，开车！</span>
+          </span>
         </div>
       )}
     </div>

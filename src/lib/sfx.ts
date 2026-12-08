@@ -16,6 +16,17 @@ export type SfxName =
   | 'levelup'
   | 'splash'
   | 'bonk'
+  // gentle UI sounds (see installClickSounds)
+  | 'tick'
+  | 'nav'
+  | 'open'
+  | 'close'
+  | 'toggle'
+  | 'back'
+  | 'select'
+
+/** Sounds the click handler may play; `none` silences an element (data-sfx="none"). */
+export const UI_SFX: readonly SfxName[] = ['tap', 'tick', 'nav', 'open', 'close', 'toggle', 'back', 'select']
 
 let enabled = true
 let volume = 0.5
@@ -88,6 +99,9 @@ function noise(at: number, dur: number, opts: { gain?: number; freq?: number; q?
   src.start(t)
 }
 
+/** ±60 cents so repeated taps don't sound like a machine gun. */
+const vary = (f: number) => f * 2 ** ((Math.random() - 0.5) * 0.1)
+
 const C5 = 523.25
 const E5 = 659.25
 const G5 = 783.99
@@ -95,11 +109,70 @@ const C6 = 1046.5
 const E6 = 1318.5
 const G6 = 1568
 
-export function sfx(name: SfxName) {
+// A "weak" sound (generic click, modal opening) waits one tick and is dropped
+// when a real sound happens in the same moment: tapping "buy" plays the coin,
+// not a click plus a coin.
+let pending: { name: SfxName; timer: number } | null = null
+let lastStrong = -1
+
+/** Plays a sound. `weak` sounds give way to any other sound fired right around them. */
+export function sfx(name: SfxName, opts: { weak?: boolean } = {}) {
   if (!enabled) return
+  const now = performance.now()
+  if (opts.weak) {
+    if (now - lastStrong < 40) return
+    if (pending) clearTimeout(pending.timer)
+    pending = {
+      name,
+      timer: window.setTimeout(() => {
+        pending = null
+        play(name)
+      }, 0),
+    }
+    return
+  }
+  lastStrong = now
+  if (pending) {
+    clearTimeout(pending.timer)
+    pending = null
+  }
+  play(name)
+}
+
+function play(name: SfxName) {
   switch (name) {
     case 'tap':
-      tone(880, 0, 0.06, { type: 'triangle', gain: 0.15 })
+      // a soft bubble "bloop"
+      tone(vary(520), 0, 0.07, { type: 'sine', gain: 0.2, to: vary(900) })
+      tone(vary(1800), 0, 0.03, { type: 'triangle', gain: 0.03 })
+      break
+    case 'tick':
+      tone(vary(1500), 0, 0.035, { type: 'triangle', gain: 0.1 })
+      noise(0, 0.02, { freq: 4500, q: 1.2, gain: 0.06 })
+      break
+    case 'nav':
+      tone(vary(620), 0, 0.08, { type: 'sine', gain: 0.16, to: vary(980) })
+      tone(vary(1320), 0.07, 0.1, { type: 'sine', gain: 0.07 })
+      break
+    case 'select':
+      tone(vary(660), 0, 0.12, { type: 'sine', gain: 0.15, to: vary(990) })
+      tone(vary(990), 0.05, 0.14, { type: 'triangle', gain: 0.07, to: vary(1480) })
+      break
+    case 'back':
+      tone(vary(900), 0, 0.09, { type: 'sine', gain: 0.16, to: vary(500) })
+      break
+    case 'open':
+      tone(G5, 0, 0.12, { type: 'sine', gain: 0.1 })
+      tone(C6, 0.07, 0.22, { type: 'sine', gain: 0.1 })
+      noise(0, 0.12, { freq: 2400, q: 0.8, gain: 0.03 })
+      break
+    case 'close':
+      tone(C6, 0, 0.07, { type: 'sine', gain: 0.09 })
+      tone(G5, 0.05, 0.14, { type: 'sine', gain: 0.09 })
+      break
+    case 'toggle':
+      tone(vary(1200), 0, 0.03, { type: 'square', gain: 0.035 })
+      tone(vary(1800), 0.035, 0.05, { type: 'sine', gain: 0.08 })
       break
     case 'flip':
       noise(0, 0.08, { freq: 3000, q: 0.7, gain: 0.15 })

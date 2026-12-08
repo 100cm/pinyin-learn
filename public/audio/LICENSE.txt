@@ -8,3 +8,6 @@ https://github.com/hugolpz/audio-cmn
 License: Creative Commons Attribution-ShareAlike (CC BY-SA)
 https://creativecommons.org/licenses/by-sa/4.0/
 Files were renamed to ASCII ids; audio content is unchanged.
+
+v/ and vw/ (narration and spoken words) are not from audio-cmn: they were
+generated for this project with MiniMax speech synthesis (scripts/gen-voice.ts).

@@ -1,7 +1,10 @@
 import { useState } from 'react'
 import { sfx } from '../lib/sfx'
 import { useUi } from '../store/ui'
+import { Icon, Pic } from './art'
 import { Btn, Modal } from './ui'
+
+const KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'del', '0', 'ok'] as const
 
 function makeQ() {
   const a = 3 + Math.floor(Math.random() * 7)
@@ -16,11 +19,14 @@ export function ParentGateBody({ onPass, onCancel, hint = '请家长完成下面
   const [bad, setBad] = useState(false)
 
   const press = (d: string) => {
-    sfx('tap')
     setBad(false)
-    if (d === '⌫') return setTyped((t) => t.slice(0, -1))
-    if (d === 'OK') {
+    if (d === 'del') {
+      sfx('tick')
+      return setTyped((t) => t.slice(0, -1))
+    }
+    if (d === 'ok') {
       if (Number(typed) === q.ans) {
+        sfx('unlock')
         unlock(10)
         onPass()
       } else {
@@ -31,13 +37,14 @@ export function ParentGateBody({ onPass, onCancel, hint = '请家长完成下面
       }
       return
     }
+    sfx('tap')
     setTyped((t) => (t.length >= 3 ? t : t + d))
   }
 
   return (
     <div className="gate">
-      <div className="emoji" style={{ fontSize: '3rem' }}>
-        👨‍👩‍👧
+      <div className="gate-pic" aria-hidden="true">
+        <Pic e="👨‍👩‍👧" style={{ fontSize: '3.4rem' }} />
       </div>
       <h2>家长专区</h2>
       <p className="muted small">{hint}</p>
@@ -48,14 +55,21 @@ export function ParentGateBody({ onPass, onCancel, hint = '请家长完成下面
         {typed || (bad ? '再算算' : '\u00a0')}
       </div>
       <div className="keypad">
-        {['1', '2', '3', '4', '5', '6', '7', '8', '9', '⌫', '0', 'OK'].map((d) => (
-          <button key={d} type="button" className={d === 'OK' ? 'ok' : ''} onClick={() => press(d)} aria-label={d === '⌫' ? '删除' : d === 'OK' ? '确定' : d}>
-            {d}
+        {KEYS.map((d) => (
+          <button
+            key={d}
+            type="button"
+            className={d === 'ok' ? 'ok' : d === 'del' ? 'del' : ''}
+            data-sfx="none"
+            onClick={() => press(d)}
+            aria-label={d === 'del' ? '删除' : d === 'ok' ? '确定' : d}
+          >
+            {d === 'del' ? <Icon name="backspace-bold" /> : d === 'ok' ? <Icon name="check-bold" /> : d}
           </button>
         ))}
       </div>
       {onCancel && (
-        <Btn className="ghost" size="sm" onClick={onCancel}>
+        <Btn className="ghost" size="sm" sound="back" onClick={onCancel}>
           返回
         </Btn>
       )}

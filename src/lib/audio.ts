@@ -1,21 +1,29 @@
 /**
  * Speech playback.
  *
- * Markup: `[b]` letter sound · `{ba1}` syllable recording · `{w:ping2_guo3}` word ·
- * anything else is read by the device's Chinese voice when there is one (the game
- * never depends on it: everything spoken as text is also shown on screen).
+ * Markup (see speech.ts): `[b]` letter sound · `{ba1}` syllable recording ·
+ * `{w:ping2_guo3}` word · anything else is narration, played from clips made by
+ * `npm run voice`. A sentence without a clip falls back to the device's Chinese
+ * voice (the game never depends on it: everything spoken is also shown on screen).
  *
  * Recordings carry ~0.3 s of silence on each side, which we trim so blending
  * (b — ā — bā) sounds connected. The 'ong' sound is taken from hong1 with the
- * aspirated h cut off at the voicing onset.
+ * aspirated h cut off at the voicing onset. Narration clips come pre-trimmed.
  */
 import { LETTER_MAP } from '../data/letters'
+import voiceManifest from '../data/voiceManifest.json'
 import { SYLLABLE_SET, WORD_AUDIO_SET } from './items'
 import { baseOf, makeId, toneOf, type Tone } from './pinyin'
+import { isNarratedWord, splitMarkup, voiceKey } from './speech'
 
 const BASE = import.meta.env.BASE_URL
 export const syllableUrl = (id: string) => `${BASE}audio/s/${id}.mp3`
 export const wordUrl = (id: string) => `${BASE}audio/w/${id}.mp3`
+export const narrationUrl = (key: string) => `${BASE}audio/v/${key}.mp3`
+export const narratedWordUrl = (id: string) => `${BASE}audio/vw/${id}.mp3`
+
+const NARRATION: ReadonlySet<string> = new Set(voiceManifest.v)
+const NARRATED_WORDS: ReadonlySet<string> = new Set(voiceManifest.w)
 
 interface Clip {
   buf: AudioBuffer
@@ -28,6 +36,8 @@ interface ClipSeg {
   t: 'clip'
   url: string
   onset?: boolean
+  /** Play as is (narration clips are trimmed when generated). */
+  whole?: boolean
   gain?: number
   /** Fraction of the clip to keep (used for neutral-tone stand-ins). */
   keep?: number
@@ -157,12 +167,13 @@ export function speechBounds(data: Float32Array, rate: number, onset: boolean): 
   return { start: (a * frame) / rate, end: Math.min(data.length, (b + 5) * frame) / rate }
 }
 
-function loadClip(url: string, onset = false): Promise<Clip | null> {
+function loadClip(url: string, onset = false, whole = false): Promise<Clip | null> {
   const key = onset ? `${url}#onset` : url
   let p = clips.get(key)
   if (!p) {
     p = decode(url).then((buf) => {
       if (!buf) return null
+      if (whole) return { buf, start: 0, end: buf.duration, fadeIn: 0.004 }
       const { start, end } = speechBounds(buf.getChannelData(0), buf.sampleRate, onset)
       return { buf, start, end, fadeIn: onset ? 0.015 : 0.004 }
     })
@@ -175,9 +186,6 @@ function loadClip(url: string, onset = false): Promise<Clip | null> {
 }
 
 // ── markup ─────────────────────────────────────────────────────────────────
-
-const TOKEN = /\[([^\]]+)\]|\{([^}]+)\}/g
-const SILENT = /^[\s，。、！？,.!?：:；;~～—\-…]*$/
 
 /** Neutral-tone syllables often have no recording: borrow a short, quiet tone. */
 function neutralStandIn(id: string, prevTone: Tone | null): ClipSeg | null {
@@ -196,6 +204,7 @@ function syllableSeg(id: string, prevTone: Tone | null): ClipSeg | null {
 }
 
 function wordSegs(wordId: string): ClipSeg[] {
+  if (isNarratedWord(wordId) && NARRATED_WORDS.has(wordId)) return [{ t: 'clip', url: narratedWordUrl(wordId), whole: true, gap: 0 }]
   if (WORD_AUDIO_SET.has(wordId)) return [{ t: 'clip', url: wordUrl(wordId), gap: 0 }]
   const ids = wordId.split('_')
   const out: ClipSeg[] = []
@@ -215,31 +224,40 @@ function wordSegs(wordId: string): ClipSeg[] {
   return out
 }
 
+/** Narration sentences with no clip, collected in dev and e2e runs. */
+function noteMissing(text: string) {
+  if (!import.meta.env.DEV && !window.__E2E__) return
+  const list = (window.__voiceMissing ??= [])
+  if (list.includes(text)) return
+  list.push(text)
+  console.warn(`[voice] no narration clip for: ${text} (run npm run voice)`)
+}
+
 export function parseSpeech(markup: string): Seg[] {
   const segs: Seg[] = []
-  const pushText = (s: string) => {
-    const text = s.trim()
-    if (text && !SILENT.test(text)) segs.push({ t: 'tts', text, gap: 0.08 })
-  }
-  let last = 0
-  for (const m of markup.matchAll(TOKEN)) {
-    pushText(markup.slice(last, m.index))
-    last = (m.index ?? 0) + m[0].length
-    if (m[1]) {
-      const l = LETTER_MAP[m[1]]
+  for (const p of splitMarkup(markup)) {
+    if (p.t === 'text') {
+      if (!prefs.tts) continue
+      const key = voiceKey(p.text)
+      if (NARRATION.has(key)) segs.push({ t: 'clip', url: narrationUrl(key), whole: true, gap: 0.18 })
+      else {
+        noteMissing(p.text)
+        segs.push({ t: 'tts', text: p.text, gap: 0.08 })
+      }
+    } else if (p.t === 'letter') {
+      const l = LETTER_MAP[p.id]
       if (l && SYLLABLE_SET.has(l.sound)) segs.push({ t: 'clip', url: syllableUrl(l.sound), onset: l.trim, gap: 0.3 })
-    } else if (m[2].startsWith('w:')) {
-      const ws = wordSegs(m[2].slice(2))
+    } else if (p.t === 'word') {
+      const ws = wordSegs(p.id)
       if (ws.length) {
         ws[ws.length - 1].gap = 0.3
         segs.push(...ws)
       }
     } else {
-      const seg = syllableSeg(m[2], null)
+      const seg = syllableSeg(p.id, null)
       if (seg) segs.push({ ...seg, gap: 0.25 })
     }
   }
-  pushText(markup.slice(last))
   return segs
 }
 
@@ -381,7 +399,7 @@ export async function speak(markup: string): Promise<boolean> {
   const c = audioContext()
   if (c && c.state === 'suspended') void c.resume().catch(() => {})
   setSpeaking(true)
-  const loads = segs.map((s) => (s.t === 'clip' ? loadClip(s.url, s.onset) : null))
+  const loads = segs.map((s) => (s.t === 'clip' ? loadClip(s.url, s.onset, s.whole) : null))
   for (let i = 0; i < segs.length; i++) {
     const s = segs[i]
     if (s.t === 'clip') {
@@ -402,5 +420,5 @@ export async function speak(markup: string): Promise<boolean> {
 /** Warm the cache for upcoming speech (e.g. the next question). */
 export function preload(markup: string) {
   if (!audioContext()) return
-  for (const s of parseSpeech(markup)) if (s.t === 'clip') void loadClip(s.url, s.onset)
+  for (const s of parseSpeech(markup)) if (s.t === 'clip') void loadClip(s.url, s.onset, s.whole)
 }

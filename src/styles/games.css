@@ -48,12 +48,10 @@
   animation: pop-in 0.4s both;
 }
 
-.qv-good::before {
-  content: '🎉';
-  font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
-  font-size: 1.15em;
-  line-height: 1;
-  text-shadow: none;
+.qv-good .pic {
+  font-size: 1.3em;
+  filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.12));
+  animation: wiggle 0.5s ease-in-out 0.25s 2;
 }
 
 /* FourLine fallback (text that can't be laid out in the SVG grid).
@@ -248,6 +246,22 @@
   font-size: 1.5rem;
 }
 
+/* game sticker on the card's top-left corner */
+.qv-deco {
+  position: absolute;
+  top: -18px;
+  left: -14px;
+  z-index: 1;
+  font-size: clamp(2.4rem, 1.8rem + 2vmin, 3.2rem);
+  rotate: -12deg;
+  filter: drop-shadow(0 3px 2px rgba(60, 40, 20, 0.25));
+  animation: g-deco 3.4s ease-in-out infinite;
+}
+
+.qv-stim.joined .qv-deco {
+  animation: g-wave 0.5s ease-in-out 2;
+}
+
 .qv-stim.listen {
   gap: 12px;
   padding: 10px;
@@ -276,6 +290,8 @@
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.75);
   font-weight: 700;
+  text-align: center;
+  text-wrap: balance;
 }
 
 .qv-big {
@@ -288,9 +304,20 @@
   overflow-wrap: anywhere;
 }
 
+/* the word picture floats over a tinted plate */
 .qv-pic {
-  font-size: clamp(3.6rem, 2rem + 8vmin, 6rem);
-  line-height: 1.1;
+  display: grid;
+  place-items: center;
+  padding: 0.06em;
+  border-radius: 50%;
+  background: radial-gradient(circle closest-side, color-mix(in srgb, var(--stim-c) 22%, #fff) 0 94%, transparent 100%);
+  font-size: clamp(4.4rem, min(28vw, 16vh), 8rem);
+  line-height: 1;
+}
+
+.qv-pic .pic {
+  display: block;
+  filter: drop-shadow(0 6px 5px rgba(60, 40, 20, 0.2));
   animation: bob 2.6s ease-in-out infinite;
 }
 
@@ -398,12 +425,10 @@
   opacity: 0.45;
 }
 
-/* split: ✂️ before the syllable */
+/* split: scissors before the syllable */
 .qv .cut {
-  display: inline-block;
   margin-right: 0.15em;
-  font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
-  font-size: 0.6em;
+  font-size: 0.75em;
   vertical-align: middle;
   animation: g-snip 1.2s ease-in-out infinite;
 }
@@ -574,10 +599,34 @@
   }
 }
 
-.qv .opt-emoji {
+.qv .opt-pic {
+  display: block;
   font-size: clamp(2.6rem, 1.6rem + 4vmin, 4.4rem);
-  line-height: 1.1;
-  overflow-wrap: anywhere;
+  filter: drop-shadow(0 3px 2px rgba(60, 40, 20, 0.18));
+}
+
+/* story scenes ("🐶💨"): the pictures stand side by side, slightly overlapping */
+.qv .scene {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  max-width: 100%;
+}
+
+.qv .scene .pic {
+  flex: 0 1 auto;
+  width: 0.8em;
+  min-width: 0;
+  height: 0.8em;
+}
+
+.qv .scene .pic + .pic {
+  margin-left: -0.08em;
+}
+
+.qv .scene.n3 .pic {
+  width: 0.6em;
+  height: 0.6em;
 }
 
 .qv .opt-text {
@@ -602,10 +651,11 @@
   white-space: normal;
 }
 
-.qv.kind-word-pic .opt-emoji,
-.qv.kind-letter-pic .opt-emoji,
-.qv.kind-story .opt-emoji {
-  font-size: clamp(2.4rem, 1rem + 6vmin, 5rem);
+/* picture answers: the pictures are the stars, so make them big */
+.qv.kind-word-pic .opt-pic,
+.qv.kind-letter-pic .opt-pic,
+.qv.kind-story .opt-pic {
+  font-size: clamp(3rem, min(20vw, 13vh), 6.5rem);
 }
 
 /* sort options are basket names in hanzi (平舌音 …) */
@@ -658,8 +708,8 @@
   stroke-width: 3;
 }
 
-.qv .tone-track text {
-  font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+.qv .tone-track .car image {
+  filter: drop-shadow(0 2px 1px rgba(0, 0, 0, 0.3));
 }
 
 .qv .burst {
@@ -667,11 +717,15 @@
   top: -18px;
   right: -12px;
   z-index: 3;
-  font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
   font-size: 2.4rem;
   line-height: 1;
   pointer-events: none;
   animation: g-burst 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.qv .burst .pic {
+  display: block;
+  filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.2));
 }
 
 /* ── question view: feedback states ──────────────────────────────────────── */
@@ -712,11 +766,11 @@
   animation: none;
 }
 
-.qv:not(.qv-balloon):not(.qv-fish):not(.qv-mole) .opt.wrong::after {
-  content: '✕';
+.qv .opt-x {
   position: absolute;
   top: -12px;
   right: -10px;
+  z-index: 3;
   display: grid;
   place-items: center;
   width: 34px;
@@ -725,8 +779,7 @@
   background: var(--bad);
   box-shadow: 0 3px 0 #c9393e;
   color: #fff;
-  font-size: 1.1rem;
-  font-weight: 900;
+  font-size: 1.15rem;
   line-height: 1;
   animation: pop-in 0.3s both;
 }
@@ -841,10 +894,9 @@
   padding: 8px 6px 14px;
   border: 0;
   border-radius: 50% 50% 48% 48% / 56% 56% 44% 44%;
-  background:
-    radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.85) 0 8%, rgba(255, 255, 255, 0) 22%),
-    radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--oc) 55%, #fff) 0%, var(--oc) 55%, var(--od) 100%);
-  box-shadow: inset -8px -10px 18px rgba(0, 0, 0, 0.14);
+  isolation: isolate;
+  background: none;
+  box-shadow: none;
   color: #fff;
   text-shadow:
     2px 0 0 var(--od),
@@ -858,6 +910,18 @@
     g-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards,
     g-float 3.2s ease-in-out infinite;
   animation-delay: calc(var(--i, 0) * 90ms), calc(var(--i, 0) * -0.7s);
+}
+
+/* the rubber skin is its own layer so it can pop and leave the answer behind */
+.qv-balloon .balloon-body {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background:
+    radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.85) 0 8%, rgba(255, 255, 255, 0) 22%),
+    radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--oc) 55%, #fff) 0%, var(--oc) 55%, var(--od) 100%);
+  box-shadow: inset -8px -10px 18px rgba(0, 0, 0, 0.14);
 }
 
 .qv-balloon .opt-1,
@@ -898,7 +962,7 @@
 
 .qv-balloon .opt:active:not(:disabled) {
   translate: 0 4px;
-  box-shadow: inset -8px -10px 18px rgba(0, 0, 0, 0.14);
+  box-shadow: none;
 }
 
 .qv-balloon .opt.wrong {
@@ -912,6 +976,29 @@
   animation: g-fly 1s ease-in forwards;
 }
 
+/* right: the skin pops, knot and string drop, the answer stays as a green tag */
+.qv-balloon .opt.right {
+  --oc: var(--bc);
+}
+
+.qv-balloon .opt.right .balloon-body {
+  animation: g-balloon-pop 0.32s ease-out forwards;
+}
+
+.qv-balloon .opt.right::before,
+.qv-balloon .opt.right::after {
+  animation: g-drop 0.5s ease-in forwards;
+}
+
+.qv-balloon .opt.right .opt-text {
+  padding: 0.05em 0.45em 0.12em;
+  border-radius: 999px;
+  background: var(--ok);
+  box-shadow: 0 5px 0 #1f8a41;
+  text-shadow: none;
+  animation: pop-in 0.35s 0.12s both;
+}
+
 .qv-balloon .burst {
   top: 50%;
   right: auto;
@@ -919,6 +1006,27 @@
   translate: -50% -50%;
   font-size: 5rem;
   animation: g-pop 0.7s ease-out both;
+}
+
+/* confetti bits flying out of the popped skin (they grow with the burst) */
+.qv-balloon .burst::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  box-shadow:
+    -64px -38px 0 var(--bc),
+    60px -44px 0 #ffd54f,
+    -72px 22px 0 #4fb3ff,
+    68px 28px 0 var(--bc),
+    -18px -72px 0 #7ed957,
+    24px 66px 0 #b48cff,
+    -36px 60px 0 #ff6b8b,
+    40px -68px 0 #4fb3ff;
 }
 
 /* ── variant: fish ───────────────────────────────────────────────────────── */
@@ -993,6 +1101,13 @@
   filter: grayscale(0.5);
 }
 
+.qv-fish .burst {
+  top: -34px;
+  right: auto;
+  left: 30%;
+  font-size: 2.8rem;
+}
+
 /* ── variant: mole ───────────────────────────────────────────────────────── */
 
 .qv-mole .opt,
@@ -1031,7 +1146,6 @@
 .qv-mole .mole {
   position: relative;
   display: block;
-  font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
   font-size: clamp(3rem, 2rem + 4vmin, 4.6rem);
   line-height: 1;
   transform-origin: 50% 100%;
@@ -1040,6 +1154,12 @@
     g-mole-up 0.5s cubic-bezier(0.2, 0.9, 0.3, 1) backwards,
     g-mole-bob 2.4s ease-in-out infinite;
   animation-delay: calc(var(--i, 0) * 120ms + 0.15s), calc(var(--i, 0) * 120ms + 0.65s);
+}
+
+.qv-mole .mole-face {
+  display: block;
+  filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.22));
+  transform-origin: 50% 100%;
 }
 
 /* the name sign planted in front of the hole */
@@ -1083,7 +1203,40 @@
 }
 
 .qv-mole .opt.right .mole {
-  animation: g-bonk 0.5s ease-out both;
+  animation: none;
+}
+
+.qv-mole .opt.right .mole-face {
+  animation: g-bonk 0.45s ease-out 0.2s both;
+}
+
+/* whack! the hammer swings down from the upper right and the mole sees stars */
+.qv-mole .hammer {
+  position: absolute;
+  top: -0.42em;
+  right: -0.5em;
+  font-size: 0.8em;
+  transform-origin: 78% 82%;
+  animation: g-hammer 0.55s ease-in both;
+}
+
+.qv-mole .dizzy {
+  position: absolute;
+  top: -0.34em;
+  left: 50%;
+  margin-left: -0.24em;
+  font-size: 0.48em;
+  animation:
+    g-burst 0.4s ease-out 0.3s both,
+    spin 1.6s linear 0.3s infinite;
+}
+
+/* inside .mole, so it hugs the mole's head at every size */
+.qv-mole .burst {
+  top: -0.3em;
+  right: auto;
+  left: -0.95em;
+  font-size: 0.55em;
 }
 
 .qv-mole .opt.right .opt-text {
@@ -1241,7 +1394,6 @@
     repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0 12px, transparent 12px 24px),
     linear-gradient(160deg, #4dd0c1, #26a69a);
   box-shadow: 0 6px 0 #1f7f75;
-  font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
   font-size: clamp(2.2rem, 1.2rem + 4vmin, 3.8rem);
   line-height: 1;
   transition:
@@ -1254,7 +1406,12 @@
   box-shadow: 0 2px 0 #1f7f75;
 }
 
+.memory .mem-back .pic {
+  filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.2));
+}
+
 .memory .mem-front {
+  container-type: size;
   transform: rotateY(180deg);
   border: 4px solid #b2dfdb;
   background: #fff;
@@ -1264,15 +1421,20 @@
 .memory .mem-text {
   font-family: var(--font-py);
   font-size: clamp(1.6rem, 0.8rem + 4.4vmin, 3.4rem);
+  /* fill the card; longer syllables (--len letters) shrink so they stay on one line */
+  font-size: clamp(1.3rem, min(160cqw / (var(--len, 3) + 0.8), 42cqh), 4.6rem);
   font-weight: 700;
   line-height: 1.1;
   text-align: center;
   overflow-wrap: anywhere;
 }
 
+/* as big as the card allows, leaving room for the caption */
 .memory .mem-pic {
-  font-size: clamp(2.4rem, 1.4rem + 4.6vmin, 4.4rem);
-  line-height: 1;
+  display: block;
+  font-size: clamp(2.4rem, min(17vw, 9vh), 5.2rem);
+  font-size: clamp(2.2rem, min(100cqh - 1.5rem, 72cqw), 6rem);
+  filter: drop-shadow(0 3px 2px rgba(60, 40, 20, 0.18));
 }
 
 .memory .mem-cap {
@@ -1297,8 +1459,7 @@
   box-shadow: 0 6px 0 #1f8a41;
 }
 
-.memory .mem-card.matched .mem-front::after {
-  content: '✓';
+.memory .mem-ok {
   position: absolute;
   top: -10px;
   right: -10px;
@@ -1311,7 +1472,6 @@
   box-shadow: 0 3px 0 #1f8a41;
   color: #fff;
   font-size: 1.1rem;
-  font-weight: 900;
   line-height: 1;
   animation: pop-in 0.35s both;
 }
@@ -1362,10 +1522,12 @@
 }
 
 .train-game .loco {
+  display: block;
   flex: none;
   margin-right: -2px;
   font-size: clamp(3.2rem, 1.6rem + 6vmin, 5.4rem);
   line-height: 1;
+  filter: drop-shadow(0 4px 2px rgba(0, 0, 0, 0.18));
   transform-origin: 50% 100%;
   animation: g-chug 0.5s ease-in-out infinite alternate;
 }
@@ -1618,8 +1780,16 @@
 }
 
 .trace .trace-emoji {
-  font-size: clamp(2.4rem, 1.4rem + 4vmin, 4rem);
+  display: grid;
+  place-items: center;
+  font-size: clamp(2.6rem, 1.4rem + 5vmin, 4.4rem);
+  line-height: 1;
   animation: bob 2.4s ease-in-out infinite;
+}
+
+.trace .trace-emoji .pic {
+  display: block;
+  filter: drop-shadow(0 4px 3px rgba(60, 40, 20, 0.18));
 }
 
 .trace .trace-side .speaker-sm {
@@ -1754,9 +1924,14 @@
 }
 
 .quiz-intro .emoji.big {
-  font-size: clamp(3.4rem, 2rem + 5vmin, 5rem);
+  font-size: clamp(3.6rem, 2rem + 6vmin, 5.6rem);
   line-height: 1;
   animation: bob 2.6s ease-in-out infinite;
+}
+
+.quiz-intro .quiz-hero .pic {
+  display: block;
+  filter: drop-shadow(0 6px 4px rgba(60, 40, 20, 0.2));
 }
 
 .quiz-intro h2 {
@@ -1802,6 +1977,12 @@
 .quiz-intro .rules b {
   color: var(--red);
   font-size: 1.25em;
+}
+
+.quiz-intro .rules li .pic {
+  margin-right: 4px;
+  font-size: 1.4em;
+  vertical-align: -0.3em;
 }
 
 /* ── keyframes (g- prefix) ───────────────────────────────────────────────── */
@@ -2208,6 +2389,71 @@
   }
 }
 
+@keyframes g-balloon-pop {
+  0% {
+    scale: 1;
+    opacity: 1;
+  }
+  40% {
+    scale: 1.16;
+    opacity: 1;
+  }
+  100% {
+    scale: 1.5;
+    opacity: 0;
+  }
+}
+
+@keyframes g-drop {
+  to {
+    opacity: 0;
+    margin-top: 28px;
+  }
+}
+
+@keyframes g-hammer {
+  0% {
+    opacity: 0;
+    rotate: 30deg;
+  }
+  30% {
+    opacity: 1;
+    rotate: 40deg;
+  }
+  60% {
+    rotate: -38deg;
+  }
+  78% {
+    rotate: -24deg;
+  }
+  100% {
+    opacity: 1;
+    rotate: -30deg;
+  }
+}
+
+@keyframes g-deco {
+  0%,
+  100% {
+    rotate: -12deg;
+    translate: 0 0;
+  }
+  50% {
+    rotate: -4deg;
+    translate: 0 -3px;
+  }
+}
+
+@keyframes g-wave {
+  0%,
+  100% {
+    rotate: -12deg;
+  }
+  50% {
+    rotate: 24deg;
+  }
+}
+
 /* ── responsive ──────────────────────────────────────────────────────────── */
 
 @media (min-width: 700px) {
@@ -2221,6 +2467,32 @@
   .qv-opts[data-n='5'] {
     grid-template-columns: repeat(5, minmax(0, 1fr));
     width: min(100%, 1000px);
+  }
+}
+
+/* tablets: the lawn is roomy, so bigger moles, holes and signs */
+@media (min-width: 700px) and (min-height: 600px) {
+  .qv-mole .opt,
+  .qv-mole .opt.right,
+  .qv-mole .opt.wrong,
+  .qv-mole .opt.reveal,
+  .qv-mole .opt.dim {
+    --sign-h: clamp(60px, 9.5vmin, 80px);
+    --hole-h: clamp(40px, 6.5vmin, 54px);
+    min-height: clamp(180px, 30vh, 250px);
+  }
+
+  .qv-mole .opt::before {
+    width: min(94%, 230px);
+  }
+
+  .qv-mole .mole {
+    font-size: clamp(4.4rem, 1rem + 8vmin, 6.4rem);
+  }
+
+  .qv-mole .opt-text {
+    min-width: min(100%, 160px);
+    font-size: clamp(2rem, 1rem + 3vmin, 2.8rem);
   }
 }
 
@@ -2307,13 +2579,19 @@
     font-size: 2rem;
   }
 
-  .qv.kind-word-pic .opt-emoji,
-  .qv.kind-letter-pic .opt-emoji {
-    font-size: clamp(2.4rem, 12vw, 3.2rem);
+  .qv.kind-word-pic .opt-pic,
+  .qv.kind-letter-pic .opt-pic {
+    font-size: clamp(2.8rem, min(19vw, 10vh), 4.6rem);
   }
 
-  .qv.kind-story .opt-emoji {
-    font-size: clamp(2rem, 10vw, 2.8rem);
+  .qv.kind-story .opt-pic {
+    font-size: clamp(2.4rem, min(14vw, 8vh), 3.6rem);
+  }
+
+  .qv-deco {
+    top: -14px;
+    left: -10px;
+    font-size: 2.3rem;
   }
 
   .qv .story-tok {
@@ -2392,14 +2670,49 @@
   }
 }
 
-/* small phones (e.g. 375 × 667) */
+/* small phones (e.g. 375 × 667, 360 × 640): everything, including the 答对啦 bar, fits without scrolling */
 @media (max-width: 600px) and (max-height: 700px) {
+  .qv {
+    gap: 8px;
+  }
+
   .qv-fish {
     --opt-h: 72px;
   }
 
+  .qv.kind-pic-word {
+    --opt-h: 66px;
+  }
+
+  .qv-pic {
+    font-size: clamp(4rem, min(26vw, 14vh), 8rem);
+  }
+
+  .qv-stim.listen {
+    gap: 8px;
+  }
+
+  .qv-stim.listen .speaker-lg {
+    width: 84px;
+    height: 84px;
+    font-size: 2.4rem;
+  }
+
   .qv .tone-track {
     width: min(92px, 80%);
+  }
+
+  .qv-tone .opt {
+    padding-top: 6px;
+    padding-bottom: 8px;
+  }
+
+  .qv-foot {
+    min-height: 64px;
+  }
+
+  .qv-foot .btn-lg {
+    min-height: 56px;
   }
 }
 
@@ -2415,7 +2728,13 @@
   }
 
   .qv-pic {
-    font-size: 3rem;
+    font-size: 3.4rem;
+  }
+
+  .qv-deco {
+    top: -10px;
+    left: -8px;
+    font-size: 2rem;
   }
 
   .qv-stim.listen .speaker-lg {

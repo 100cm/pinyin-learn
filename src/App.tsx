@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { BottomNav, TopBar } from './components/Shell'
 import { Celebration, EyeBreak, TimeBanner, TimeUp, Toasts } from './components/Overlays'
 import { GameRouter } from './games/GameRouter'
+import { Intro } from './intro/Intro'
 import { setVoicePrefs } from './lib/audio'
 import { setMusicPrefs, setMusicWanted } from './lib/music'
 import { go, segments, useRoute } from './lib/router'
@@ -22,6 +23,7 @@ import { Review, ReviewRun } from './screens/Review'
 import { Shop } from './screens/Shop'
 import { StationHub } from './screens/StationHub'
 import { Welcome } from './screens/Welcome'
+import { TourLayer } from './tour/Tour'
 import { STATION_COUNT } from './data/stations'
 import { act, useGame, useMaybeProfile } from './store/game'
 import { addTime } from './store/logic'
@@ -69,6 +71,9 @@ function resolve(route: string, hasProfiles: boolean, hasChild: boolean): Resolv
       if (c === 'game' && d) return { shell: 'full', screen: <GameRouter key={route} n={n} id={d} /> }
       return { shell: 'nav', screen: <StationHub key={n} n={n} />, music: true }
     }
+    case 'intro':
+      if (b) return { shell: 'full', screen: <Intro key={route} lesson={b} /> }
+      return { shell: 'nav', screen: <Intro />, music: true }
     case 'pet':
       return { shell: 'nav', screen: <PetScreen />, music: true }
     case 'shop':
@@ -108,6 +113,9 @@ export default function App() {
 
   useEffect(() => {
     window.scrollTo(0, 0)
+    // a smooth scroll still running from the last screen (map, tour) can land one step after the jump
+    const raf = requestAnimationFrame(() => window.scrollTo(0, 0))
+    return () => cancelAnimationFrame(raf)
   }, [route])
 
   useEffect(() => {
@@ -169,6 +177,7 @@ export default function App() {
       {timeUp && <TimeUp />}
       {eyes && <EyeBreak onDone={endEyes} />}
       <Celebration />
+      {profile && !timeUp && <TourLayer route={route} />}
       <Toasts />
     </>
   )

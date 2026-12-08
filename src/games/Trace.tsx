@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as RPointerEvent } from 'react'
 import { Activity } from '../components/Activity'
+import { Icon, Pic } from '../components/art'
 import { Btn, Speaker } from '../components/ui'
 import { GAMES } from '../data/games'
 import { LETTER_MAP } from '../data/letters'
@@ -14,6 +15,7 @@ import { act } from '../store/game'
 import { noteTraced } from '../store/logic'
 import { finishGame, type GameRes } from './finish'
 import { GameResults } from './GameResults'
+import { traceDoneSay, traceStartSay } from '../voice/lines'
 
 const TOP = -0.15
 const HEIGHT = 3.3
@@ -207,14 +209,14 @@ function Game({ n, onDone }: { n: number; onDone: (slips: number) => void }) {
 
   useEffect(() => {
     setOk(false)
-    const t = setTimeout(() => void speak(idx === 0 ? `从绿色圆点开始，跟着小点写 [${text}]` : `[${text}]`), 300)
+    const t = setTimeout(() => void speak(idx === 0 ? traceStartSay(text) : `[${text}]`), 300)
     return () => clearTimeout(t)
   }, [idx, text])
 
   const finish = () => {
     setOk(true)
     act(noteTraced)
-    void speak(`[${text}] 写好啦`)
+    void speak(traceDoneSay(text))
     setTimeout(
       () => {
         if (idx + 1 >= letters.length) onDone(slips.current)
@@ -232,17 +234,25 @@ function Game({ n, onDone }: { n: number; onDone: (slips: number) => void }) {
         <div className="trace-main card">
           <div className="trace-side">
             <div className="trace-letter py">{text}</div>
-            {l?.emoji && <div className="emoji trace-emoji">{l.emoji}</div>}
+            {l?.emoji && (
+              <div className="trace-emoji">
+                <Pic e={l.emoji} />
+              </div>
+            )}
             <Speaker say={`[${text}]`} size="sm" />
           </div>
           <Pad key={`${idx}-${again}`} text={text} onDone={finish} onSlip={() => slips.current++} />
         </div>
         <div className="trace-foot">
           {ok ? (
-            <span className="qv-good">写得真好！</span>
+            <span className="qv-good">
+              <Pic e="🎉" />
+              <span>写得真好！</span>
+            </span>
           ) : (
-            <Btn className="ghost" size="sm" onClick={() => setAgain((a) => a + 1)}>
-              🔁 重写
+            <Btn className="ghost" size="sm" sound="whoosh" onClick={() => setAgain((a) => a + 1)}>
+              <Icon name="arrow-counter-clockwise-bold" />
+              重写
             </Btn>
           )}
           {window.__E2E__ && !ok && (

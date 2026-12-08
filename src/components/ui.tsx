@@ -1,44 +1,32 @@
 import { useEffect, useState, type ButtonHTMLAttributes, type CSSProperties, type ReactNode } from 'react'
 import { onSpeaking, speak, stopSpeech } from '../lib/audio'
-import { sfx } from '../lib/sfx'
+import { sfx, type SfxName } from '../lib/sfx'
+import { Icon, Pic } from './art'
 
 type BtnProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   color?: string
   size?: 'sm' | 'md' | 'lg'
-  /** Sound on press (default: tap). */
-  sound?: Parameters<typeof sfx>[0] | null
+  /** Sound on press (default: the soft tap from lib/feedback; null = silent). */
+  sound?: SfxName | null
 }
 
-export function Btn({ color, size = 'md', sound = 'tap', className = '', style, onClick, children, ...rest }: BtnProps) {
+export function Btn({ color, size = 'md', sound, className = '', style, children, ...rest }: BtnProps) {
   return (
     <button
       type="button"
+      data-sfx={sound === null ? 'none' : sound}
       {...rest}
       className={`btn btn-${size} ${className}`}
       style={{ ...(color ? ({ '--c': color } as CSSProperties) : null), ...style }}
-      onClick={(e) => {
-        if (sound) sfx(sound)
-        onClick?.(e)
-      }}
     >
       {children}
     </button>
   )
 }
 
-export function IconBtn({ label, className = '', onClick, children, ...rest }: ButtonHTMLAttributes<HTMLButtonElement> & { label: string }) {
+export function IconBtn({ label, className = '', children, ...rest }: ButtonHTMLAttributes<HTMLButtonElement> & { label: string }) {
   return (
-    <button
-      type="button"
-      aria-label={label}
-      title={label}
-      {...rest}
-      className={`icon-btn ${className}`}
-      onClick={(e) => {
-        sfx('tap')
-        onClick?.(e)
-      }}
-    >
+    <button type="button" aria-label={label} title={label} {...rest} className={`icon-btn ${className}`}>
       {children}
     </button>
   )
@@ -46,10 +34,10 @@ export function IconBtn({ label, className = '', onClick, children, ...rest }: B
 
 export function Stars({ n, max = 3, size = 'md' }: { n: number; max?: number; size?: 'sm' | 'md' | 'lg' }) {
   return (
-    <span className={`stars stars-${size}`} aria-label={`${n} 颗星`}>
+    <span className={`stars stars-${size}`} aria-label={`${n} 颗星`} role="img">
       {Array.from({ length: max }, (_, i) => (
         <span key={i} className={i < n ? 'star on' : 'star'}>
-          ★
+          <Icon name="star-fill" />
         </span>
       ))}
     </span>
@@ -65,19 +53,46 @@ export function Bar({ value, max, color, label }: { value: number; max: number; 
   )
 }
 
-export function Modal({ onClose, children, className = '' }: { onClose?: () => void; children: ReactNode; className?: string }) {
+export function Modal({
+  onClose,
+  children,
+  className = '',
+  quiet = false,
+}: {
+  onClose?: () => void
+  children: ReactNode
+  className?: string
+  /** No "open" chime (for overlays that play their own fanfare). */
+  quiet?: boolean
+}) {
+  useEffect(() => {
+    if (!quiet) sfx('open', { weak: true })
+  }, [])
   useEffect(() => {
     if (!onClose) return
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      sfx('close', { weak: true })
+      onClose()
+    }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [onClose])
   return (
-    <div className="modal-back" onClick={onClose}>
+    <div
+      className="modal-back"
+      onClick={
+        onClose &&
+        (() => {
+          sfx('close', { weak: true })
+          onClose()
+        })
+      }
+    >
       <div className={`modal ${className}`} role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()}>
         {onClose && (
-          <button type="button" className="modal-x" aria-label="关闭" onClick={onClose}>
-            ✕
+          <button type="button" className="modal-x" aria-label="关闭" onClick={onClose} data-sfx="close">
+            <Icon name="x-bold" />
           </button>
         )}
         {children}
@@ -134,12 +149,15 @@ export function Speaker({
       className={`speaker speaker-${size} ${playing ? 'playing' : ''} ${className}`}
       aria-label={label}
       title={label}
+      data-sfx="none"
       onClick={(e) => {
         e.stopPropagation()
         void play(say)
       }}
     >
-      <span className="speaker-icon">🔊</span>
+      <span className="speaker-icon">
+        <Icon name="speaker-high-fill" />
+      </span>
     </button>
   )
 }
@@ -147,7 +165,7 @@ export function Speaker({
 export function Coins({ n, className = '' }: { n: number; className?: string }) {
   return (
     <span className={`coins ${className}`}>
-      <span className="coin-icon">🪙</span>
+      <Pic e="🪙" className="coin-icon" />
       {n}
     </span>
   )
@@ -158,7 +176,7 @@ export function Page({ title, emoji, children, actions }: { title: string; emoji
     <div className="page">
       <header className="page-head">
         <h1>
-          {emoji && <span className="page-emoji">{emoji}</span>}
+          {emoji && <Pic e={emoji} className="page-emoji" />}
           {title}
         </h1>
         {actions && <div className="page-actions">{actions}</div>}
@@ -178,10 +196,7 @@ export function Tabs<T extends string>({ tabs, value, onChange }: { tabs: { id: 
           role="tab"
           aria-selected={t.id === value}
           className={t.id === value ? 'tab on' : 'tab'}
-          onClick={() => {
-            sfx('tap')
-            onChange(t.id)
-          }}
+          onClick={() => onChange(t.id)}
         >
           {t.label}
         </button>

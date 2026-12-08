@@ -1,5 +1,7 @@
+import { useId, type ReactNode } from 'react'
 import type { Species, Stage } from '../data/pets'
 import { SHOP_MAP } from '../data/shop'
+import { picUrl } from '../lib/pic'
 import type { PetFeeling } from '../store/selectors'
 
 const OUT = '#4a3a33'
@@ -14,6 +16,52 @@ const PAL: Record<Species, { body: string; dark: string; belly: string; inner: s
 const SCALE: Record<Stage, number> = { egg: 1, baby: 0.7, kid: 0.82, teen: 0.92, master: 1 }
 
 export type PetAction = 'eat' | 'play' | 'happy' | null
+
+/** Where a worn picture sits on the pet: centre and size in viewBox units, optional tilt. */
+interface Spot {
+  x: number
+  y: number
+  s: number
+  r?: number
+}
+
+const WEAR_SPOT: Record<string, Spot> = {
+  'hat-bow': { x: 131, y: 45, s: 46, r: 16 },
+  'hat-flower': { x: 69, y: 47, s: 42, r: -14 },
+  'hat-cap': { x: 100, y: 30, s: 62 },
+  'hat-tiger': { x: 100, y: 31, s: 64 },
+  'hat-tophat': { x: 100, y: 23, s: 56 },
+  'hat-crown': { x: 100, y: 25, s: 54 },
+  'hat-doctor': { x: 100, y: 28, s: 62 },
+  'face-glasses': { x: 100, y: 86.5, s: 82 },
+  'face-sun': { x: 100, y: 86.5, s: 82 },
+  'neck-scarf': { x: 106, y: 146, s: 44 },
+  'neck-bell': { x: 100, y: 144, s: 28 },
+  'neck-medal': { x: 100, y: 150, s: 44 },
+}
+
+const SLOT_SPOT: Record<'hat' | 'face' | 'neck', Spot> = {
+  hat: { x: 100, y: 28, s: 58 },
+  face: { x: 100, y: 86.5, s: 82 },
+  neck: { x: 100, y: 146, s: 40 },
+}
+
+function Worn({ id, slot }: { id?: string; slot: 'hat' | 'face' | 'neck' }) {
+  const item = id ? SHOP_MAP[id] : undefined
+  if (!item) return null
+  const { x, y, s, r } = WEAR_SPOT[item.id] ?? SLOT_SPOT[slot]
+  return (
+    <image
+      className={`worn worn-${slot}`}
+      href={picUrl(item.emoji)}
+      x={x - s / 2}
+      y={y - s / 2}
+      width={s}
+      height={s}
+      transform={r ? `rotate(${r} ${x} ${y})` : undefined}
+    />
+  )
+}
 
 export function PetArt({
   species,
@@ -35,6 +83,7 @@ export function PetArt({
   className?: string
   title?: string
 }) {
+  const uid = useId().replace(/[^\w-]/g, '')
   const c = PAL[species]
   if (stage === 'egg') {
     return (
@@ -57,22 +106,47 @@ export function PetArt({
 
   const s = SCALE[stage]
   const eye = species === 'panda' ? '#fff' : OUT
-  const hat = wear?.hat ? SHOP_MAP[wear.hat]?.emoji : undefined
-  const face = wear?.face ? SHOP_MAP[wear.face]?.emoji : undefined
-  const neck = wear?.neck ? SHOP_MAP[wear.neck]?.emoji : undefined
+  const neck = wear?.neck && SHOP_MAP[wear.neck] ? wear.neck : undefined
   const mood = action === 'happy' || action === 'play' ? 'happy' : feeling
+  const eyes: ReactNode =
+    mood === 'happy' ? (
+      <>
+        <path d="M74 88 Q82 76 90 88" fill="none" stroke={eye} strokeWidth="4.5" strokeLinecap="round" />
+        <path d="M110 88 Q118 76 126 88" fill="none" stroke={eye} strokeWidth="4.5" strokeLinecap="round" />
+      </>
+    ) : mood === 'bored' ? (
+      <>
+        <path d="M74 86 L90 86" stroke={eye} strokeWidth="4.5" strokeLinecap="round" />
+        <path d="M110 86 L126 86" stroke={eye} strokeWidth="4.5" strokeLinecap="round" />
+        <circle cx="82" cy="90" r="4" fill={eye} />
+        <circle cx="118" cy="90" r="4" fill={eye} />
+      </>
+    ) : (
+      <g className="eyes">
+        <circle cx="82" cy="85" r={mood === 'hungry' ? 8.5 : 7} fill={species === 'panda' ? '#fff' : OUT} />
+        <circle cx="118" cy="85" r={mood === 'hungry' ? 8.5 : 7} fill={species === 'panda' ? '#fff' : OUT} />
+        {species === 'panda' && (
+          <>
+            <circle cx="82" cy="86" r="4.2" fill="#222" />
+            <circle cx="118" cy="86" r="4.2" fill="#222" />
+          </>
+        )}
+        <circle cx="84.5" cy="82" r="2.4" fill="#fff" />
+        <circle cx="120.5" cy="82" r="2.4" fill="#fff" />
+      </g>
+    )
 
   return (
     <svg viewBox="0 0 200 200" className={`pet-art ${species} ${action ?? ''} ${className}`} role="img" aria-label={title ?? species}>
       {stage === 'master' && (
         <>
           <defs>
-            <radialGradient id={`aura-${species}`}>
+            <radialGradient id={`aura-${uid}`}>
               <stop offset="0" stopColor="#fff4b0" stopOpacity=".95" />
               <stop offset="1" stopColor="#ffd54f" stopOpacity="0" />
             </radialGradient>
           </defs>
-          <circle className="aura" cx="100" cy="112" r="96" fill={`url(#aura-${species})`} />
+          <circle className="aura" cx="100" cy="112" r="96" fill={`url(#aura-${uid})`} />
         </>
       )}
       <ellipse cx="100" cy="192" rx={48 * s} ry="7" fill="rgba(0,0,0,.12)" />
@@ -93,11 +167,19 @@ export function PetArt({
           {/* body */}
           <ellipse cx="100" cy="150" rx="42" ry="37" fill={c.body} stroke={OUT} strokeWidth="4" />
           <ellipse cx="100" cy="156" rx="26" ry="24" fill={c.belly} />
+          {neck === 'neck-tie' && (
+            <>
+              <clipPath id={`shirt-${uid}`}>
+                <ellipse cx="100" cy="150" rx="40" ry="35" />
+              </clipPath>
+              <image className="worn worn-neck" href={picUrl(SHOP_MAP[neck].emoji)} x="56" y="106" width="88" height="88" clipPath={`url(#shirt-${uid})`} />
+            </>
+          )}
           <ellipse cx="62" cy="148" rx="11" ry="15" fill={species === 'panda' ? c.dark : c.body} stroke={OUT} strokeWidth="3.5" transform="rotate(25 62 148)" />
           <ellipse cx="138" cy="148" rx="11" ry="15" fill={species === 'panda' ? c.dark : c.body} stroke={OUT} strokeWidth="3.5" transform="rotate(-25 138 148)" />
           <ellipse cx="80" cy="184" rx="14" ry="8" fill={species === 'panda' ? c.dark : c.body} stroke={OUT} strokeWidth="3.5" />
           <ellipse cx="120" cy="184" rx="14" ry="8" fill={species === 'panda' ? c.dark : c.body} stroke={OUT} strokeWidth="3.5" />
-          {stage === 'teen' && <text x="100" y="160" fontSize="20" textAnchor="middle" dominantBaseline="central">⭐</text>}
+          {stage === 'teen' && <image className="teen-star" href={picUrl('⭐')} x="89" y="149" width="22" height="22" />}
 
           {/* ears and horns */}
           {species === 'cat' && (
@@ -143,32 +225,7 @@ export function PetArt({
           )}
 
           {/* eyes */}
-          {mood === 'happy' ? (
-            <>
-              <path d="M74 88 Q82 76 90 88" fill="none" stroke={eye} strokeWidth="4.5" strokeLinecap="round" />
-              <path d="M110 88 Q118 76 126 88" fill="none" stroke={eye} strokeWidth="4.5" strokeLinecap="round" />
-            </>
-          ) : mood === 'bored' ? (
-            <>
-              <path d="M74 86 L90 86" stroke={eye} strokeWidth="4.5" strokeLinecap="round" />
-              <path d="M110 86 L126 86" stroke={eye} strokeWidth="4.5" strokeLinecap="round" />
-              <circle cx="82" cy="90" r="4" fill={eye} />
-              <circle cx="118" cy="90" r="4" fill={eye} />
-            </>
-          ) : (
-            <g className="eyes">
-              <circle cx="82" cy="85" r={mood === 'hungry' ? 8.5 : 7} fill={species === 'panda' ? '#fff' : OUT} />
-              <circle cx="118" cy="85" r={mood === 'hungry' ? 8.5 : 7} fill={species === 'panda' ? '#fff' : OUT} />
-              {species === 'panda' && (
-                <>
-                  <circle cx="82" cy="86" r="4.2" fill="#222" />
-                  <circle cx="118" cy="86" r="4.2" fill="#222" />
-                </>
-              )}
-              <circle cx="84.5" cy="82" r="2.4" fill="#fff" />
-              <circle cx="120.5" cy="82" r="2.4" fill="#fff" />
-            </g>
-          )}
+          {eyes}
 
           {/* cheeks, nose, mouth */}
           <circle cx="68" cy="102" r="7.5" fill="#ff8fa3" opacity=".5" />
@@ -195,21 +252,19 @@ export function PetArt({
           )}
 
           {/* clothes */}
-          {neck && (
-            <text x="100" y="128" fontSize="30" textAnchor="middle" dominantBaseline="central">
-              {neck}
-            </text>
+          {(neck === 'neck-scarf' || neck === 'neck-bell') && (
+            <path
+              d="M62 116 Q100 150 138 116"
+              fill="none"
+              stroke={neck === 'neck-scarf' ? '#f0465f' : '#e53935'}
+              strokeWidth={neck === 'neck-scarf' ? 12 : 6}
+              strokeLinecap="round"
+            />
           )}
-          {face && (
-            <text x="100" y="86" fontSize="54" textAnchor="middle" dominantBaseline="central">
-              {face}
-            </text>
-          )}
-          {hat && (
-            <text x="100" y="34" fontSize="46" textAnchor="middle" dominantBaseline="central">
-              {hat}
-            </text>
-          )}
+          {neck !== 'neck-tie' && <Worn id={neck} slot="neck" />}
+          <Worn id={wear?.face} slot="face" />
+          {wear?.face === 'face-glasses' && eyes}
+          <Worn id={wear?.hat} slot="hat" />
         </g>
       </g>
     </svg>

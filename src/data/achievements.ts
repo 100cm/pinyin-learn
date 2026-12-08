@@ -5,6 +5,7 @@ import { ALL_GAME_IDS } from './games'
 import { DRILLS } from '../lib/questions'
 import { cardStats, isPassed, passedCount, totalStars } from '../store/selectors'
 import type { Profile } from '../store/types'
+import { INTRO_IDS } from './intro'
 
 export type AchievementGroup = 'learn' | 'practice' | 'drill' | 'habit' | 'collect' | 'pet'
 
@@ -38,6 +39,7 @@ const level = (p: Profile) => petLevel(p.pet.xp).level
 
 export const ACHIEVEMENTS: Achievement[] = [
   // 拼音之路
+  { id: 'intro', group: 'learn', emoji: '🐣', title: '拼音启蒙', desc: '学完「认识拼音」', coins: 20, goal: (p) => [p.intro.filter((x) => (INTRO_IDS as readonly string[]).includes(x)).length, INTRO_IDS.length] },
   { id: 'first-station', group: 'learn', emoji: '🚇', title: '出发啦', desc: '通过第 1 站', coins: 10, goal: passed(1) },
   { id: 'singles', group: 'learn', emoji: '🔤', title: '单韵母宝宝', desc: '学会 6 个单韵母', coins: 20, goal: passed(2) },
   { id: 'stations-5', group: 'learn', emoji: '🎫', title: '小乘客', desc: '通过 5 个站', coins: 30, goal: count(passedCount, 5) },

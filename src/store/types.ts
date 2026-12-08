@@ -107,6 +107,10 @@ export interface Profile {
   graduated?: number
   /** Extra minutes granted by a parent today. */
   bonusTime?: { day: number; minutes: number }
+  /** Finished "认识拼音" lessons (src/data/intro.ts). */
+  intro: string[]
+  /** Guided tours and "how to play" cards already shown. */
+  seen: string[]
 }
 
 export interface RootData {
@@ -124,4 +128,6 @@ export interface Celebration {
   title: string
   text: string
   coins?: number
+  /** What to read aloud (speech markup) when it differs from title + text, e.g. no names. */
+  say?: string
 }

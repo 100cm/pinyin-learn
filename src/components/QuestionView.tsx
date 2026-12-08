@@ -2,15 +2,63 @@ import { useEffect, type CSSProperties } from 'react'
 import { zonesOf } from '../data/strokes'
 import { sentenceTokens } from '../data/vocab'
 import { speak } from '../lib/audio'
+import { EMOJI_RE, picUrl } from '../lib/pic'
 import { toneOf } from '../lib/pinyin'
 import type { Opt, Question } from '../lib/questions'
 import type { Session } from '../lib/session'
+import { sfx, type SfxName } from '../lib/sfx'
+import { Icon, Pic } from './art'
 import { FourLine } from './FourLine'
 import { Btn, Speaker } from './ui'
 
 export type Variant = 'balloon' | 'fish' | 'mole' | 'tone' | 'blend' | 'picture' | 'read' | 'sort' | 'split' | 'grid' | 'story' | 'plain'
 
 const BALLOON = ['#ff6b8b', '#4fb3ff', '#ffc93c', '#7ed957', '#b48cff']
+
+/** The arcade games' own sound when the right target is hit (layered on the session's chime). */
+const HIT: Partial<Record<Variant, SfxName>> = { balloon: 'pop', fish: 'splash', mole: 'bonk' }
+
+/** What bursts out of the right option. */
+const BURST: Partial<Record<Variant, string>> = { balloon: '💥', fish: '💦' }
+
+/** Games whose targets show a wrong pick themselves (grey balloon, fish, mole ducking). */
+const OWN_MISS: Variant[] = ['balloon', 'fish', 'mole']
+
+/** A sticker on the question card so the games look different from each other. */
+const DECO: Partial<Record<Question['kind'], string>> = {
+  blend: '🪄',
+  'u-rule': '🪄',
+  'word-pic': '📖',
+  sort: '🧺',
+  grid: '📏',
+  story: '📜',
+}
+
+const reducedMotion = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
+
+function Deco({ kind }: { kind: Question['kind'] }) {
+  const e = DECO[kind]
+  return e ? <Pic e={e} className="qv-deco" /> : null
+}
+
+/** A data picture. Story scenes hold several emoji ("🐶💨"): one picture each, side by side. */
+function Scene({ e, className = '' }: { e: string; className?: string }) {
+  const parts = e.match(EMOJI_RE) ?? []
+  if (parts.length < 2) return <Pic e={e} className={className} />
+  return (
+    <span className={`${className} scene n${Math.min(parts.length, 3)}`}>
+      {parts.map((p, i) => (
+        <Pic key={i} e={p} />
+      ))}
+    </span>
+  )
+}
+
+function choose(s: Session, q: Question, variant: Variant, key: string) {
+  const hit = HIT[variant]
+  if (hit && key === q.answer && s.phase === 'ask' && !s.wrong.includes(key)) sfx(hit)
+  s.pick(key)
+}
 
 const TRACK: Record<number, string> = {
   1: 'M8 14 L92 14',
@@ -21,17 +69,18 @@ const TRACK: Record<number, string> = {
 
 function ToneTrack({ tone, ride }: { tone: number; ride: boolean }) {
   const d = TRACK[tone]
+  // a new key remounts the SVG so the ride starts on a fresh animation timeline
   return (
-    <svg className="tone-track" viewBox="0 0 100 52" aria-hidden="true">
+    <svg key={ride ? 'ride' : 'idle'} className="tone-track" viewBox="0 0 100 52" aria-hidden="true">
       {d ? (
         <>
           <path d={d} className="rail" />
           <path d={d} className="rail-top" />
           {ride && (
-            <text fontSize="20" textAnchor="middle" dominantBaseline="central">
-              🚃
-              <animateMotion dur="0.9s" fill="freeze" path={d} rotate="auto" />
-            </text>
+            <g className="car">
+              <animateMotion dur={reducedMotion() ? '0.01s' : '0.9s'} fill="freeze" path={d} rotate="auto" />
+              <image href={picUrl('🚃')} x="-13" y="-22" width="26" height="26" />
+            </g>
           )}
         </>
       ) : (
@@ -63,7 +112,11 @@ function Stimulus({ q, s }: { q: Question; s: Session }) {
     case 'pic-word':
       return (
         <div className="qv-stim">
-          <div className="qv-pic emoji">{q.show.emoji}</div>
+          {q.show.emoji && (
+            <div className="qv-pic">
+              <Scene e={q.show.emoji} />
+            </div>
+          )}
           <div className="qv-hint zh">{q.show.hint}</div>
           <Speaker say={q.say} size="sm" />
         </div>
@@ -71,6 +124,7 @@ function Stimulus({ q, s }: { q: Question; s: Session }) {
     case 'word-pic':
       return (
         <div className="qv-stim">
+          <Deco kind={q.kind} />
           <div className="qv-big py">{q.show.text}</div>
           {answered ? (
             <div className="qv-reveal zh">{q.show.reveal}</div>
@@ -84,6 +138,7 @@ function Stimulus({ q, s }: { q: Question; s: Session }) {
     case 'u-rule':
       return (
         <div className={`qv-stim${answered ? ' joined' : ''}`}>
+          <Deco kind={q.kind} />
           <div className="qv-parts">
             {(q.show.parts ?? []).map((t, i) => (
               <span key={i} className="part-wrap">
@@ -102,7 +157,7 @@ function Stimulus({ q, s }: { q: Question; s: Session }) {
       return (
         <div className="qv-stim">
           <div className="qv-big py">
-            <span className="cut">✂️</span>
+            <Pic e="✂️" className="cut" />
             {q.show.text}
           </div>
           <Speaker say={q.say} size="sm" />
@@ -119,6 +174,7 @@ function Stimulus({ q, s }: { q: Question; s: Session }) {
     case 'sort':
       return (
         <div className="qv-stim">
+          <Deco kind={q.kind} />
           <div className="qv-big py sort-item">{q.show.text}</div>
           <Speaker say={q.say} size="sm" />
         </div>
@@ -126,6 +182,7 @@ function Stimulus({ q, s }: { q: Question; s: Session }) {
     case 'grid':
       return (
         <div className="qv-stim">
+          <Deco kind={q.kind} />
           <div className="qv-big py">{q.show.text}</div>
           {answered ? <div className="qv-reveal">{q.show.reveal}</div> : <span className="small muted">看清它的个子：高的、矮的、还是长尾巴？</span>}
           <Speaker say={q.say} size="sm" />
@@ -134,10 +191,11 @@ function Stimulus({ q, s }: { q: Question; s: Session }) {
     case 'story':
       return (
         <div className="qv-stim story">
+          <Deco kind={q.kind} />
           <p className="story-line">
             {sentenceTokens(q.show.text ?? '').map((t, i) => (
               <span key={i} className="story-tok-wrap">
-                <button type="button" className="story-tok py" onClick={() => void speak(`{${t.id}}`)}>
+                <button type="button" className="story-tok py" data-sfx="none" onClick={() => void speak(`{${t.id}}`)}>
                   {t.text}
                 </button>
                 {t.punct && <span className="punct">{t.punct}</span>}
@@ -157,19 +215,34 @@ function OptionButton({ o, i, q, s, variant }: { o: Opt; i: number; q: Question;
   const answered = s.phase === 'right' || s.phase === 'reveal'
   const state = crossed ? 'wrong' : answered && isAns ? (s.chosen === o.key ? 'right' : 'reveal') : answered ? 'dim' : ''
   const label = [o.text, o.sub].filter(Boolean).join(' ') || undefined
+  const burst = state === 'right' && (
+    <span className="burst" aria-hidden="true">
+      <Pic e={BURST[variant] ?? '✨'} />
+    </span>
+  )
   return (
     <button
       type="button"
       className={`opt opt-${i} ${state}`}
       style={{ '--i': i, '--bc': BALLOON[i % BALLOON.length] } as CSSProperties}
       disabled={s.phase !== 'ask' || crossed}
-      onClick={() => s.pick(o.key)}
-      aria-label={label}
+      onClick={() => choose(s, q, variant, o.key)}
+      aria-label={label ?? `选项 ${i + 1}`}
+      data-sfx="none"
+      data-burst="none"
       data-ok={window.__E2E__ && isAns ? '1' : undefined}
     >
+      {variant === 'balloon' && <span className="balloon-body" aria-hidden="true" />}
       {variant === 'mole' && (
         <span className="mole" aria-hidden="true">
-          🐹
+          <Pic e="🐹" className="mole-face" />
+          {state === 'right' && (
+            <>
+              <Pic e="🔨" className="hammer" />
+              <Pic e="💫" className="dizzy" />
+              {burst}
+            </>
+          )}
         </span>
       )}
       {variant === 'tone' && <ToneTrack tone={toneOf(o.key)} ride={state === 'right'} />}
@@ -182,14 +255,15 @@ function OptionButton({ o, i, q, s, variant }: { o: Opt; i: number; q: Question;
           label={`选项 ${i + 1}`}
         />
       )}
-      {o.emoji && <span className="opt-emoji emoji">{o.emoji}</span>}
+      {o.emoji && <Scene e={o.emoji} className="opt-pic" />}
       {o.text && <span className="opt-text py">{o.text}</span>}
       {o.sub && <span className="opt-sub">{o.sub}</span>}
-      {state === 'right' && (
-        <span className="burst" aria-hidden="true">
-          {variant === 'balloon' ? '💥' : '✨'}
+      {state === 'wrong' && !OWN_MISS.includes(variant) && (
+        <span className="opt-x" aria-hidden="true">
+          <Icon name="x-bold" />
         </span>
       )}
+      {variant !== 'mole' && burst}
     </button>
   )
 }
@@ -200,7 +274,7 @@ export function QuestionView({ s, variant = 'plain' }: { s: Session; variant?: V
     const onKey = (e: KeyboardEvent) => {
       if (!q || e.altKey || e.ctrlKey || e.metaKey) return
       const n = Number(e.key)
-      if (n >= 1 && n <= q.options.length) s.pick(q.options[n - 1].key)
+      if (n >= 1 && n <= q.options.length) choose(s, q, variant, q.options[n - 1].key)
       else if (e.key === ' ' || e.key === 'r') {
         e.preventDefault()
         s.replay()
@@ -208,7 +282,7 @@ export function QuestionView({ s, variant = 'plain' }: { s: Session; variant?: V
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [q, s])
+  }, [q, s, variant])
   if (!q) return null
   return (
     <div className={`qv qv-${variant} kind-${q.kind}`}>
@@ -224,11 +298,17 @@ export function QuestionView({ s, variant = 'plain' }: { s: Session; variant?: V
       </div>
       <div className="qv-foot">
         {s.phase === 'reveal' && (
-          <Btn color="#2fb85a" size="lg" onClick={s.next} autoFocus>
-            下一题 ➜
+          <Btn color="#2fb85a" size="lg" sound="tick" onClick={s.next} autoFocus>
+            下一题
+            <Icon name="arrow-right-bold" />
           </Btn>
         )}
-        {s.phase === 'right' && <div className="qv-good">{s.combo >= 3 ? `连对 ${s.combo} 题！` : '答对啦！'}</div>}
+        {s.phase === 'right' && (
+          <div className="qv-good">
+            <Pic e="🎉" />
+            <span>{s.combo >= 3 ? `连对 ${s.combo} 题！` : '答对啦！'}</span>
+          </div>
+        )}
       </div>
     </div>
   )

@@ -1,0 +1,5100 @@
+{
+ "config": "{\"MODEL\":\"minimax-speech-2.8-turbo\",\"VOICE\":{\"voice_id\":\"minimax_55e81114-ce7e-4ca1\",\"speed\":1,\"vol\":1,\"pitch\":0},\"PEAK_DB\":-1.5,\"ENCODE\":[\"-ar\",\"24000\",\"-ac\",\"1\",\"-c:a\",\"libmp3lame\",\"-b:a\",\"48k\"],\"trim\":2}",
+ "clips": {
+  "v:102gt7e4xq3": {
+   "text": "点一点，把它们拆开。",
+   "dict": []
+  },
+  "v:104bcvml7gr": {
+   "text": "完成1次特训！",
+   "dict": []
+  },
+  "v:105duut2zzz": {
+   "text": "太棒了！",
+   "dict": []
+  },
+  "v:10f7ck35wyd": {
+   "text": "宠物升到28级啦！",
+   "dict": []
+  },
+  "v:10i1nkyaas5": {
+   "text": "破壳啦。",
+   "dict": []
+  },
+  "v:10kqls447f1": {
+   "text": "长成少年啦，样子变了哦！",
+   "dict": [
+    "长成/(zhang3)(cheng2)"
+   ]
+  },
+  "v:10rm7m0rrh2": {
+   "text": "宠物升到17级啦！",
+   "dict": []
+  },
+  "v:10vd79dj812": {
+   "text": "拼音地铁向第11站出发！",
+   "dict": [
+    "地铁/(di4)(tie3)",
+    "拼音/(pin1)(yin1)"
+   ]
+  },
+  "v:10w9xylnovu": {
+   "text": "跟着熊猫站长，一站一站学。",
+   "dict": [
+    "熊猫/(xiong2)(mao1)",
+    "站长/(zhan4)(zhang3)",
+    "跟着/(gen1)(zhe5)"
+   ]
+  },
+  "v:113k0zdy5he": {
+   "text": "按韵母表的顺序接车厢。",
+   "dict": [
+    "韵母表/(yun4)(mu3)(biao3)"
+   ]
+  },
+  "v:11644j5srqw": {
+   "text": "给宠物打扮一次！",
+   "dict": [
+    "打扮/(da3)(ban5)"
+   ]
+  },
+  "v:117ewax2pnl": {
+   "text": "粢饭团真好吃！",
+   "dict": [
+    "粢饭团/(ci2)(fan4)(tuan2)"
+   ]
+  },
+  "v:11e4q9iicrz": {
+   "text": "宠物升到24级啦！",
+   "dict": []
+  },
+  "v:11mgts9fnzn": {
+   "text": "再听一听：",
+   "dict": []
+  },
+  "v:11t3n0742zi": {
+   "text": "白鸽子",
+   "dict": [
+    "鸽子/(ge1)(zi5)"
+   ]
+  },
+  "v:11t6l1pv5bj": {
+   "text": "拼音地铁向第7站出发！",
+   "dict": [
+    "地铁/(di4)(tie3)",
+    "拼音/(pin1)(yin1)"
+   ]
+  },
+  "v:11uyinivoh9": {
+   "text": "通过声母大复习（第11站）！",
+   "dict": [
+    "声母/(sheng1)(mu3)"
+   ]
+  },
+  "v:11zjdkc34q4": {
+   "text": "选出它的拼音！",
+   "dict": [
+    "拼音/(pin1)(yin1)"
+   ]
+  },
+  "v:122jboaoom0": {
+   "text": "连续7天学拼音！",
+   "dict": [
+    "拼音/(pin1)(yin1)"
+   ]
+  },
+  "v:1241ct0twhi": {
+   "text": "复韵母",
+   "dict": [
+    "复韵母/(fu4)(yun4)(mu3)"
+   ]
+  },
+  "v:124kn3ivl8i": {
+   "text": "你好！",
+   "dict": []
+  },
+  "v:12ew2r4fe3i": {
+   "text": "对！",
+   "dict": []
+  },
+  "v:12kkxt5fc2h": {
+   "text": "二声，是上坡路。",
+   "dict": [
+    "二声/(er4)(sheng1)"
+   ]
+  },
+  "v:12vbafxdqzr": {
+   "text": "陪我玩一会儿吧！",
+   "dict": []
+  },
+  "v:12vuvixc99g": {
+   "text": "是特殊韵母，它不和声母拼，自己就能当音节。",
+   "dict": [
+    "声母/(sheng1)(mu3)",
+    "音节/(yin1)(jie2)",
+    "韵母/(yun4)(mu3)"
+   ]
+  },
+  "v:12yppp9kqti": {
+   "text": "宠物升到49级啦！",
+   "dict": []
+  },
+  "v:12zhl6duw00": {
+   "text": "宠物升到6级啦！",
+   "dict": []
+  },
+  "v:133nsh2bq80": {
+   "text": "陆家嘴站开通啦！",
+   "dict": [
+    "陆家嘴/(lu4)(jia1)(zui3)"
+   ]
+  },
+  "v:133waivfmw7": {
+   "text": "选出拼好的那个！",
+   "dict": []
+  },
+  "v:13ge9n0hiub": {
+   "text": "陆家嘴站到了。",
+   "dict": [
+    "陆家嘴/(lu4)(jia1)(zui3)"
+   ]
+  },
+  "v:13muzclmtcv": {
+   "text": "按整体认读音节的顺序接车厢。",
+   "dict": [
+    "整体认读/(zheng3)(ti3)(ren4)(du2)",
+    "音节/(yin1)(jie2)"
+   ]
+  },
+  "v:13qwmuwn2gj": {
+   "text": "一件衣服晾起来，牙齿对齐",
+   "dict": [
+    "衣服/(yi1)(fu5)"
+   ]
+  },
+  "v:13uranwbs9y": {
+   "text": "学会了就来闯关。",
+   "dict": []
+  },
+  "v:13uwrgidedx": {
+   "text": "相亲又相爱",
+   "dict": []
+  },
+  "v:144n04dsy3b": {
+   "text": "宠物升到20级啦！",
+   "dict": []
+  },
+  "v:1478q6qethm": {
+   "text": "四声降。",
+   "dict": [
+    "四声/(si4)(sheng1)"
+   ]
+  },
+  "v:14esp3n9tnc": {
+   "text": "连续7天。",
+   "dict": []
+  },
+  "v:14euo17roo0": {
+   "text": "这是宠物的家。",
+   "dict": []
+  },
+  "v:14kmdpbo329": {
+   "text": "摸摸它，它会很开心！",
+   "dict": []
+  },
+  "v:14qpie56w0v": {
+   "text": "住在中格",
+   "dict": [
+    "中格/(zhong1)(ge2)"
+   ]
+  },
+  "v:14sbum8vz63": {
+   "text": "拼音像个小喇叭，帮汉字说话。",
+   "dict": [
+    "喇叭/(la3)(ba5)",
+    "拼音/(pin1)(yin1)"
+   ]
+  },
+  "v:14tx551hi9v": {
+   "text": "去商店，用金币买新东西吧！",
+   "dict": []
+  },
+  "v:14wechhr7ad": {
+   "text": "这是",
+   "dict": []
+  },
+  "v:14z3439w698": {
+   "text": "豫园站闯关考试！",
+   "dict": [
+    "豫园/(yu4)(yuan2)"
+   ]
+  },
+  "v:15122fnrp56": {
+   "text": "韵母一共有二十四个。",
+   "dict": [
+    "一共/(yi2)(gong4)",
+    "韵母/(yun4)(mu3)"
+   ]
+  },
+  "v:153l9np23wy": {
+   "text": "你是我最好的朋友！",
+   "dict": []
+  },
+  "v:159yvslyuj5": {
+   "text": "听听音乐",
+   "dict": [
+    "音乐/(yin1)(yue4)"
+   ]
+  },
+  "v:15aoh8b408": {
+   "text": "宠物升到31级啦！",
+   "dict": []
+  },
+  "v:15kaxb87dug": {
+   "text": "过关啦！",
+   "dict": []
+  },
+  "v:15ndy0dk5di": {
+   "text": "两个门洞",
+   "dict": []
+  },
+  "v:15p9qarg4og": {
+   "text": "宠物升到46级啦！",
+   "dict": []
+  },
+  "v:15rbw2es3ff": {
+   "text": "多练一练，会更棒！",
+   "dict": []
+  },
+  "v:15wp479tkng": {
+   "text": "大狮子",
+   "dict": [
+    "狮子/(shi1)(zi5)"
+   ]
+  },
+  "v:15ycsro07pa": {
+   "text": "蜘蛛织网",
+   "dict": [
+    "蜘蛛/(zhi1)(zhu1)"
+   ]
+  },
+  "v:163j980pfmh": {
+   "text": "宠物升到29级啦！",
+   "dict": []
+  },
+  "v:164ox92wawx": {
+   "text": "捧起大奖杯",
+   "dict": [
+    "奖杯/(jiang3)(bei1)"
+   ]
+  },
+  "v:167e5hizboa": {
+   "text": "新天地有很多石库门老房子，这是上海特别的房子。",
+   "dict": [
+    "上海/(shang4)(hai3)",
+    "新天地/(xin1)(tian1)(di4)"
+   ]
+  },
+  "v:16djet8a9g6": {
+   "text": "拼音地铁向第17站出发！",
+   "dict": [
+    "地铁/(di4)(tie3)",
+    "拼音/(pin1)(yin1)"
+   ]
+  },
+  "v:16ukipm1abk": {
+   "text": "声调就像四条小路。",
+   "dict": [
+    "声调/(sheng1)(diao4)"
+   ]
+  },
+  "v:170r7iv5lf0": {
+   "text": "上海科技馆站开通啦！",
+   "dict": [
+    "上海科技馆/(shang4)(hai3)(ke1)(ji4)(guan3)"
+   ]
+  },
+  "v:175kn3mbv0p": {
+   "text": "哪一个写对了？",
+   "dict": []
+  },
+  "v:17oyot3xbt": {
+   "text": "5个站闯关拿到3颗星！",
+   "dict": []
+  },
+  "v:182gx75yjvi": {
+   "text": "红红太阳",
+   "dict": [
+    "太阳/(tai4)(yang2)"
+   ]
+  },
+  "v:184w76gug7d": {
+   "text": "团团，圆滚滚的熊猫，爱吃又爱睡",
+   "dict": [
+    "熊猫/(xiong2)(mao1)"
+   ]
+  },
+  "v:185zvvlyh6a": {
+   "text": "闯关高手。",
+   "dict": []
+  },
+  "v:189f0htix7o": {
+   "text": "全对了！",
+   "dict": []
+  },
+  "v:18t401rbpya": {
+   "text": "弯弯小月牙",
+   "dict": [
+    "月牙/(yue4)(ya2)"
+   ]
+  },
+  "v:18ytmuzxshg": {
+   "text": "我戴上小领带啦，好看吗？",
+   "dict": [
+    "好看/(hao3)(kan4)",
+    "小领带/(xiao3)(ling3)(dai4)"
+   ]
+  },
+  "v:191d3xdwrml": {
+   "text": "韵母在音节的后面哦。",
+   "dict": [
+    "音节/(yin1)(jie2)",
+    "韵母/(yun4)(mu3)"
+   ]
+  },
+  "v:191s5c39i9u": {
+   "text": "宠物升到44级啦！",
+   "dict": []
+  },
+  "v:19eac7ukfcu": {
+   "text": "听一听，是第几声？",
+   "dict": []
+  },
+  "v:19eaff58u6s": {
+   "text": "宠物升到51级啦！",
+   "dict": []
+  },
+  "v:1a6cqmumhbi": {
+   "text": "跟读录音10次！",
+   "dict": []
+  },
+  "v:1a6tptdzytx": {
+   "text": "看看它怎么写，跟着描一描！",
+   "dict": [
+    "跟着/(gen1)(zhe5)"
+   ]
+  },
+  "v:1ach36pzza4": {
+   "text": "上海科技馆站的字母都认识啦！",
+   "dict": [
+    "上海科技馆/(shang4)(hai3)(ke1)(ji4)(guan3)"
+   ]
+  },
+  "v:1aiidz8pkx8": {
+   "text": "14种游戏都玩过！",
+   "dict": []
+  },
+  "v:1aje68yjve": {
+   "text": "翻开两张卡片，找到字母和它的图片",
+   "dict": [
+    "卡片/(ka3)(pian4)"
+   ]
+  },
+  "v:1ajw1a6igaw": {
+   "text": "还有一些音节，不用拆开。",
+   "dict": [
+    "还有/(hai2)(you3)",
+    "音节/(yin1)(jie2)"
+   ]
+  },
+  "v:1ak78f9h0q7": {
+   "text": "想复习哪一课，就点一点。",
+   "dict": []
+  },
+  "v:1amaxxj3291": {
+   "text": "声母是",
+   "dict": [
+    "声母/(sheng1)(mu3)"
+   ]
+  },
+  "v:1asko6uaerg": {
+   "text": "拼在一起，应该怎么写？",
+   "dict": []
+  },
+  "v:1avpbrknwvj": {
+   "text": "宠物升到5级啦！",
+   "dict": []
+  },
+  "v:1az68ulg6a8": {
+   "text": "学得越多，它就长得越快哦！",
+   "dict": [
+    "长得/(zhang3)(de5)"
+   ]
+  },
+  "v:1b0iwer6znt": {
+   "text": "左下半圆",
+   "dict": []
+  },
+  "v:1b5oxlrevx6": {
+   "text": "先学完前面的课吧。",
+   "dict": []
+  },
+  "v:1ba48odroy3": {
+   "text": "宠物升到14级啦！",
+   "dict": []
+  },
+  "v:1bfllh3auhd": {
+   "text": "宠物升到53级啦！",
+   "dict": []
+  },
+  "v:1bhoisvbwcf": {
+   "text": "这是你的金币。",
+   "dict": []
+  },
+  "v:1bjo1pmjlu6": {
+   "text": "欢迎来到拼音入门课！",
+   "dict": [
+    "拼音/(pin1)(yin1)"
+   ]
+  },
+  "v:1bjugrlfx9g": {
+   "text": "拼音地铁出发啦！",
+   "dict": [
+    "地铁/(di4)(tie3)",
+    "拼音/(pin1)(yin1)"
+   ]
+  },
+  "v:1bn28e9pims": {
+   "text": "你是拼音小达人！",
+   "dict": [
+    "拼音/(pin1)(yin1)"
+   ]
+  },
+  "v:1bqthngemmc": {
+   "text": "写写字",
+   "dict": [
+    "写字/(xie3)(zi4)"
+   ]
+  },
+  "v:1brkhnovoc8": {
+   "text": "二声扬。",
+   "dict": [
+    "二声/(er4)(sheng1)"
+   ]
+  },
+  "v:1btz5nq3k0k": {
+   "text": "嘻嘻，好痒！",
+   "dict": []
+  },
+  "v:1bwjofifrv5": {
+   "text": "海洋水族馆站闯关考试！",
+   "dict": [
+    "海洋水族馆/(hai3)(yang2)(shui3)(zu2)(guan3)"
+   ]
+  },
+  "v:1bwqz3z45ul": {
+   "text": "伸到了上格。",
+   "dict": [
+    "上格/(shang4)(ge2)"
+   ]
+  },
+  "v:1bwrnr57ng9": {
+   "text": "白云飘",
+   "dict": [
+    "白云/(bai2)(yun2)"
+   ]
+  },
+  "v:1bz3soobd26": {
+   "text": "通过5个站！",
+   "dict": []
+  },
+  "v:1bzjtqgn3t0": {
+   "text": "游呀游",
+   "dict": []
+  },
+  "v:1c2c7eiug9c": {
+   "text": "这是上格。",
+   "dict": [
+    "上格/(shang4)(ge2)"
+   ]
+  },
+  "v:1c36ypysl9n": {
+   "text": "我们来复习一下吧！",
+   "dict": []
+  },
+  "v:1c8hhg5mcea": {
+   "text": "按声母表的顺序接车厢。",
+   "dict": [
+    "声母表/(sheng1)(mu3)(biao3)"
+   ]
+  },
+  "v:1cheg2mz0xb": {
+   "text": "这顶帽子，叫声调。",
+   "dict": [
+    "声调/(sheng1)(diao4)",
+    "帽子/(mao4)(zi5)"
+   ]
+  },
+  "v:1ckjhddkhsy": {
+   "text": "浦东机场站到了。",
+   "dict": [
+    "浦东机场/(pu3)(dong1)(ji1)(chang3)"
+   ]
+  },
+  "v:1clcf0q7zm8": {
+   "text": "小书法家。",
+   "dict": []
+  },
+  "v:1cpuh5xykhw": {
+   "text": "我们去学拼音吧！",
+   "dict": [
+    "拼音/(pin1)(yin1)"
+   ]
+  },
+  "v:1crpr5lza6g": {
+   "text": "小试牛刀。",
+   "dict": []
+  },
+  "v:1cse6ol14h4": {
+   "text": "它们就是四个声调。",
+   "dict": [
+    "声调/(sheng1)(diao4)"
+   ]
+  },
+  "v:1cu9ukh9mva": {
+   "text": "上海中心站开通啦！",
+   "dict": [
+    "上海中心/(shang4)(hai3)(zhong1)(xin1)"
+   ]
+  },
+  "v:1cvqbt6r2mc": {
+   "text": "汉字不会自己说话。",
+   "dict": []
+  },
+  "v:1czmrn1zdpu": {
+   "text": "自己读一读拼音。",
+   "dict": [
+    "拼音/(pin1)(yin1)"
+   ]
+  },
+  "v:1d202p9sw76": {
+   "text": "拼音是一串字母。",
+   "dict": [
+    "拼音/(pin1)(yin1)"
+   ]
+  },
+  "v:1demfauosi9": {
+   "text": "我戴上小红花啦，好看吗？",
+   "dict": [
+    "好看/(hao3)(kan4)",
+    "小红花/(xiao3)(hong2)(hua1)"
+   ]
+  },
+  "v:1dh83klvmnq": {
+   "text": "它不会出声，怎么办呢？",
+   "dict": []
+  },
+  "v:1dyzmh0spsa": {
+   "text": "通过韵母大复习（第17站）！",
+   "dict": [
+    "韵母/(yun4)(mu3)"
+   ]
+  },
+  "v:1e1inab689i": {
+   "text": "葱油拌面真好吃！",
+   "dict": [
+    "葱油拌面/(cong1)(you2)(ban4)(mian4)"
+   ]
+  },
+  "v:1e2sabwqezu": {
+   "text": "打开宝箱！",
+   "dict": []
+  },
+  "v:1e9ntbebr8i": {
+   "text": "泼泼水",
+   "dict": [
+    "泼水/(po1)(shui3)"
+   ]
+  },
+  "v:1ea18irtmha": {
+   "text": "通过终点考试，就能成为拼音小博士！",
+   "dict": [
+    "拼音/(pin1)(yin1)"
+   ]
+  },
+  "v:1eblmwwwwab": {
+   "text": "声母全明星。",
+   "dict": [
+    "声母/(sheng1)(mu3)"
+   ]
+  },
+  "v:1ekbvu96if8": {
+   "text": "它的韵母是哪个？",
+   "dict": [
+    "韵母/(yun4)(mu3)"
+   ]
+  },
+  "v:1elz8npiqfk": {
+   "text": "平翘舌小能手。",
+   "dict": [
+    "翘舌/(qiao4)(she2)"
+   ]
+  },
+  "v:1eo0dpyzkci": {
+   "text": "答对14道就能过关。",
+   "dict": []
+  },
+  "v:1ertse1mkbi": {
+   "text": "答对11道就能过关。",
+   "dict": []
+  },
+  "v:1f5u6b0a5dy": {
+   "text": "静安寺站到了。",
+   "dict": [
+    "静安寺/(jing4)(an1)(si4)"
+   ]
+  },
+  "v:1ff3k0j909x": {
+   "text": "鼻韵母",
+   "dict": [
+    "鼻韵母/(bi2)(yun4)(mu3)"
+   ]
+  },
+  "v:1ff4p1xq324": {
+   "text": "宠物升到41级啦！",
+   "dict": []
+  },
+  "v:1fkkawitskc": {
+   "text": "飞机飞",
+   "dict": [
+    "飞机/(fei1)(ji1)"
+   ]
+  },
+  "v:1fkwa9olmd6": {
+   "text": "描红20个字母！",
+   "dict": []
+  },
+  "v:1ft5daqkzry": {
+   "text": "一声平平走",
+   "dict": [
+    "一声/(yi1)(sheng1)"
+   ]
+  },
+  "v:1g2yzde08p2": {
+   "text": "中山公园站到了。",
+   "dict": [
+    "中山公园/(zhong1)(shan1)(gong1)(yuan2)"
+   ]
+  },
+  "v:1g4z7mfwdfy": {
+   "text": "后面的",
+   "dict": []
+  },
+  "v:1gbg80bnlah": {
+   "text": "再玩玩小游戏，练一练！",
+   "dict": []
+  },
+  "v:1gfmtjz11wv": {
+   "text": "再听：",
+   "dict": []
+  },
+  "v:1gjlrteou5": {
+   "text": "豫园站到了。",
+   "dict": [
+    "豫园/(yu4)(yuan2)"
+   ]
+  },
+  "v:1gpnoijabma": {
+   "text": "外滩站开通啦！",
+   "dict": [
+    "外滩/(wai4)(tan1)"
+   ]
+  },
+  "v:1guzy969xo0": {
+   "text": "浦东机场站的字母都认识啦！",
+   "dict": [
+    "浦东机场/(pu3)(dong1)(ji1)(chang3)"
+   ]
+  },
+  "v:1h6by5hhipv": {
+   "text": "把音节拆开来。",
+   "dict": [
+    "音节/(yin1)(jie2)"
+   ]
+  },
+  "v:1h86uwt5z6g": {
+   "text": "声母、韵母，还是整体认读？",
+   "dict": [
+    "声母/(sheng1)(mu3)",
+    "整体认读/(zheng3)(ti3)(ren4)(du2)",
+    "还是/(hai2)(shi4)",
+    "韵母/(yun4)(mu3)"
+   ]
+  },
+  "v:1ha646d8y70": {
+   "text": "是小兔的兔！",
+   "dict": []
+  },
+  "v:1ha6p7z5d6d": {
+   "text": "住在上格和中格",
+   "dict": [
+    "上格/(shang4)(ge2)",
+    "中格/(zhong1)(ge2)"
+   ]
+  },
+  "v:1hcgquhr2ov": {
+   "text": "上海体育场像一只大碗。",
+   "dict": [
+    "上海体育场/(shang4)(hai3)(ti3)(yu4)(chang3)"
+   ]
+  },
+  "v:1hdybla3kt5": {
+   "text": "拼音地铁向第8站出发！",
+   "dict": [
+    "地铁/(di4)(tie3)",
+    "拼音/(pin1)(yin1)"
+   ]
+  },
+  "v:1hgp158lskv": {
+   "text": "和",
+   "dict": []
+  },
+  "v:1htnypeidk8": {
+   "text": "一个叉叉",
+   "dict": []
+  },
+  "v:1i2v8xxo9nk": {
+   "text": "一声平。",
+   "dict": [
+    "一声/(yi1)(sheng1)"
+   ]
+  },
+  "v:1ib25y40mnm": {
+   "text": "读一读句子，选出对的图！",
+   "dict": []
+  },
+  "v:1ib6i6awz0j": {
+   "text": "宠物升到47级啦！",
+   "dict": []
+  },
+  "v:1ic56818c6a": {
+   "text": "一棵小苗",
+   "dict": []
+  },
+  "v:1ifi339xx8j": {
+   "text": "哪个",
+   "dict": []
+  },
+  "v:1ifvzmtjnj0": {
+   "text": "闹钟响啦",
+   "dict": [
+    "闹钟/(nao4)(zhong1)"
+   ]
+  },
+  "v:1in0quezr9o": {
+   "text": "学过的拼音，常来练一练！",
+   "dict": [
+    "拼音/(pin1)(yin1)"
+   ]
+  },
+  "v:1inhub4tcjq": {
+   "text": "一起长大。",
+   "dict": [
+    "长大/(zhang3)(da4)"
+   ]
+  },
+  "v:1irzc436p3s": {
+   "text": "去掉两点还念",
+   "dict": []
+  },
+  "v:1is5xr2ao1n": {
+   "text": "漂亮花裙子",
+   "dict": [
+    "漂亮/(piao4)(liang5)",
+    "裙子/(qun2)(zi5)"
+   ]
+  },
+  "v:1iz47ucfqjq": {
+   "text": "中山公园站闯关考试！",
+   "dict": [
+    "中山公园/(zhong1)(shan1)(gong1)(yuan2)"
+   ]
+  },
+  "v:1j8zp0w5vwi": {
+   "text": "点一点每一格。",
+   "dict": []
+  },
+  "v:1jm7sdkicv6": {
+   "text": "拼音地铁向第3站出发！",
+   "dict": [
+    "地铁/(di4)(tie3)",
+    "拼音/(pin1)(yin1)"
+   ]
+  },
+  "v:1jrgyjl7e1u": {
+   "text": "再找出对的图片！",
+   "dict": []
+  },
+  "v:1jv8i07eja": {
+   "text": "完成1次每日复习！",
+   "dict": []
+  },
+  "v:1k05nblk78b": {
+   "text": "记忆大师。",
+   "dict": []
+  },
+  "v:1k3p1lh4fss": {
+   "text": "南京路站闯关考试！",
+   "dict": [
+    "南京路/(nan2)(jing1)(lu4)"
+   ]
+  },
+  "v:1kjzuvupjp3": {
+   "text": "世纪公园站闯关考试！",
+   "dict": [
+    "世纪公园/(shi4)(ji4)(gong1)(yuan2)"
+   ]
+  },
+  "v:1km5c2cghua": {
+   "text": "画圆圈",
+   "dict": [
+    "圆圈/(yuan2)(quan1)"
+   ]
+  },
+  "v:1kpw256ykch": {
+   "text": "完成20次每日复习！",
+   "dict": []
+  },
+  "v:1kq6m6f295a": {
+   "text": "加",
+   "dict": []
+  },
+  "v:1krcyuuov0j": {
+   "text": "我戴上蝴蝶结啦，好看吗？",
+   "dict": [
+    "好看/(hao3)(kan4)",
+    "蝴蝶结/(hu2)(die2)(jie2)"
+   ]
+  },
+  "v:1kt1fyn8uhl": {
+   "text": "拼音地铁向第2站出发！",
+   "dict": [
+    "地铁/(di4)(tie3)",
+    "拼音/(pin1)(yin1)"
+   ]
+  },
+  "v:1kz1myb6xjl": {
+   "text": "母鸡咯咯",
+   "dict": [
+    "母鸡/(mu3)(ji1)"
+   ]
+  },
+  "v:1kz2aa42eom": {
+   "text": "拼音地铁向第18站出发！",
+   "dict": [
+    "地铁/(di4)(tie3)",
+    "拼音/(pin1)(yin1)"
+   ]
+  },
+  "v:1l3mx5q6t35": {
+   "text": "考考你：哪个是拼音？",
+   "dict": [
+    "拼音/(pin1)(yin1)"
+   ]
+  },
+  "v:1l874dmsgb6": {
+   "text": "小乌龟慢慢爬，嘴巴突出",
+   "dict": [
+    "乌龟/(wu1)(gui1)",
+    "嘴巴/(zui3)(ba5)"
+   ]
+  },
+  "v:1laqen5238k": {
+   "text": "小播音员。",
+   "dict": []
+  },
+  "v:1lbs77ub30t": {
+   "text": "韵母头上，戴着一顶小帽子。",
+   "dict": [
+    "帽子/(mao4)(zi5)",
+    "韵母/(yun4)(mu3)"
+   ]
+  },
+  "v:1lgif0tj02e": {
+   "text": "声音往上扬。",
+   "dict": []
+  },
+  "v:1lji2ftgr5d": {
+   "text": "它是哪一种韵母？",
+   "dict": [
+    "韵母/(yun4)(mu3)"
+   ]
+  },
+  "v:1lm5v6r2hin": {
+   "text": "好想吃小笼包呀！",
+   "dict": [
+    "小笼包/(xiao3)(long2)(bao1)"
+   ]
+  },
+  "v:1lmyn4p8l48": {
+   "text": "我戴上小铃铛啦，好看吗？",
+   "dict": [
+    "好看/(hao3)(kan4)",
+    "小铃铛/(xiao3)(ling2)(dang5)"
+   ]
+  },
+  "v:1lqu5sqazx0": {
+   "text": "温馨小家。",
+   "dict": []
+  },
+  "v:1ls8185n408": {
+   "text": "听一听，敲一敲对的地鼠！",
+   "dict": [
+    "地鼠/(di4)(shu3)"
+   ]
+  },
+  "v:1m30jp3oawz": {
+   "text": "单韵母",
+   "dict": [
+    "单韵母/(dan1)(yun4)(mu3)"
+   ]
+  },
+  "v:1m58ebtpbrx": {
+   "text": "小草绿",
+   "dict": [
+    "小草/(xiao3)(cao3)"
+   ]
+  },
+  "v:1mlfdz9lnbd": {
+   "text": "中山公园站开通啦！",
+   "dict": [
+    "中山公园/(zhong1)(shan1)(gong1)(yuan2)"
+   ]
+  },
+  "v:1mrm52ltvl8": {
+   "text": "油条真好吃！",
+   "dict": [
+    "油条/(you2)(tiao2)"
+   ]
+  },
+  "v:1muzfiyzqrl": {
+   "text": "这里能给它打扮，穿上漂亮衣服！",
+   "dict": [
+    "打扮/(da3)(ban5)",
+    "漂亮/(piao4)(liang5)",
+    "衣服/(yi1)(fu5)"
+   ]
+  },
+  "v:1n2o1mdp20l": {
+   "text": "再看一看，尾巴是往下拖的哦。",
+   "dict": []
+  },
+  "v:1n3gpjt5ioy": {
+   "text": "是平舌音，舌尖平平地抵住牙齿背。",
+   "dict": [
+    "平舌音/(ping2)(she2)(yin1)",
+    "牙齿背/(ya2)(chi3)(bei4)"
+   ]
+  },
+  "v:1n4qm0yjt6g": {
+   "text": "小鱼吐泡泡，嘴巴圆圆",
+   "dict": [
+    "嘴巴/(zui3)(ba5)",
+    "小鱼/(xiao3)(yu2)"
+   ]
+  },
+  "v:1n7mkedj83g": {
+   "text": "龙宝，勇敢的小龙，最爱喷小火花",
+   "dict": []
+  },
+  "v:1ndwxww2gxu": {
+   "text": "中山公园里有大树、草地，还有好玩的游乐场。",
+   "dict": [
+    "中山公园/(zhong1)(shan1)(gong1)(yuan2)",
+    "好玩/(hao3)(wan2)",
+    "还有/(hai2)(you3)"
+   ]
+  },
+  "v:1ngdm3bzzix": {
+   "text": "学会拼音，不认识的字也能读出来！",
+   "dict": [
+    "拼音/(pin1)(yin1)"
+   ]
+  },
+  "v:1nhm7bylxxd": {
+   "text": "有的字母拖着小尾巴。",
+   "dict": []
+  },
+  "v:1nry0ml0f81": {
+   "text": "听一听，钓起对的小鱼！",
+   "dict": [
+    "小鱼/(xiao3)(yu2)"
+   ]
+  },
+  "v:1nuvbwim30q": {
+   "text": "前面的",
+   "dict": []
+  },
+  "v:1nw5t6oc1zz": {
+   "text": "上海动物园里有大熊猫、长颈鹿和大象。",
+   "dict": [
+    "上海动物园/(shang4)(hai3)(dong4)(wu4)(yuan2)",
+    "大象/(da4)(xiang4)",
+    "熊猫/(xiong2)(mao1)",
+    "长颈鹿/(chang2)(jing3)(lu4)"
+   ]
+  },
+  "v:1nx7qvohqpt": {
+   "text": "前后鼻小能手。",
+   "dict": []
+  },
+  "v:1o17ixdioq7": {
+   "text": "欢迎回来！",
+   "dict": []
+  },
+  "v:1o6vfktl8qx": {
+   "text": "点一点，拆开看看。",
+   "dict": []
+  },
+  "v:1o7jlive0vn": {
+   "text": "豫园里有九曲桥和小池塘，还能吃到热乎乎的小笼包。",
+   "dict": [
+    "小笼包/(xiao3)(long2)(bao1)",
+    "豫园/(yu4)(yuan2)"
+   ]
+  },
+  "v:1oiiuvvu5v9": {
+   "text": "给我一点好吃的吧！",
+   "dict": []
+  },
+  "v:1oywr6y8pbv": {
+   "text": "听一听，选出你听到的音节",
+   "dict": [
+    "音节/(yin1)(jie2)"
+   ]
+  },
+  "v:1ozy01ck1tr": {
+   "text": "拼音是用字母写的哦。",
+   "dict": [
+    "拼音/(pin1)(yin1)"
+   ]
+  },
+  "v:1p7do4nuzgc": {
+   "text": "差一点点！",
+   "dict": []
+  },
+  "v:1p957is0964": {
+   "text": "拼音地铁向第14站出发！",
+   "dict": [
+    "地铁/(di4)(tie3)",
+    "拼音/(pin1)(yin1)"
+   ]
+  },
+  "v:1p97h8q72xu": {
+   "text": "人民广场站闯关考试！",
+   "dict": [
+    "人民广场/(ren2)(min2)(guang3)(chang3)"
+   ]
+  },
+  "v:1p9hhkqzhvq": {
+   "text": "宠物升到27级啦！",
+   "dict": []
+  },
+  "v:1pg5yhprgjm": {
+   "text": "这是今天的小任务。",
+   "dict": []
+  },
+  "v:1popka075t0": {
+   "text": "屋顶尖尖",
+   "dict": []
+  },
+  "v:1prt9fhyok5": {
+   "text": "长成传说啦，样子变了哦！",
+   "dict": [
+    "长成/(zhang3)(cheng2)"
+   ]
+  },
+  "v:1psnz65s6xx": {
+   "text": "点一点，让小车开一开！",
+   "dict": []
+  },
+  "v:1pwy2hy4ql2": {
+   "text": "听一听，戳破对的气球！",
+   "dict": [
+    "气球/(qi4)(qiu2)"
+   ]
+  },
+  "v:1pxfkjgp1uq": {
+   "text": "肚子咕咕叫，我饿啦……",
+   "dict": []
+  },
+  "v:1pyg77um7e2": {
+   "text": "金币和好吃的都归你啦！",
+   "dict": []
+  },
+  "v:1q109b6h774": {
+   "text": "宠物升到5级！",
+   "dict": []
+  },
+  "v:1q1ztneeo7q": {
+   "text": "通过第1站！",
+   "dict": []
+  },
+  "v:1q3ctbo73kp": {
+   "text": "这是下格。",
+   "dict": [
+    "下格/(xia4)(ge2)"
+   ]
+  },
+  "v:1q4xwpoj3nn": {
+   "text": "圆圆脸蛋扎小辫，张大嘴巴",
+   "dict": [
+    "嘴巴/(zui3)(ba5)"
+   ]
+  },
+  "v:1qde7qrolt5": {
+   "text": "你通过了终点考试，学会了全部拼音！",
+   "dict": [
+    "拼音/(pin1)(yin1)"
+   ]
+  },
+  "v:1qdsxgjv4l2": {
+   "text": "东方明珠站开通啦！",
+   "dict": [
+    "东方明珠/(dong1)(fang1)(ming2)(zhu1)"
+   ]
+  },
+  "v:1qitxhzqctz": {
+   "text": "公鸡打鸣喔喔叫，圆圆嘴巴",
+   "dict": [
+    "公鸡打鸣/(gong1)(ji1)(da3)(ming2)",
+    "嘴巴/(zui3)(ba5)"
+   ]
+  },
+  "v:1qk52kn68i2": {
+   "text": "伞把朝上",
+   "dict": [
+    "伞把/(san3)(ba4)",
+    "朝上/(chao2)(shang4)"
+   ]
+  },
+  "v:1qrs8vq3ihi": {
+   "text": "打开10个每日宝箱！",
+   "dict": []
+  },
+  "v:1qtm5iru462": {
+   "text": "上海体育场站到了。",
+   "dict": [
+    "上海体育场/(shang4)(hai3)(ti3)(yu4)(chang3)"
+   ]
+  },
+  "v:1qw5qgmtqib": {
+   "text": "前音轻短后音重，",
+   "dict": [
+    "音重/(yin1)(zhong4)"
+   ]
+  },
+  "v:1qxqbq8ksf": {
+   "text": "下一课，去拼音的小房子看看。",
+   "dict": [
+    "拼音/(pin1)(yin1)"
+   ]
+  },
+  "v:1r38y7b094c": {
+   "text": "声母在音节的前面哦。",
+   "dict": [
+    "声母/(sheng1)(mu3)",
+    "音节/(yin1)(jie2)"
+   ]
+  },
+  "v:1r3ho797dnz": {
+   "text": "中格要写得满满的。",
+   "dict": [
+    "中格/(zhong1)(ge2)"
+   ]
+  },
+  "v:1r6oqas9dfb": {
+   "text": "特训全部答对！",
+   "dict": []
+  },
+  "v:1rccjyzjpig": {
+   "text": "这是宠物的小家。",
+   "dict": []
+  },
+  "v:1rfxxarrg5x": {
+   "text": "我戴上红围巾啦，好看吗？",
+   "dict": [
+    "好看/(hao3)(kan4)",
+    "红围巾/(hong2)(wei2)(jin1)"
+   ]
+  },
+  "v:1rmr5e46cib": {
+   "text": "我们一起玩球好不好？",
+   "dict": []
+  },
+  "v:1rp1cc01lj0": {
+   "text": "恭喜你，成为拼音小博士！",
+   "dict": [
+    "拼音/(pin1)(yin1)"
+   ]
+  },
+  "v:1rqttkqyy7z": {
+   "text": "小刺猬",
+   "dict": [
+    "刺猬/(ci4)(wei5)"
+   ]
+  },
+  "v:1ru097zq61m": {
+   "text": "声母大闯关，加油！",
+   "dict": [
+    "声母/(sheng1)(mu3)"
+   ]
+  },
+  "v:1rvmsnm9qsl": {
+   "text": "答对50题！",
+   "dict": []
+  },
+  "v:1rzh9t7has5": {
+   "text": "翻开两张卡片，找到拼音和它的图片",
+   "dict": [
+    "卡片/(ka3)(pian4)",
+    "拼音/(pin1)(yin1)"
+   ]
+  },
+  "v:1rztv87ynmp": {
+   "text": "不会读的音节，点一下听一听。",
+   "dict": [
+    "音节/(yin1)(jie2)"
+   ]
+  },
+  "v:1rzzd5s8cnz": {
+   "text": "韵母全明星。",
+   "dict": [
+    "韵母/(yun4)(mu3)"
+   ]
+  },
+  "v:1sa1ygy47hk": {
+   "text": "啦！",
+   "dict": []
+  },
+  "v:1saeazaphw9": {
+   "text": "围巾围一围",
+   "dict": [
+    "围巾/(wei2)(jin1)"
+   ]
+  },
+  "v:1sehak8alc3": {
+   "text": "并列标在后。",
+   "dict": []
+  },
+  "v:1sfv62bb4fw": {
+   "text": "上海动物园站到了。",
+   "dict": [
+    "上海动物园/(shang4)(hai3)(dong4)(wu4)(yuan2)"
+   ]
+  },
+  "v:1sj0cgh4n5h": {
+   "text": "下一节是",
+   "dict": []
+  },
+  "v:1so7huolg5d": {
+   "text": "外滩站闯关考试！",
+   "dict": [
+    "外滩/(wai4)(tan1)"
+   ]
+  },
+  "v:1syg64x8moe": {
+   "text": "你好，我是熊猫站长！",
+   "dict": [
+    "熊猫/(xiong2)(mao1)",
+    "站长/(zhan4)(zhang3)"
+   ]
+  },
+  "v:1t7qiaqh0fn": {
+   "text": "一共学习30天！",
+   "dict": [
+    "一共/(yi2)(gong4)"
+   ]
+  },
+  "v:1t9imav4zzg": {
+   "text": "集卡高手。",
+   "dict": []
+  },
+  "v:1th0eglz9o3": {
+   "text": "声母金卡。",
+   "dict": [
+    "声母/(sheng1)(mu3)"
+   ]
+  },
+  "v:1tk5c3xwmzk": {
+   "text": "伸出小手，跟我一起比一比！",
+   "dict": []
+  },
+  "v:1tnvq9y60r9": {
+   "text": "家里摆上5件家具！",
+   "dict": []
+  },
+  "v:1tsg0krey03": {
+   "text": "海洋水族馆有一条长长的海底隧道，鱼儿在头顶上游来游去。",
+   "dict": [
+    "海洋水族馆/(hai3)(yang2)(shui3)(zu2)(guan3)"
+   ]
+  },
+  "v:1tt8kywxynk": {
+   "text": "欢迎来到特训营！",
+   "dict": []
+  },
+  "v:1tubmh8yc7s": {
+   "text": "东方明珠站到了。",
+   "dict": [
+    "东方明珠/(dong1)(fang1)(ming2)(zhu1)"
+   ]
+  },
+  "v:1tyx5sf073y": {
+   "text": "好啦，我们出发吧！",
+   "dict": []
+  },
+  "v:1u612yl7zg8": {
+   "text": "绿树叶",
+   "dict": [
+    "树叶/(shu4)(ye4)"
+   ]
+  },
+  "v:1umglk4fskb": {
+   "text": "点一点，听一听。",
+   "dict": []
+  },
+  "v:1unmamugaz3": {
+   "text": "宠物升到57级啦！",
+   "dict": []
+  },
+  "v:1uoprmw7jec": {
+   "text": "这是给爸爸妈妈看的。",
+   "dict": [
+    "妈妈/(ma1)(ma5)",
+    "爸爸/(ba4)(ba5)"
+   ]
+  },
+  "v:1ussddxd7zf": {
+   "text": "拼音小博士。",
+   "dict": [
+    "拼音/(pin1)(yin1)"
+   ]
+  },
+  "v:1ut2fvy8nk0": {
+   "text": "这里有好吃的。",
+   "dict": []
+  },
+  "v:1v0lygoc0eq": {
+   "text": "选出写对的",
+   "dict": []
+  },
+  "v:1v2q0avzh39": {
+   "text": "第一节是",
+   "dict": []
+  },
+  "v:1v42zlhnlfs": {
+   "text": "宠物升到42级啦！",
+   "dict": []
+  },
+  "v:1v4l12o6xz4": {
+   "text": "原来是小鹿！",
+   "dict": []
+  },
+  "v:1v5n731qyd4": {
+   "text": "游戏达人。",
+   "dict": []
+  },
+  "v:1v931x6vbt1": {
+   "text": "尝遍所有上海小吃！",
+   "dict": [
+    "上海/(shang4)(hai3)"
+   ]
+  },
+  "v:1vbupy3snm0": {
+   "text": "宠物升到25级啦！",
+   "dict": []
+  },
+  "v:1visa7ojlaq": {
+   "text": "静安寺站的字母都认识啦！",
+   "dict": [
+    "静安寺/(jing4)(an1)(si4)"
+   ]
+  },
+  "v:1vlevgln6q5": {
+   "text": "轮到你啦！",
+   "dict": []
+  },
+  "v:1vlo3x04o0z": {
+   "text": "一声，是平平的路。",
+   "dict": [
+    "一声/(yi1)(sheng1)"
+   ]
+  },
+  "v:1vs2xol3fxl": {
+   "text": "人民广场站到了。",
+   "dict": [
+    "人民广场/(ren2)(min2)(guang3)(chang3)"
+   ]
+  },
+  "v:1vwgvr477cn": {
+   "text": "竖左弯加点",
+   "dict": []
+  },
+  "v:1w0wj118xrp": {
+   "text": "集卡新手。",
+   "dict": []
+  },
+  "v:1w2zz9mh0u7": {
+   "text": "找出声母或韵母！",
+   "dict": [
+    "声母/(sheng1)(mu3)",
+    "韵母/(yun4)(mu3)"
+   ]
+  },
+  "v:1w3s3gp1jlf": {
+   "text": "宠物升到35级啦！",
+   "dict": []
+  },
+  "v:1wc0bcsks54": {
+   "text": "是老虎的虎！",
+   "dict": [
+    "老虎/(lao3)(hu3)"
+   ]
+  },
+  "v:1wicep8dh6j": {
+   "text": "学会了，就点这里学下一个！",
+   "dict": []
+  },
+  "v:1wod8h48zu0": {
+   "text": "吃饭啦",
+   "dict": [
+    "吃饭/(chi1)(fan4)"
+   ]
+  },
+  "v:1wvdq3smefp": {
+   "text": "声母",
+   "dict": [
+    "声母/(sheng1)(mu3)"
+   ]
+  },
+  "v:1wzfi94ty91": {
+   "text": "徐家汇有一座很老的藏书楼，里面有好多好多书。",
+   "dict": [
+    "徐家汇/(xu2)(jia1)(hui4)"
+   ]
+  },
+  "v:1x54k0ac0cw": {
+   "text": "通过了，就能去下一站！",
+   "dict": []
+  },
+  "v:1xdtxyr9nb3": {
+   "text": "宠物升到43级啦！",
+   "dict": []
+  },
+  "v:1xmok3iwdkh": {
+   "text": "地铁上有好多音节，等你来拼！",
+   "dict": [
+    "地铁/(di4)(tie3)",
+    "音节/(yin1)(jie2)"
+   ]
+  },
+  "v:1xplbohgxpd": {
+   "text": "拼音地铁向第5站出发！",
+   "dict": [
+    "地铁/(di4)(tie3)",
+    "拼音/(pin1)(yin1)"
+   ]
+  },
+  "v:1xwp0vlrjh8": {
+   "text": "一根小棍",
+   "dict": []
+  },
+  "v:1y44cannr0w": {
+   "text": "今天真开心！",
+   "dict": []
+  },
+  "v:1y86oio1b46": {
+   "text": "宠物升到59级啦！",
+   "dict": []
+  },
+  "v:1y9ux0odd4l": {
+   "text": "连对25题。",
+   "dict": []
+  },
+  "v:1yadkwy5ilf": {
+   "text": "再听一个，这是几声？",
+   "dict": []
+  },
+  "v:1ybaz40a2d9": {
+   "text": "三声下坡又上坡",
+   "dict": [
+    "三声/(san1)(sheng1)"
+   ]
+  },
+  "v:1yf99acp83p": {
+   "text": "新天地站到了。",
+   "dict": [
+    "新天地/(xin1)(tian1)(di4)"
+   ]
+  },
+  "v:1yjmwxbi8c9": {
+   "text": "拼音地铁从这里出发啦！",
+   "dict": [
+    "地铁/(di4)(tie3)",
+    "拼音/(pin1)(yin1)"
+   ]
+  },
+  "v:1ykj49sp8yx": {
+   "text": "宠物升到39级啦！",
+   "dict": []
+  },
+  "v:1ykt65nbxgv": {
+   "text": "平舌音，还是翘舌音？",
+   "dict": [
+    "平舌音/(ping2)(she2)(yin1)",
+    "翘舌音/(qiao4)(she2)(yin1)",
+    "还是/(hai2)(shi4)"
+   ]
+  },
+  "v:1ymagngbpk8": {
+   "text": "新天地站闯关考试！",
+   "dict": [
+    "新天地/(xin1)(tian1)(di4)"
+   ]
+  },
+  "v:1ymnvivcd5j": {
+   "text": "是二声。",
+   "dict": [
+    "二声/(er4)(sheng1)"
+   ]
+  },
+  "v:1yn1j31lqni": {
+   "text": "前音轻短后音重，两音相连猛一碰。",
+   "dict": [
+    "音重/(yin1)(zhong4)"
+   ]
+  },
+  "v:1yqs4jvm0ka": {
+   "text": "学过的拼音，要常来复习哦！",
+   "dict": [
+    "拼音/(pin1)(yin1)"
+   ]
+  },
+  "v:1yuihthu31l": {
+   "text": "常去看看它吧！",
+   "dict": []
+  },
+  "v:1z5zfcnse0z": {
+   "text": "海洋水族馆站的字母都认识啦！",
+   "dict": [
+    "海洋水族馆/(hai3)(yang2)(shui3)(zu2)(guan3)"
+   ]
+  },
+  "v:1z9vytgki3z": {
+   "text": "满分王。",
+   "dict": []
+  },
+  "v:1zanml8qp82": {
+   "text": "拼一拼，是哪个？",
+   "dict": []
+  },
+  "v:1znu0nxhk1b": {
+   "text": "上海中心站到了。",
+   "dict": [
+    "上海中心/(shang4)(hai3)(zhong1)(xin1)"
+   ]
+  },
+  "v:1zu7hcnbntk": {
+   "text": "像个九字",
+   "dict": []
+  },
+  "v:1zy2cviebp7": {
+   "text": "前后鼻韵特训全部答对！",
+   "dict": [
+    "后鼻韵/(hou4)(bi2)(yun4)"
+   ]
+  },
+  "v:20awwcnniny": {
+   "text": "宠物升到22级啦！",
+   "dict": []
+  },
+  "v:20dyhmgn6nv": {
+   "text": "读一读句子，选出对的图",
+   "dict": []
+  },
+  "v:20fj2ee0j59": {
+   "text": "连续3天。",
+   "dict": []
+  },
+  "v:20tkpmy487v": {
+   "text": "这是图画。",
+   "dict": []
+  },
+  "v:20z3vl09hbm": {
+   "text": "爱读书",
+   "dict": [
+    "读书/(du2)(shu1)"
+   ]
+  },
+  "v:21awhfcj673": {
+   "text": "世纪公园春天开满了郁金香，还可以放风筝。",
+   "dict": [
+    "世纪公园/(shi4)(ji4)(gong1)(yuan2)",
+    "风筝/(feng1)(zheng5)"
+   ]
+  },
+  "v:21c10e1o8t6": {
+   "text": "宠物升到26级啦！",
+   "dict": []
+  },
+  "v:21s1v4cb58l": {
+   "text": "不是",
+   "dict": []
+  },
+  "v:229vo1rsw77": {
+   "text": "看，这个字念什么？",
+   "dict": []
+  },
+  "v:22nnewvavzi": {
+   "text": "一共20道题，每道题只能选一次。",
+   "dict": [
+    "一共/(yi2)(gong4)"
+   ]
+  },
+  "v:22ssabho7rg": {
+   "text": "宠物升到9级啦！",
+   "dict": []
+  },
+  "v:22xjz3jqmyv": {
+   "text": "徐家汇站开通啦！",
+   "dict": [
+    "徐家汇/(xu2)(jia1)(hui4)"
+   ]
+  },
+  "v:2339hrgelgv": {
+   "text": "单韵母宝宝。",
+   "dict": [
+    "单韵母/(dan1)(yun4)(mu3)"
+   ]
+  },
+  "v:23e4uviingi": {
+   "text": "做完就能开宝箱！",
+   "dict": []
+  },
+  "v:23odsv95i2g": {
+   "text": "整体认读",
+   "dict": [
+    "整体认读/(zheng3)(ti3)(ren4)(du2)"
+   ]
+  },
+  "v:23u8wjo0as2": {
+   "text": "一共15道题，每道题只能选一次。",
+   "dict": [
+    "一共/(yi2)(gong4)"
+   ]
+  },
+  "v:23yn2i7elaj": {
+   "text": "时尚达人。",
+   "dict": []
+  },
+  "v:23zh26q1wqf": {
+   "text": "它的图片朋友是哪个？",
+   "dict": []
+  },
+  "v:240acc9drhj": {
+   "text": "23个声母都变成金卡！",
+   "dict": [
+    "声母/(sheng1)(mu3)"
+   ]
+  },
+  "v:241u5g5xe37": {
+   "text": "再来拆几个！",
+   "dict": []
+  },
+  "v:2475nuvcl4f": {
+   "text": "舌尖翘起来，声音不要断。",
+   "dict": []
+  },
+  "v:24apigzqk7u": {
+   "text": "先点蓝色的，再点红色的。",
+   "dict": []
+  },
+  "v:24cv9ls1kwb": {
+   "text": "你会拼音节啦！",
+   "dict": [
+    "拼音/(pin1)(yin1)",
+    "音节/(yin1)(jie2)"
+   ]
+  },
+  "v:24dj82s58b7": {
+   "text": "比如",
+   "dict": []
+  },
+  "v:24go3skzet2": {
+   "text": "小雨伞",
+   "dict": [
+    "雨伞/(yu3)(san3)"
+   ]
+  },
+  "v:24gv6ori10": {
+   "text": "四声，是下坡路。",
+   "dict": [
+    "四声/(si4)(sheng1)"
+   ]
+  },
+  "v:24gyawjv09e": {
+   "text": "宠物升到10级啦！",
+   "dict": []
+  },
+  "v:24lyls8sxut": {
+   "text": "再摸摸我的头！",
+   "dict": []
+  },
+  "v:24p2fsb90oc": {
+   "text": "宠物升到45级啦！",
+   "dict": []
+  },
+  "v:24s3469so18": {
+   "text": "韵母在后面哦。",
+   "dict": [
+    "韵母/(yun4)(mu3)"
+   ]
+  },
+  "v:24t5g1fcxl0": {
+   "text": "下雨啦",
+   "dict": [
+    "下雨/(xia4)(yu3)"
+   ]
+  },
+  "v:25amgbu9z95": {
+   "text": "每次翻开两张卡片。",
+   "dict": [
+    "卡片/(ka3)(pian4)"
+   ]
+  },
+  "v:25aombmmzmm": {
+   "text": "整体认读音节，不用拼，看到就直接读出来！",
+   "dict": [
+    "整体认读/(zheng3)(ti3)(ren4)(du2)",
+    "音节/(yin1)(jie2)"
+   ]
+  },
+  "v:25auo4v0183": {
+   "text": "有了拼音，我们自己就能读。",
+   "dict": [
+    "拼音/(pin1)(yin1)"
+   ]
+  },
+  "v:25cnyrdfr5w": {
+   "text": "中山公园站的字母都认识啦！",
+   "dict": [
+    "中山公园/(zhong1)(shan1)(gong1)(yuan2)"
+   ]
+  },
+  "v:25ewpepatzz": {
+   "text": "城隍庙站闯关考试！",
+   "dict": [
+    "城隍庙/(cheng2)(huang2)(miao4)"
+   ]
+  },
+  "v:25f5kzgiaan": {
+   "text": "上海科技馆里有机器人，还能做好玩的科学实验。",
+   "dict": [
+    "上海科技馆/(shang4)(hai3)(ke1)(ji4)(guan3)",
+    "好玩/(hao3)(wan2)"
+   ]
+  },
+  "v:25s81g30w86": {
+   "text": "住对了地方？",
+   "dict": []
+  },
+  "v:25t21uuhvj7": {
+   "text": "多学多练，就能拿到！",
+   "dict": []
+  },
+  "v:25uwqe3ktwu": {
+   "text": "拼音和它的图片，是一对好朋友！",
+   "dict": [
+    "拼音/(pin1)(yin1)"
+   ]
+  },
+  "v:25ziqslmuco": {
+   "text": "世纪公园站到了。",
+   "dict": [
+    "世纪公园/(shi4)(ji4)(gong1)(yuan2)"
+   ]
+  },
+  "v:269lqt7l0ti": {
+   "text": "小小蚊子",
+   "dict": [
+    "蚊子/(wen2)(zi5)"
+   ]
+  },
+  "v:26a4ojxsvcj": {
+   "text": "台灯亮亮",
+   "dict": [
+    "台灯/(tai2)(deng1)"
+   ]
+  },
+  "v:26g4wdlctrk": {
+   "text": "拼音地铁向第4站出发！",
+   "dict": [
+    "地铁/(di4)(tie3)",
+    "拼音/(pin1)(yin1)"
+   ]
+  },
+  "v:26vos6z4p1w": {
+   "text": "大鸭梨",
+   "dict": []
+  },
+  "v:2707xy8pdbw": {
+   "text": "上海体育场站的字母都认识啦！",
+   "dict": [
+    "上海体育场/(shang4)(hai3)(ti3)(yu4)(chang3)"
+   ]
+  },
+  "v:273so160yxf": {
+   "text": "所有站闯关都拿到3颗星，还得到了金牌！",
+   "dict": [
+    "还得到/(hai2)(de2)(dao4)",
+    "金牌/(jin1)(pai2)"
+   ]
+  },
+  "v:27fcoz1azb6": {
+   "text": "特训毕业。",
+   "dict": []
+  },
+  "v:27ign0ztsmx": {
+   "text": "没听清，就点小喇叭。",
+   "dict": [
+    "喇叭/(la3)(ba5)"
+   ]
+  },
+  "v:27k70eoo4c2": {
+   "text": "金卡大王。",
+   "dict": []
+  },
+  "v:27uxf6i9ohh": {
+   "text": "整体认读真好记。",
+   "dict": [
+    "整体认读/(zheng3)(ti3)(ren4)(du2)"
+   ]
+  },
+  "v:27w7qrjednz": {
+   "text": "外滩站到了。",
+   "dict": [
+    "外滩/(wai4)(tan1)"
+   ]
+  },
+  "v:27yxylczrh5": {
+   "text": "过年的时候，城隍庙一带挂满了红灯笼。",
+   "dict": [
+    "城隍庙/(cheng2)(huang2)(miao4)",
+    "灯笼/(deng1)(long5)"
+   ]
+  },
+  "v:286b1du526v": {
+   "text": "小测验开始啦！",
+   "dict": []
+  },
+  "v:28bcz4ljy17": {
+   "text": "点一点帽子，换一顶试试！",
+   "dict": [
+    "帽子/(mao4)(zi5)"
+   ]
+  },
+  "v:28fb94k973j": {
+   "text": "出发啦。",
+   "dict": []
+  },
+  "v:28n4k70wsox": {
+   "text": "购物小达人。",
+   "dict": []
+  },
+  "v:28n7kbs0kdl": {
+   "text": "咚咚咚……我快要出来啦！",
+   "dict": []
+  },
+  "v:28o9khkavo9": {
+   "text": "音节可以拆开！",
+   "dict": [
+    "音节/(yin1)(jie2)"
+   ]
+  },
+  "v:28paqbjh7oc": {
+   "text": "不用背，坐地铁慢慢学！",
+   "dict": [
+    "不用背/(bu2)(yong4)(bei4)",
+    "地铁/(di4)(tie3)"
+   ]
+  },
+  "v:28slw8dixyi": {
+   "text": "10局游戏全部答对！",
+   "dict": []
+  },
+  "v:28uxi2m0hc9": {
+   "text": "快去坐拼音地铁吧！",
+   "dict": [
+    "地铁/(di4)(tie3)",
+    "拼音/(pin1)(yin1)"
+   ]
+  },
+  "v:28x0aoe90qr": {
+   "text": "我戴上墨镜啦，好看吗？",
+   "dict": [
+    "墨镜/(mo4)(jing4)",
+    "好看/(hao3)(kan4)"
+   ]
+  },
+  "v:290djgxom1s": {
+   "text": "新天地站开通啦！",
+   "dict": [
+    "新天地/(xin1)(tian1)(di4)"
+   ]
+  },
+  "v:292lmop6qfd": {
+   "text": "宠物升到8级啦！",
+   "dict": []
+  },
+  "v:296ztczuwhr": {
+   "text": "看我拼一拼！",
+   "dict": []
+  },
+  "v:29ddk32hiyq": {
+   "text": "声母一共有二十三个。",
+   "dict": [
+    "一共/(yi2)(gong4)",
+    "声母/(sheng1)(mu3)"
+   ]
+  },
+  "v:29dh1d852cf": {
+   "text": "不放过，没",
+   "dict": []
+  },
+  "v:29edaqefax7": {
+   "text": "答对300题！",
+   "dict": []
+  },
+  "v:29gkf2p2bkd": {
+   "text": "宠物蛋孵化了！",
+   "dict": []
+  },
+  "v:29vce940b8q": {
+   "text": "先来上入门课吧！",
+   "dict": []
+  },
+  "v:2a1xj1e9r2t": {
+   "text": "喝口水",
+   "dict": []
+  },
+  "v:2a6qk9hllj6": {
+   "text": "我戴上小皇冠啦，好看吗？",
+   "dict": [
+    "好看/(hao3)(kan4)",
+    "小皇冠/(xiao3)(huang2)(guan1)"
+   ]
+  },
+  "v:2a9yvtawxko": {
+   "text": "宠物升到32级啦！",
+   "dict": []
+  },
+  "v:2acto3owjjr": {
+   "text": "这是小贴士。",
+   "dict": []
+  },
+  "v:2aexzrrk8p8": {
+   "text": "尾巴是往下拖的哦。",
+   "dict": []
+  },
+  "v:2b1yl74zgv3": {
+   "text": "收集50张金卡！",
+   "dict": []
+  },
+  "v:2b3401hinus": {
+   "text": "人民广场有好多白鸽子。",
+   "dict": [
+    "人民广场/(ren2)(min2)(guang3)(chang3)",
+    "鸽子/(ge1)(zi5)"
+   ]
+  },
+  "v:2b49jk1kdt2": {
+   "text": "从绿色圆点开始，跟着小点写",
+   "dict": [
+    "绿色/(lv4)(se4)",
+    "跟着/(gen1)(zhe5)"
+   ]
+  },
+  "v:2bbwzddw2wc": {
+   "text": "是三声。",
+   "dict": [
+    "三声/(san1)(sheng1)"
+   ]
+  },
+  "v:2bqcrbd5ld9": {
+   "text": "接着学下一课吧。",
+   "dict": []
+  },
+  "v:2brgq55fvvz": {
+   "text": "二声爬上坡",
+   "dict": [
+    "二声/(er4)(sheng1)"
+   ]
+  },
+  "v:2btujjc72o6": {
+   "text": "它的尾巴，住在哪一格？",
+   "dict": []
+  },
+  "v:2bufw4vyzag": {
+   "text": "上海美食家。",
+   "dict": [
+    "上海/(shang4)(hai3)"
+   ]
+  },
+  "v:2bv58c82std": {
+   "text": "我戴上金牌啦，好看吗？",
+   "dict": [
+    "好看/(hao3)(kan4)",
+    "金牌/(jin1)(pai2)"
+   ]
+  },
+  "v:2c2hvj4bkua": {
+   "text": "四条线，分出三个格。",
+   "dict": []
+  },
+  "v:2c2jd4m8vdt": {
+   "text": "它的尾巴在下格。",
+   "dict": [
+    "下格/(xia4)(ge2)"
+   ]
+  },
+  "v:2c4e9utc99l": {
+   "text": "这是什么？",
+   "dict": []
+  },
+  "v:2cd4lu02gp0": {
+   "text": "平舌音",
+   "dict": [
+    "平舌音/(ping2)(she2)(yin1)"
+   ]
+  },
+  "v:2cdfxb9k6gn": {
+   "text": "半个8字",
+   "dict": []
+  },
+  "v:2cgvl4kb8n5": {
+   "text": "豫园站开通啦！",
+   "dict": [
+    "豫园/(yu4)(yuan2)"
+   ]
+  },
+  "v:2chzuhgzqsm": {
+   "text": "小兔跳",
+   "dict": []
+  },
+  "v:2ckajzrkuie": {
+   "text": "就是一个音节。",
+   "dict": [
+    "音节/(yin1)(jie2)"
+   ]
+  },
+  "v:2cv613qyml1": {
+   "text": "任务小达人。",
+   "dict": []
+  },
+  "v:2d134dv317z": {
+   "text": "前鼻韵",
+   "dict": [
+    "前鼻韵/(qian2)(bi2)(yun4)"
+   ]
+  },
+  "v:2d4af6ah16o": {
+   "text": "声调不一样，意思就不一样。",
+   "dict": [
+    "声调/(sheng1)(diao4)"
+   ]
+  },
+  "v:2d4fbv8kg1o": {
+   "text": "南京路站的字母都认识啦！",
+   "dict": [
+    "南京路/(nan2)(jing1)(lu4)"
+   ]
+  },
+  "v:2dav1c2b64d": {
+   "text": "这是你现在的车站。",
+   "dict": []
+  },
+  "v:2dcw3gnvcmi": {
+   "text": "我戴上博士帽啦，好看吗？",
+   "dict": [
+    "博士帽/(bo2)(shi4)(mao4)",
+    "好看/(hao3)(kan4)"
+   ]
+  },
+  "v:2dfito5bf8": {
+   "text": "多学拼音，它会越长越大！",
+   "dict": [
+    "拼音/(pin1)(yin1)",
+    "越长越大/(yue4)(zhang3)(yue4)(da4)"
+   ]
+  },
+  "v:2dg27y5n9la": {
+   "text": "你的宠物出生啦！",
+   "dict": []
+  },
+  "v:2dhol0ta4cf": {
+   "text": "浦东机场站闯关考试！",
+   "dict": [
+    "浦东机场/(pu3)(dong1)(ji1)(chang3)"
+   ]
+  },
+  "v:2dmfq77anw1": {
+   "text": "声调标在哪里？",
+   "dict": [
+    "声调/(sheng1)(diao4)"
+   ]
+  },
+  "v:2do6uezsngk": {
+   "text": "四线三格里，字母要站对位置。",
+   "dict": [
+    "四线三格/(si4)(xian4)(san1)(ge2)"
+   ]
+  },
+  "v:2dsblwqk2ok": {
+   "text": "我戴上虎头帽啦，好看吗？",
+   "dict": [
+    "好看/(hao3)(kan4)",
+    "虎头帽/(hu3)(tou2)(mao4)"
+   ]
+  },
+  "v:2dv3ldveaq7": {
+   "text": "翘舌音",
+   "dict": [
+    "翘舌音/(qiao4)(she2)(yin1)"
+   ]
+  },
+  "v:2dzke5pz90q": {
+   "text": "在后面，是韵母。",
+   "dict": [
+    "韵母/(yun4)(mu3)"
+   ]
+  },
+  "v:2e07iy1ax26": {
+   "text": "小笼包真好吃！",
+   "dict": [
+    "小笼包/(xiao3)(long2)(bao1)"
+   ]
+  },
+  "v:2e3vfdg4yzs": {
+   "text": "宠物升到12级啦！",
+   "dict": []
+  },
+  "v:2e5d9mu0j93": {
+   "text": "宠物升到38级啦！",
+   "dict": []
+  },
+  "v:2eaqm7mhxa5": {
+   "text": "海鸥飞呀飞",
+   "dict": [
+    "海鸥/(hai3)(ou1)"
+   ]
+  },
+  "v:2en9zhd9eld": {
+   "text": "像把椅子",
+   "dict": []
+  },
+  "v:2eo7hsec2u0": {
+   "text": "宠物升到11级啦！",
+   "dict": []
+  },
+  "v:2ew8rk8h0rj": {
+   "text": "今天的学习时间到啦！",
+   "dict": []
+  },
+  "v:2ewth7ga1v2": {
+   "text": "前鼻韵母，最后舌尖顶住上牙床，声音从鼻子里出来。",
+   "dict": [
+    "前鼻韵/(qian2)(bi2)(yun4)",
+    "鼻子/(bi2)(zi5)",
+    "鼻韵母/(bi2)(yun4)(mu3)"
+   ]
+  },
+  "v:2exwdojzrep": {
+   "text": "宠物升到37级啦！",
+   "dict": []
+  },
+  "v:2ezpk78n4n8": {
+   "text": "豫园站的字母都认识啦！",
+   "dict": [
+    "豫园/(yu4)(yuan2)"
+   ]
+  },
+  "v:2f3fc59b5gp": {
+   "text": "马蹄嘚嘚",
+   "dict": [
+    "马蹄/(ma3)(ti2)"
+   ]
+  },
+  "v:2f77q7tqb0f": {
+   "text": "真不错！",
+   "dict": []
+  },
+  "v:2fhdwpem8j7": {
+   "text": "翻日历",
+   "dict": [
+    "日历/(ri4)(li4)"
+   ]
+  },
+  "v:2fitoknkz15": {
+   "text": "连对10题。",
+   "dict": []
+  },
+  "v:2fn68sado9a": {
+   "text": "住在中格。",
+   "dict": [
+    "中格/(zhong1)(ge2)"
+   ]
+  },
+  "v:2fnczjhjg72": {
+   "text": "豆浆真好吃！",
+   "dict": [
+    "豆浆/(dou4)(jiang1)"
+   ]
+  },
+  "v:2fsntzwbt94": {
+   "text": "徐家汇站的字母都认识啦！",
+   "dict": [
+    "徐家汇/(xu2)(jia1)(hui4)"
+   ]
+  },
+  "v:2fszt9xko1d": {
+   "text": "我戴上魔术帽啦，好看吗？",
+   "dict": [
+    "好看/(hao3)(kan4)",
+    "魔术帽/(mo2)(shu4)(mao4)"
+   ]
+  },
+  "v:2fx37xrj2j0": {
+   "text": "圆月亮",
+   "dict": [
+    "月亮/(yue4)(liang5)"
+   ]
+  },
+  "v:2fyc2xw5f6s": {
+   "text": "徐家汇站闯关考试！",
+   "dict": [
+    "徐家汇/(xu2)(jia1)(hui4)"
+   ]
+  },
+  "v:2fz1z0g9pn9": {
+   "text": "一根拐杖",
+   "dict": []
+  },
+  "v:2g0hhedugrl": {
+   "text": "上海中心是上海最高的大楼。",
+   "dict": [
+    "上海中心/(shang4)(hai3)(zhong1)(xin1)"
+   ]
+  },
+  "v:2g0o1x6pibz": {
+   "text": "我是熊猫站长。",
+   "dict": [
+    "熊猫/(xiong2)(mao1)",
+    "站长/(zhan4)(zhang3)"
+   ]
+  },
+  "v:2g3oej2841m": {
+   "text": "明天再来吧。",
+   "dict": []
+  },
+  "v:2g4d0tke6no": {
+   "text": "点开听一听！",
+   "dict": []
+  },
+  "v:2gor8v9s7p9": {
+   "text": "竖起小耳朵",
+   "dict": [
+    "耳朵/(er3)(duo5)"
+   ]
+  },
+  "v:2l7u1u5ih7": {
+   "text": "它们住中格和下格，比如",
+   "dict": [
+    "下格/(xia4)(ge2)",
+    "中格/(zhong1)(ge2)"
+   ]
+  },
+  "v:2tmpv486co": {
+   "text": "四声",
+   "dict": [
+    "四声/(si4)(sheng1)"
+   ]
+  },
+  "v:2tomtzovrx": {
+   "text": "学会6个单韵母！",
+   "dict": [
+    "单韵母/(dan1)(yun4)(mu3)"
+   ]
+  },
+  "v:2wgnfw2pk9": {
+   "text": "要住在中格里哦。",
+   "dict": [
+    "中格/(zhong1)(ge2)"
+   ]
+  },
+  "v:2xdtdgkgw3": {
+   "text": "有的字读得又轻又短，叫轻声。",
+   "dict": [
+    "轻声/(qing1)(sheng1)"
+   ]
+  },
+  "v:34q5k40vsw": {
+   "text": "答对7道就能过关。",
+   "dict": []
+  },
+  "v:3a0196gc0m": {
+   "text": "宠物升到33级啦！",
+   "dict": []
+  },
+  "v:3jot8mdtpy": {
+   "text": "西瓜真好吃！",
+   "dict": [
+    "西瓜/(xi1)(gua1)"
+   ]
+  },
+  "v:3lzm2o6zgj": {
+   "text": "宠物升到15级！",
+   "dict": []
+  },
+  "v:3tla07jwaa": {
+   "text": "舌头翘",
+   "dict": []
+  },
+  "v:3ui32k7sb1": {
+   "text": "每天第一次复习，能拿金币哦！",
+   "dict": []
+  },
+  "v:3x8e4zii9q": {
+   "text": "好习惯养成。",
+   "dict": []
+  },
+  "v:3zynu477ni": {
+   "text": "一声",
+   "dict": [
+    "一声/(yi1)(sheng1)"
+   ]
+  },
+  "v:403gjkguuz": {
+   "text": "看看它住在哪几格",
+   "dict": []
+  },
+  "v:42phzaeyzn": {
+   "text": "宠物升到4级啦！",
+   "dict": []
+  },
+  "v:46w24joyg5": {
+   "text": "海洋水族馆站到了。",
+   "dict": [
+    "海洋水族馆/(hai3)(yang2)(shui3)(zu2)(guan3)"
+   ]
+  },
+  "v:47qspg9xb4": {
+   "text": "左上半圆",
+   "dict": []
+  },
+  "v:4arb1l1o3b": {
+   "text": "先来这里，认一认新字母！",
+   "dict": []
+  },
+  "v:4uu38p123t": {
+   "text": "陆家嘴站闯关考试！",
+   "dict": [
+    "陆家嘴/(lu4)(jia1)(zui3)"
+   ]
+  },
+  "v:4xmndv6mm8": {
+   "text": "大白兔奶糖真好吃！",
+   "dict": [
+    "大白兔奶糖/(da4)(bai2)(tu4)(nai3)(tang2)"
+   ]
+  },
+  "v:50vvngcs8r": {
+   "text": "高的往上伸，尾巴往下拖。",
+   "dict": []
+  },
+  "v:58apfhp2lj": {
+   "text": "海洋水族馆站开通啦！",
+   "dict": [
+    "海洋水族馆/(hai3)(yang2)(shui3)(zu2)(guan3)"
+   ]
+  },
+  "v:5b9hlym5w3": {
+   "text": "拼音地铁向第6站出发！",
+   "dict": [
+    "地铁/(di4)(tie3)",
+    "拼音/(pin1)(yin1)"
+   ]
+  },
+  "v:5ebk3sglv2": {
+   "text": "小房屋",
+   "dict": [
+    "房屋/(fang2)(wu1)"
+   ]
+  },
+  "v:5qflfy8uhh": {
+   "text": "宠物升到34级啦！",
+   "dict": []
+  },
+  "v:5qw3dqgnqm": {
+   "text": "宠物升到58级啦！",
+   "dict": []
+  },
+  "v:5vhm48p6r6": {
+   "text": "拼音地铁向第15站出发！",
+   "dict": [
+    "地铁/(di4)(tie3)",
+    "拼音/(pin1)(yin1)"
+   ]
+  },
+  "v:5ym9cesu15": {
+   "text": "是翘舌音，舌尖要往上翘起来。",
+   "dict": [
+    "翘舌音/(qiao4)(she2)(yin1)"
+   ]
+  },
+  "v:5zd4t3ao3x": {
+   "text": "静安寺金光闪闪，就在热闹的马路旁边。",
+   "dict": [
+    "静安寺/(jing4)(an1)(si4)",
+    "马路/(ma3)(lu4)"
+   ]
+  },
+  "v:664k8n0bll": {
+   "text": "拼音地铁向第10站出发！",
+   "dict": [
+    "地铁/(di4)(tie3)",
+    "拼音/(pin1)(yin1)"
+   ]
+  },
+  "v:6akqlicklk": {
+   "text": "韵母的小帽子，一共有四种。",
+   "dict": [
+    "一共/(yi2)(gong4)",
+    "帽子/(mao4)(zi5)",
+    "韵母/(yun4)(mu3)"
+   ]
+  },
+  "v:6d9wrdyp8r": {
+   "text": "韵母大复习，准备起飞！",
+   "dict": [
+    "韵母/(yun4)(mu3)"
+   ]
+  },
+  "v:6hs7cooo6d": {
+   "text": "哪一块是声母？",
+   "dict": [
+    "声母/(sheng1)(mu3)"
+   ]
+  },
+  "v:6kchxyb4ll": {
+   "text": "从绿色圆点开始，用手指描一描！",
+   "dict": [
+    "绿色/(lv4)(se4)"
+   ]
+  },
+  "v:6p26vr16ue": {
+   "text": "奖励你五个金币！",
+   "dict": []
+  },
+  "v:6vtsnqsfiz": {
+   "text": "上海体育场站开通啦！",
+   "dict": [
+    "上海体育场/(shang4)(hai3)(ti3)(yu4)(chang3)"
+   ]
+  },
+  "v:71fklrhwd": {
+   "text": "这里是每日复习。",
+   "dict": []
+  },
+  "v:7jgkhiodlr": {
+   "text": "今天学什么拼音呀？",
+   "dict": [
+    "拼音/(pin1)(yin1)"
+   ]
+  },
+  "v:7o5ejloktx": {
+   "text": "东方明珠站闯关考试！",
+   "dict": [
+    "东方明珠/(dong1)(fang1)(ming2)(zhu1)"
+   ]
+  },
+  "v:7t53w7uhp6": {
+   "text": "它的尾巴，拖到了哪一格？",
+   "dict": []
+  },
+  "v:7tmvp6nl5l": {
+   "text": "穿上小棉袄",
+   "dict": [
+    "棉袄/(mian2)(ao3)"
+   ]
+  },
+  "v:7uxmen6l50": {
+   "text": "长成小朋友啦，样子变了哦！",
+   "dict": [
+    "长成/(zhang3)(cheng2)"
+   ]
+  },
+  "v:7vwo7cw9q1": {
+   "text": "叫声母。",
+   "dict": [
+    "声母/(sheng1)(mu3)"
+   ]
+  },
+  "v:82clmcq477": {
+   "text": "拼音地铁向第9站出发！",
+   "dict": [
+    "地铁/(di4)(tie3)",
+    "拼音/(pin1)(yin1)"
+   ]
+  },
+  "v:869xfgtdx6": {
+   "text": "咩咩小山羊",
+   "dict": [
+    "山羊/(shan1)(yang2)"
+   ]
+  },
+  "v:89vyj05cpw": {
+   "text": "宠物升到23级啦！",
+   "dict": []
+  },
+  "v:8ad187ndsc": {
+   "text": "拼音地铁向第16站出发！",
+   "dict": [
+    "地铁/(di4)(tie3)",
+    "拼音/(pin1)(yin1)"
+   ]
+  },
+  "v:8axeh2yrjm": {
+   "text": "韵母",
+   "dict": [
+    "韵母/(yun4)(mu3)"
+   ]
+  },
+  "v:8c0wk7o2ft": {
+   "text": "后鼻韵母，舌根往后缩，声音更响亮。",
+   "dict": [
+    "后鼻韵/(hou4)(bi2)(yun4)",
+    "鼻韵母/(bi2)(yun4)(mu3)"
+   ]
+  },
+  "v:8eqeeyt6bo": {
+   "text": "切开西瓜",
+   "dict": [
+    "西瓜/(xi1)(gua1)"
+   ]
+  },
+  "v:8ey8eril4z": {
+   "text": "越来越棒。",
+   "dict": []
+  },
+  "v:8log2iui31": {
+   "text": "答对题目，我就会长大哦！",
+   "dict": [
+    "长大/(zhang3)(da4)"
+   ]
+  },
+  "v:8sg0iw716v": {
+   "text": "三声拐弯。",
+   "dict": [
+    "三声/(san1)(sheng1)"
+   ]
+  },
+  "v:8u76bnt2a3": {
+   "text": "第一次学拼音吗？",
+   "dict": [
+    "拼音/(pin1)(yin1)"
+   ]
+  },
+  "v:8ub4lps1iy": {
+   "text": "拼音地铁向第12站出发！",
+   "dict": [
+    "地铁/(di4)(tie3)",
+    "拼音/(pin1)(yin1)"
+   ]
+  },
+  "v:8xsz7ke5vy": {
+   "text": "收集100张卡片！",
+   "dict": [
+    "卡片/(ka3)(pian4)"
+   ]
+  },
+  "v:8yxg03tt61": {
+   "text": "能给宠物买好吃的！",
+   "dict": []
+  },
+  "v:8z5jccaqtc": {
+   "text": "不加点就变成",
+   "dict": []
+  },
+  "v:90g9mr3ypt": {
+   "text": "韵母是",
+   "dict": [
+    "韵母/(yun4)(mu3)"
+   ]
+  },
+  "v:92oc6abj2u": {
+   "text": "喂宠物20次！",
+   "dict": []
+  },
+  "v:94ea23d9ax": {
+   "text": "二声",
+   "dict": [
+    "二声/(er4)(sheng1)"
+   ]
+  },
+  "v:9947av95m4": {
+   "text": "右下半圆",
+   "dict": []
+  },
+  "v:9eqgsc4u8r": {
+   "text": "有的字母个子高，住上格和中格。",
+   "dict": [
+    "上格/(shang4)(ge2)",
+    "中格/(zhong1)(ge2)"
+   ]
+  },
+  "v:9hay4monuf": {
+   "text": "一口气答对10题！",
+   "dict": []
+  },
+  "v:9hlrpnypkp": {
+   "text": "高高大山",
+   "dict": [
+    "大山/(da4)(shan1)"
+   ]
+  },
+  "v:9orfo35eva": {
+   "text": "宠物升到52级啦！",
+   "dict": []
+  },
+  "v:9qqec4rv01": {
+   "text": "我还是一颗蛋。",
+   "dict": [
+    "还是/(hai2)(shi4)"
+   ]
+  },
+  "v:9xch9k6l74": {
+   "text": "连续21天学拼音！",
+   "dict": [
+    "拼音/(pin1)(yin1)"
+   ]
+  },
+  "v:a0cuo27gcm": {
+   "text": "世纪公园站开通啦！",
+   "dict": [
+    "世纪公园/(shi4)(ji4)(gong1)(yuan2)"
+   ]
+  },
+  "v:a7obdsjaro": {
+   "text": "游泳游泳",
+   "dict": [
+    "游泳/(you2)(yong3)"
+   ]
+  },
+  "v:a89uk63hfg": {
+   "text": "我们一起学拼音吧！",
+   "dict": [
+    "拼音/(pin1)(yin1)"
+   ]
+  },
+  "v:ab4zv53153": {
+   "text": "上海中心站的字母都认识啦！",
+   "dict": [
+    "上海中心/(shang4)(hai3)(zhong1)(xin1)"
+   ]
+  },
+  "v:ae5b54uzll": {
+   "text": "南京路站到了。",
+   "dict": [
+    "南京路/(nan2)(jing1)(lu4)"
+   ]
+  },
+  "v:amd3f7g7aa": {
+   "text": "换一顶帽子，读音就变了！",
+   "dict": [
+    "帽子/(mao4)(zi5)"
+   ]
+  },
+  "v:axx9bekh1q": {
+   "text": "把它送进对的篮子！",
+   "dict": []
+  },
+  "v:b532236lbt": {
+   "text": "它饿了，就喂喂它！",
+   "dict": []
+  },
+  "v:b54is48xnf": {
+   "text": "快去家园看看它吧。",
+   "dict": []
+  },
+  "v:b85lmlsn9c": {
+   "text": "我戴上圆眼镜啦，好看吗？",
+   "dict": [
+    "圆眼镜/(yuan2)(yan3)(jing4)",
+    "好看/(hao3)(kan4)"
+   ]
+  },
+  "v:b874352yo0": {
+   "text": "听一听，选出你听到的",
+   "dict": []
+  },
+  "v:bch8oqq5ll": {
+   "text": "你多答对题目，我就能出来啦！",
+   "dict": []
+  },
+  "v:birau7e22c": {
+   "text": "上海科技馆站到了。",
+   "dict": [
+    "上海科技馆/(shang4)(hai3)(ke1)(ji4)(guan3)"
+   ]
+  },
+  "v:bo4akdv4s8": {
+   "text": "数字一",
+   "dict": []
+  },
+  "v:bs5jmetfq9": {
+   "text": "宠物升到19级啦！",
+   "dict": []
+  },
+  "v:bswi3li6ek": {
+   "text": "加油！",
+   "dict": []
+  },
+  "v:btw9sq4hqp": {
+   "text": "看看图，听听词。",
+   "dict": []
+  },
+  "v:bx57yf1ktv": {
+   "text": "两音相连猛一碰！",
+   "dict": []
+  },
+  "v:c3i9frolil": {
+   "text": "城隍庙站开通啦！",
+   "dict": [
+    "城隍庙/(cheng2)(huang2)(miao4)"
+   ]
+  },
+  "v:c4rnbjgj8w": {
+   "text": "一共拿到100颗星！",
+   "dict": [
+    "一共/(yi2)(gong4)"
+   ]
+  },
+  "v:c5d5ldknqt": {
+   "text": "是一对好朋友。",
+   "dict": []
+  },
+  "v:cdaq7eebmn": {
+   "text": "半个圆圈",
+   "dict": [
+    "圆圈/(yuan2)(quan1)"
+   ]
+  },
+  "v:ceh7b0p04i": {
+   "text": "它的声母是哪个？",
+   "dict": [
+    "声母/(sheng1)(mu3)"
+   ]
+  },
+  "v:cgmmuwm0bq": {
+   "text": "字母住对格，拼音才漂亮！",
+   "dict": [
+    "拼音/(pin1)(yin1)",
+    "漂亮/(piao4)(liang5)"
+   ]
+  },
+  "v:cp8mkbma8n": {
+   "text": "传说伙伴。",
+   "dict": []
+  },
+  "v:cs1ovvhl5p": {
+   "text": "上海动物园站的字母都认识啦！",
+   "dict": [
+    "上海动物园/(shang4)(hai3)(dong4)(wu4)(yuan2)"
+   ]
+  },
+  "v:d2yzq7dxrh": {
+   "text": "一个门洞",
+   "dict": []
+  },
+  "v:d7ze6t5mgy": {
+   "text": "真厉害！",
+   "dict": []
+  },
+  "v:dbhjr9d9yc": {
+   "text": "蟹壳黄真好吃！",
+   "dict": [
+    "蟹壳黄/(xie4)(ke2)(huang2)"
+   ]
+  },
+  "v:diwphhpmbd": {
+   "text": "东方明珠站的字母都认识啦！",
+   "dict": [
+    "东方明珠/(dong1)(fang1)(ming2)(zhu1)"
+   ]
+  },
+  "v:dkpyk80r8o": {
+   "text": "点这里，录下你读的。",
+   "dict": []
+  },
+  "v:dls95bqyoq": {
+   "text": "听：",
+   "dict": []
+  },
+  "v:dn08ftysb7": {
+   "text": "浦东机场的飞机飞向世界各地。",
+   "dict": [
+    "浦东机场/(pu3)(dong1)(ji1)(chang3)",
+    "飞机/(fei1)(ji1)"
+   ]
+  },
+  "v:e2xqavs7fo": {
+   "text": "宠物升到54级啦！",
+   "dict": []
+  },
+  "v:e44x4ltvet": {
+   "text": "声音往下降。",
+   "dict": []
+  },
+  "v:e4g5xtwe2n": {
+   "text": "拼一拼，是哪个音节？",
+   "dict": [
+    "音节/(yin1)(jie2)"
+   ]
+  },
+  "v:e6iumn8gr5": {
+   "text": "新天地站的字母都认识啦！",
+   "dict": [
+    "新天地/(xin1)(tian1)(di4)"
+   ]
+  },
+  "v:e6r8jy63ku": {
+   "text": "哪个是拼音？",
+   "dict": [
+    "拼音/(pin1)(yin1)"
+   ]
+  },
+  "v:eclmx9hfi7": {
+   "text": "沿着线条描，不要描歪哦。",
+   "dict": [
+    "沿着/(yan2)(zhe5)"
+   ]
+  },
+  "v:eua54n12hk": {
+   "text": "读准声调，意思才对！",
+   "dict": [
+    "声调/(sheng1)(diao4)"
+   ]
+  },
+  "v:f44syk1jpj": {
+   "text": "宠物升到18级啦！",
+   "dict": []
+  },
+  "v:f4811k7i71": {
+   "text": "宠物升到2级啦！",
+   "dict": []
+  },
+  "v:f5qegrv99p": {
+   "text": "这一课学完啦！",
+   "dict": []
+  },
+  "v:f6ftlr8tcf": {
+   "text": "神射手。",
+   "dict": []
+  },
+  "v:fai1o31aih": {
+   "text": "叫韵母。",
+   "dict": [
+    "韵母/(yun4)(mu3)"
+   ]
+  },
+  "v:fbt5ki33ug": {
+   "text": "声调像小帽子，戴在韵母头上。",
+   "dict": [
+    "声调/(sheng1)(diao4)",
+    "帽子/(mao4)(zi5)",
+    "韵母/(yun4)(mu3)"
+   ]
+  },
+  "v:fjbey8hb72": {
+   "text": "每种特训都完成过！",
+   "dict": []
+  },
+  "v:fk2j61vca0": {
+   "text": "上海动物园站闯关考试！",
+   "dict": [
+    "上海动物园/(shang4)(hai3)(dong4)(wu4)(yuan2)"
+   ]
+  },
+  "v:fvqyirh33b": {
+   "text": "你真行！",
+   "dict": []
+  },
+  "v:fwns2omw28": {
+   "text": "一张白纸",
+   "dict": []
+  },
+  "v:g66cv7cuwq": {
+   "text": "宠物升到40级啦！",
+   "dict": []
+  },
+  "v:g6cnjll7iz": {
+   "text": "宠物升到56级啦！",
+   "dict": []
+  },
+  "v:gcndl41zy": {
+   "text": "摘星星。",
+   "dict": [
+    "星星/(xing1)(xing5)"
+   ]
+  },
+  "v:gldhiy80ih": {
+   "text": "亮银牌",
+   "dict": [
+    "银牌/(yin2)(pai2)"
+   ]
+  },
+  "v:gn362b3djz": {
+   "text": "老鹰飞呀飞",
+   "dict": [
+    "老鹰/(lao3)(ying1)"
+   ]
+  },
+  "v:gzjqcinq1j": {
+   "text": "全对啦。",
+   "dict": []
+  },
+  "v:h5kqtskuqk": {
+   "text": "看看它是哪一类。",
+   "dict": []
+  },
+  "v:h5rnkq6fyz": {
+   "text": "上海中心站闯关考试！",
+   "dict": [
+    "上海中心/(shang4)(hai3)(zhong1)(xin1)"
+   ]
+  },
+  "v:h85orpao7t": {
+   "text": "声母是哪个？",
+   "dict": [
+    "声母/(sheng1)(mu3)"
+   ]
+  },
+  "v:haoyzf28hs": {
+   "text": "找",
+   "dict": []
+  },
+  "v:heq023rv53": {
+   "text": "我们是好朋友！",
+   "dict": []
+  },
+  "v:hm7bc8664b": {
+   "text": "再拼一个！",
+   "dict": []
+  },
+  "v:hv2gkdcx1m": {
+   "text": "一共10道题，每道题只能选一次。",
+   "dict": [
+    "一共/(yi2)(gong4)"
+   ]
+  },
+  "v:hv7e079kff": {
+   "text": "你已经认识拼音啦！",
+   "dict": [
+    "拼音/(pin1)(yin1)"
+   ]
+  },
+  "v:hvprtpcm69": {
+   "text": "分得清。",
+   "dict": []
+  },
+  "v:hxzd84sch9": {
+   "text": "宠物升到10级！",
+   "dict": []
+  },
+  "v:i077e77m88": {
+   "text": "声母和韵母碰一碰，拼成音节。",
+   "dict": [
+    "声母/(sheng1)(mu3)",
+    "音节/(yin1)(jie2)",
+    "韵母/(yun4)(mu3)"
+   ]
+  },
+  "v:i5n50fe7zb": {
+   "text": "跳跳，蹦蹦跳跳的小兔子",
+   "dict": [
+    "兔子/(tu4)(zi5)"
+   ]
+  },
+  "v:i9pwbslq2n": {
+   "text": "别担心，拼音来帮忙！",
+   "dict": [
+    "拼音/(pin1)(yin1)"
+   ]
+  },
+  "v:ibupgr40yx": {
+   "text": "坐一坐",
+   "dict": []
+  },
+  "v:ijkmt4w06y": {
+   "text": "小鸭子",
+   "dict": [
+    "鸭子/(ya1)(zi5)"
+   ]
+  },
+  "v:ik7143hlvj": {
+   "text": "点小喇叭，听听它怎么读。",
+   "dict": [
+    "喇叭/(la3)(ba5)"
+   ]
+  },
+  "v:ikykoqmab2": {
+   "text": "每个字的拼音，叫一个音节。",
+   "dict": [
+    "拼音/(pin1)(yin1)",
+    "音节/(yin1)(jie2)"
+   ]
+  },
+  "v:iu8lmug5rc": {
+   "text": "宠物升到21级啦！",
+   "dict": []
+  },
+  "v:iwexw2qjp3": {
+   "text": "了不起！",
+   "dict": [
+    "了不起/(liao3)(bu4)(qi3)"
+   ]
+  },
+  "v:ja8qjq94ed": {
+   "text": "选出写对的那个！",
+   "dict": []
+  },
+  "v:jo55y71rvf": {
+   "text": "住在中格和下格",
+   "dict": [
+    "下格/(xia4)(ge2)",
+    "中格/(zhong1)(ge2)"
+   ]
+  },
+  "v:jogzrsspv7": {
+   "text": "听广播",
+   "dict": [
+    "广播/(guang3)(bo1)"
+   ]
+  },
+  "v:jokwp9h0zy": {
+   "text": "在前面，是声母。",
+   "dict": [
+    "声母/(sheng1)(mu3)"
+   ]
+  },
+  "v:jrylus98da": {
+   "text": "东方明珠像一串大珠子，站在上面能看到整个上海。",
+   "dict": [
+    "上海/(shang4)(hai3)",
+    "东方明珠/(dong1)(fang1)(ming2)(zhu1)"
+   ]
+  },
+  "v:ju6rewmcac": {
+   "text": "我有点无聊……",
+   "dict": []
+  },
+  "v:jw7rvr53rp": {
+   "text": "好好玩！",
+   "dict": [
+    "好玩/(hao3)(wan2)"
+   ]
+  },
+  "v:karxot8afk": {
+   "text": "平翘舌特训全部答对！",
+   "dict": [
+    "翘舌/(qiao4)(she2)"
+   ]
+  },
+  "v:kccpl20y9z": {
+   "text": "上海动物园站开通啦！",
+   "dict": [
+    "上海动物园/(shang4)(hai3)(dong4)(wu4)(yuan2)"
+   ]
+  },
+  "v:kfrqqh26d8": {
+   "text": "韵母是哪个？",
+   "dict": [
+    "韵母/(yun4)(mu3)"
+   ]
+  },
+  "v:kjo973qy0o": {
+   "text": "声轻介快韵母响，三音连读很顺当。",
+   "dict": [
+    "韵母/(yun4)(mu3)"
+   ]
+  },
+  "v:kq0ak1ki4g": {
+   "text": "南京路是热闹的步行街，有好多好多商店。",
+   "dict": [
+    "南京路/(nan2)(jing1)(lu4)"
+   ]
+  },
+  "v:kuz8fj7qgf": {
+   "text": "它的尾巴拖到了下格。",
+   "dict": [
+    "下格/(xia4)(ge2)"
+   ]
+  },
+  "v:kv65lsxbgo": {
+   "text": "你的宠物蛋会一直陪着你。",
+   "dict": []
+  },
+  "v:l1zcy9xvq3": {
+   "text": "连续3天学拼音！",
+   "dict": [
+    "拼音/(pin1)(yin1)"
+   ]
+  },
+  "v:l659jp9v3d": {
+   "text": "红樱桃",
+   "dict": [
+    "樱桃/(ying1)(tao2)"
+   ]
+  },
+  "v:lackc39j7g": {
+   "text": "轻声不戴帽子，比如",
+   "dict": [
+    "帽子/(mao4)(zi5)",
+    "轻声/(qing1)(sheng1)"
+   ]
+  },
+  "v:ladoearllu": {
+   "text": "写好啦",
+   "dict": []
+  },
+  "v:lgeu166gp0": {
+   "text": "点它就能出发！",
+   "dict": []
+  },
+  "v:li3xko0fhq": {
+   "text": "做得好！",
+   "dict": []
+  },
+  "v:lqe7ypggez": {
+   "text": "人民广场站的字母都认识啦！",
+   "dict": [
+    "人民广场/(ren2)(min2)(guang3)(chang3)"
+   ]
+  },
+  "v:lr4hgxprnq": {
+   "text": "宠物升到36级啦！",
+   "dict": []
+  },
+  "v:m6qanrve16": {
+   "text": "这就是拼音。",
+   "dict": [
+    "拼音/(pin1)(yin1)"
+   ]
+  },
+  "v:mbmz5sysu3": {
+   "text": "学完「认识拼音」！",
+   "dict": [
+    "拼音/(pin1)(yin1)"
+   ]
+  },
+  "v:mh94ajdeoq": {
+   "text": "数字五",
+   "dict": []
+  },
+  "v:mhrbpj0la8": {
+   "text": "听一听，这是几声？",
+   "dict": []
+  },
+  "v:ml7pdmbyyh": {
+   "text": "宠物升到55级啦！",
+   "dict": []
+  },
+  "v:mxdzh22p7i": {
+   "text": "声音先下去，再上来。",
+   "dict": []
+  },
+  "v:mxol4h4f45": {
+   "text": "右上半圆",
+   "dict": []
+  },
+  "v:n0v36rnhgl": {
+   "text": "哪一块是韵母？",
+   "dict": [
+    "韵母/(yun4)(mu3)"
+   ]
+  },
+  "v:nclhuuye4u": {
+   "text": "通过终点考试，还得到了博士帽！",
+   "dict": [
+    "博士帽/(bo2)(shi4)(mao4)",
+    "还得到/(hai2)(de2)(dao4)"
+   ]
+  },
+  "v:nf1ltru4aj": {
+   "text": "徐家汇站到了。",
+   "dict": [
+    "徐家汇/(xu2)(jia1)(hui4)"
+   ]
+  },
+  "v:ng2234ty1": {
+   "text": "好伙伴。",
+   "dict": []
+  },
+  "v:ngbcqk68m6": {
+   "text": "积少成多。",
+   "dict": []
+  },
+  "v:nh0pike74a": {
+   "text": "休息一下，看看远处的绿树吧！",
+   "dict": []
+  },
+  "v:nh6xa7ym4h": {
+   "text": "特训成功！",
+   "dict": []
+  },
+  "v:nqn68uj6ap": {
+   "text": "城隍庙站到了。",
+   "dict": [
+    "城隍庙/(cheng2)(huang2)(miao4)"
+   ]
+  },
+  "v:o085h9xh2k": {
+   "text": "小厨师。",
+   "dict": []
+  },
+  "v:olfmrx9aqz": {
+   "text": "特训营新兵。",
+   "dict": []
+  },
+  "v:orfeg4uh92": {
+   "text": "宠物升到60级啦！",
+   "dict": []
+  },
+  "v:oue2jtlgrn": {
+   "text": "答对了！",
+   "dict": []
+  },
+  "v:ovglwld9nl": {
+   "text": "三声，先下坡，再上坡。",
+   "dict": [
+    "三声/(san1)(sheng1)"
+   ]
+  },
+  "v:oxdlkxv4em": {
+   "text": "陆家嘴站的字母都认识啦！",
+   "dict": [
+    "陆家嘴/(lu4)(jia1)(zui3)"
+   ]
+  },
+  "v:oy9kycf7b": {
+   "text": "世纪公园站的字母都认识啦！",
+   "dict": [
+    "世纪公园/(shi4)(ji4)(gong1)(yuan2)"
+   ]
+  },
+  "v:p4hufefeix": {
+   "text": "一局游戏全部第一次就答对！",
+   "dict": []
+  },
+  "v:p7s6g8fi1e": {
+   "text": "静安寺站闯关考试！",
+   "dict": [
+    "静安寺/(jing4)(an1)(si4)"
+   ]
+  },
+  "v:perwk515ss": {
+   "text": "宠物升到16级啦！",
+   "dict": []
+  },
+  "v:pirt0k3ck1": {
+   "text": "上海的小朋友要注意，",
+   "dict": [
+    "上海/(shang4)(hai3)"
+   ]
+  },
+  "v:pj8k7f0fen": {
+   "text": "白鹅河里照镜子，扁扁嘴巴",
+   "dict": [
+    "嘴巴/(zui3)(ba5)",
+    "白鹅/(bai2)(e2)"
+   ]
+  },
+  "v:pjjg277kdj": {
+   "text": "听听像不像！",
+   "dict": []
+  },
+  "v:plijm3im3d": {
+   "text": "陆家嘴的高楼一座比一座高。",
+   "dict": [
+    "陆家嘴/(lu4)(jia1)(zui3)"
+   ]
+  },
+  "v:q64hocawh3": {
+   "text": "要整个读，叫整体认读音节。",
+   "dict": [
+    "整体认读/(zheng3)(ti3)(ren4)(du2)",
+    "音节/(yin1)(jie2)"
+   ]
+  },
+  "v:qaqt7ys6a9": {
+   "text": "拼音小英雄。",
+   "dict": [
+    "拼音/(pin1)(yin1)"
+   ]
+  },
+  "v:qdjx0wekow": {
+   "text": "宠物升到13级啦！",
+   "dict": []
+  },
+  "v:qhpu92uju0": {
+   "text": "三声",
+   "dict": [
+    "三声/(san1)(sheng1)"
+   ]
+  },
+  "v:qicb8l6g8j": {
+   "text": "宠物升到7级啦！",
+   "dict": []
+  },
+  "v:qkcugv4ifv": {
+   "text": "这里专门练容易读错的音。",
+   "dict": []
+  },
+  "v:qm818h3keq": {
+   "text": "拼音字母，住在四线三格里。",
+   "dict": [
+    "四线三格/(si4)(xian4)(san1)(ge2)",
+    "拼音/(pin1)(yin1)"
+   ]
+  },
+  "v:qp64k9mv40": {
+   "text": "再来一个！",
+   "dict": []
+  },
+  "v:qqgssrih7s": {
+   "text": "这是新字母。",
+   "dict": []
+  },
+  "v:qslb3wd2g2": {
+   "text": "宠物升到30级啦！",
+   "dict": []
+  },
+  "v:qx31r7ioit": {
+   "text": "一口气答对25题！",
+   "dict": []
+  },
+  "v:r1fr5uiqy8": {
+   "text": "最喜欢你啦！",
+   "dict": []
+  },
+  "v:r33mgne0tt": {
+   "text": "坐火车",
+   "dict": [
+    "火车/(huo3)(che1)"
+   ]
+  },
+  "v:r54iingf9p": {
+   "text": "点一点上面的拼音。",
+   "dict": [
+    "拼音/(pin1)(yin1)"
+   ]
+  },
+  "v:r6eitl16pr": {
+   "text": "前鼻韵母，还是后鼻韵母？",
+   "dict": [
+    "前鼻韵/(qian2)(bi2)(yun4)",
+    "后鼻韵/(hou4)(bi2)(yun4)",
+    "还是/(hai2)(shi4)",
+    "鼻韵母/(bi2)(yun4)(mu3)"
+   ]
+  },
+  "v:r6lgmahctt": {
+   "text": "摁摁门铃",
+   "dict": [
+    "摁门铃/(en4)(men2)(ling2)"
+   ]
+  },
+  "v:rbvdr3eq91": {
+   "text": "喝牛奶",
+   "dict": [
+    "牛奶/(niu2)(nai3)"
+   ]
+  },
+  "v:rt5kybna5m": {
+   "text": "见了",
+   "dict": []
+  },
+  "v:s2u7qzeshs": {
+   "text": "也不是",
+   "dict": []
+  },
+  "v:sadpw63had": {
+   "text": "一共六道题，加油！",
+   "dict": [
+    "一共/(yi2)(gong4)"
+   ]
+  },
+  "v:sf1i9p0dbh": {
+   "text": "在商店买10件东西！",
+   "dict": []
+  },
+  "v:sfkplbbtyr": {
+   "text": "这是中格。",
+   "dict": [
+    "中格/(zhong1)(ge2)"
+   ]
+  },
+  "v:sfm07tna7b": {
+   "text": "摸一摸",
+   "dict": [
+    "摸一摸/(mo1)(yi5)(mo1)"
+   ]
+  },
+  "v:sj3fv8le2p": {
+   "text": "选出正确的拼音",
+   "dict": [
+    "拼音/(pin1)(yin1)"
+   ]
+  },
+  "v:sll4bxspht": {
+   "text": "真棒！",
+   "dict": []
+  },
+  "v:sllxdf1p65": {
+   "text": "高高椰子树",
+   "dict": [
+    "椰子/(ye1)(zi5)"
+   ]
+  },
+  "v:smxiik5xla": {
+   "text": "按顺序点一点车厢。",
+   "dict": []
+  },
+  "v:stkn22b147": {
+   "text": "仔细看一看！",
+   "dict": [
+    "仔细/(zi3)(xi4)"
+   ]
+  },
+  "v:svm1n8tw44": {
+   "text": "温故知新。",
+   "dict": []
+  },
+  "v:sw841ors1j": {
+   "text": "通过新的车站，就能打开新的特训！",
+   "dict": []
+  },
+  "v:syyqeuwn37": {
+   "text": "声母和韵母，可以拼起来。",
+   "dict": [
+    "声母/(sheng1)(mu3)",
+    "韵母/(yun4)(mu3)"
+   ]
+  },
+  "v:t21xisk8ty": {
+   "text": "汤圆真好吃！",
+   "dict": [
+    "汤圆/(tang1)(yuan2)"
+   ]
+  },
+  "v:t58h4fzh26": {
+   "text": "我戴上棒球帽啦，好看吗？",
+   "dict": [
+    "好看/(hao3)(kan4)",
+    "棒球帽/(bang4)(qiu2)(mao4)"
+   ]
+  },
+  "v:t878u1kvkp": {
+   "text": "吐蚕丝",
+   "dict": [
+    "蚕丝/(can2)(si1)"
+   ]
+  },
+  "v:tey007t33u": {
+   "text": "宠物升到3级啦！",
+   "dict": []
+  },
+  "v:tg8cogwt22": {
+   "text": "对啦！",
+   "dict": []
+  },
+  "v:tkr83kd7g8": {
+   "text": "上海科技馆站闯关考试！",
+   "dict": [
+    "上海科技馆/(shang4)(hai3)(ke1)(ji4)(guan3)"
+   ]
+  },
+  "v:tmo6v19hia": {
+   "text": "宠物又升级啦！",
+   "dict": []
+  },
+  "v:tu88kirhmk": {
+   "text": "小乘客。",
+   "dict": []
+  },
+  "v:tx87hn918x": {
+   "text": "城隍庙站的字母都认识啦！",
+   "dict": [
+    "城隍庙/(cheng2)(huang2)(miao4)"
+   ]
+  },
+  "v:u0bjdxxu2u": {
+   "text": "南京路站开通啦！",
+   "dict": [
+    "南京路/(nan2)(jing1)(lu4)"
+   ]
+  },
+  "v:u15bkk2drh": {
+   "text": "冰淇淋真好吃！",
+   "dict": [
+    "冰淇淋/(bing1)(qi2)(lin2)"
+   ]
+  },
+  "v:u1z93ip9gj": {
+   "text": "有",
+   "dict": []
+  },
+  "v:ua7zkg7m0c": {
+   "text": "大气球",
+   "dict": [
+    "气球/(qi4)(qiu2)"
+   ]
+  },
+  "v:ubr8fl3z29": {
+   "text": "全对！",
+   "dict": []
+  },
+  "v:uepxkx5f93": {
+   "text": "选出对的过山车！",
+   "dict": [
+    "过山车/(guo4)(shan1)(che1)"
+   ]
+  },
+  "v:uf9rjnjo12": {
+   "text": "收集20张卡片！",
+   "dict": [
+    "卡片/(ka3)(pian4)"
+   ]
+  },
+  "v:ugk8du2u5h": {
+   "text": "拼音小博士！",
+   "dict": [
+    "拼音/(pin1)(yin1)"
+   ]
+  },
+  "v:ugv2an6hpu": {
+   "text": "咪咪，机灵的小猫，最会抓小鱼",
+   "dict": [
+    "小鱼/(xiao3)(yu2)"
+   ]
+  },
+  "v:umzwtr9q20": {
+   "text": "外滩站的字母都认识啦！",
+   "dict": [
+    "外滩/(wai4)(tan1)"
+   ]
+  },
+  "v:uvqccu9y1z": {
+   "text": "上海体育场站闯关考试！",
+   "dict": [
+    "上海体育场/(shang4)(hai3)(ti3)(yu4)(chang3)"
+   ]
+  },
+  "v:uyosyxhuqv": {
+   "text": "浦东机场站开通啦！",
+   "dict": [
+    "浦东机场/(pu3)(dong1)(ji1)(chang3)"
+   ]
+  },
+  "v:v0rj7uojt1": {
+   "text": "六节课都学完啦！",
+   "dict": []
+  },
+  "v:v2myarx5pw": {
+   "text": "再看一看，它的竖是往上伸的哦。",
+   "dict": []
+  },
+  "v:v3muomjku6": {
+   "text": "答对1000题！",
+   "dict": []
+  },
+  "v:v69h33m4j7": {
+   "text": "下一课，我们把拼音拆开看看！",
+   "dict": [
+    "拼音/(pin1)(yin1)"
+   ]
+  },
+  "v:v8p37qu0h": {
+   "text": "读一读，选出对的图片",
+   "dict": []
+  },
+  "v:v9pduy61rd": {
+   "text": "它往上伸，伸到了哪一格？",
+   "dict": []
+  },
+  "v:vb6myyikuj": {
+   "text": "这里有成就奖杯。",
+   "dict": [
+    "奖杯/(jiang3)(bei1)"
+   ]
+  },
+  "v:veqx5287th": {
+   "text": "后鼻韵",
+   "dict": [
+    "后鼻韵/(hou4)(bi2)(yun4)"
+   ]
+  },
+  "v:vnejywzvcf": {
+   "text": "像个2字",
+   "dict": []
+  },
+  "v:vsazi7ae2q": {
+   "text": "拼音启蒙。",
+   "dict": [
+    "拼音/(pin1)(yin1)"
+   ]
+  },
+  "v:vyd0i3w9xq": {
+   "text": "外滩的夜景亮晶晶，江边有好多漂亮的老房子。",
+   "dict": [
+    "外滩/(wai4)(tan1)",
+    "漂亮/(piao4)(liang5)"
+   ]
+  },
+  "v:w7t01otvu0": {
+   "text": "宠物升到15级啦！",
+   "dict": []
+  },
+  "v:w8wihbigj": {
+   "text": "拼音地铁向第13站出发！",
+   "dict": [
+    "地铁/(di4)(tie3)",
+    "拼音/(pin1)(yin1)"
+   ]
+  },
+  "v:wf1r032h2v": {
+   "text": "声母在前面哦。",
+   "dict": [
+    "声母/(sheng1)(mu3)"
+   ]
+  },
+  "v:wjirs5uc8s": {
+   "text": "再找一找拼音吧。",
+   "dict": [
+    "拼音/(pin1)(yin1)"
+   ]
+  },
+  "v:wll3p4xw2g": {
+   "text": "像个树杈",
+   "dict": []
+  },
+  "v:woy289mvi7": {
+   "text": "遇到",
+   "dict": []
+  },
+  "v:wua5yvhs6y": {
+   "text": "两点可不能省。",
+   "dict": []
+  },
+  "v:wuft50luen": {
+   "text": "是四声。",
+   "dict": [
+    "四声/(si4)(sheng1)"
+   ]
+  },
+  "v:wxwze0ymxv": {
+   "text": "宠物升到50级啦！",
+   "dict": []
+  },
+  "v:wy0z6f09fw": {
+   "text": "小蝌蚪",
+   "dict": [
+    "蝌蚪/(ke1)(dou3)"
+   ]
+  },
+  "v:wyb8zeezsy": {
+   "text": "记住：声母在前，韵母在后。",
+   "dict": [
+    "声母/(sheng1)(mu3)",
+    "韵母/(yun4)(mu3)"
+   ]
+  },
+  "v:x069820nzn": {
+   "text": "听一听，它是第几声？",
+   "dict": []
+  },
+  "v:x4rgt7eh7f": {
+   "text": "今天，我们来认识拼音。",
+   "dict": [
+    "拼音/(pin1)(yin1)"
+   ]
+  },
+  "v:x8hc97jfow": {
+   "text": "这是汉字。",
+   "dict": []
+  },
+  "v:xi3jsjickv": {
+   "text": "拼音是认字的小钥匙。",
+   "dict": [
+    "拼音/(pin1)(yin1)",
+    "钥匙/(yao4)(shi5)"
+   ]
+  },
+  "v:ycbo2765u8": {
+   "text": "静安寺站开通啦！",
+   "dict": [
+    "静安寺/(jing4)(an1)(si4)"
+   ]
+  },
+  "v:ysbk9griqi": {
+   "text": "上标声调，小圆点要去掉。",
+   "dict": [
+    "声调/(sheng1)(diao4)"
+   ]
+  },
+  "v:ytp73r65qy": {
+   "text": "宠物升到48级啦！",
+   "dict": []
+  },
+  "v:z1xcz7x3ak": {
+   "text": "四声从高滑下来",
+   "dict": [
+    "四声/(si4)(sheng1)"
+   ]
+  },
+  "v:z29t7jnlc1": {
+   "text": "把它们接到火车后面！",
+   "dict": [
+    "火车/(huo3)(che1)"
+   ]
+  },
+  "v:z4x2olsb7m": {
+   "text": "完成啦！",
+   "dict": []
+  },
+  "v:zagtikbjw9": {
+   "text": "再试一次吧！",
+   "dict": []
+  },
+  "v:zcbqqg1khz": {
+   "text": "欢迎来到拼音地铁！",
+   "dict": [
+    "地铁/(di4)(tie3)",
+    "拼音/(pin1)(yin1)"
+   ]
+  },
+  "v:zjgc8ngu53": {
+   "text": "先点蓝色的声母哦。",
+   "dict": [
+    "声母/(sheng1)(mu3)"
+   ]
+  },
+  "w:a1_yi2": {
+   "text": "阿姨",
+   "dict": [
+    "阿姨/(a1)(yi2)"
+   ]
+  },
+  "w:ai4_xin1": {
+   "text": "爱心",
+   "dict": [
+    "爱心/(ai4)(xin1)"
+   ]
+  },
+  "w:ba4_ba5": {
+   "text": "爸爸",
+   "dict": [
+    "爸爸/(ba4)(ba5)"
+   ]
+  },
+  "w:ba4_ba5_kai1_che1": {
+   "text": "爸爸开车",
+   "dict": [
+    "爸爸开车/(ba4)(ba5)(kai1)(che1)"
+   ]
+  },
+  "w:bai2_cai4": {
+   "text": "白菜",
+   "dict": [
+    "白菜/(bai2)(cai4)"
+   ]
+  },
+  "w:bai2_e2": {
+   "text": "白鹅",
+   "dict": [
+    "白鹅/(bai2)(e2)"
+   ]
+  },
+  "w:bai2_yun2": {
+   "text": "白云",
+   "dict": [
+    "白云/(bai2)(yun2)"
+   ]
+  },
+  "w:ban1_ma3": {
+   "text": "斑马",
+   "dict": [
+    "斑马/(ban1)(ma3)"
+   ]
+  },
+  "w:bang4_qiu2_mao4": {
+   "text": "棒球帽",
+   "dict": [
+    "棒球帽/(bang4)(qiu2)(mao4)"
+   ]
+  },
+  "w:bao4_zhi3": {
+   "text": "报纸",
+   "dict": [
+    "报纸/(bao4)(zhi3)"
+   ]
+  },
+  "w:bei1_zi5": {
+   "text": "杯子",
+   "dict": [
+    "杯子/(bei1)(zi5)"
+   ]
+  },
+  "w:bi2_zi5": {
+   "text": "鼻子",
+   "dict": [
+    "鼻子/(bi2)(zi5)"
+   ]
+  },
+  "w:bing1_qi2_lin2": {
+   "text": "冰淇淋",
+   "dict": [
+    "冰淇淋/(bing1)(qi2)(lin2)"
+   ]
+  },
+  "w:bo1_luo2": {
+   "text": "菠萝",
+   "dict": [
+    "菠萝/(bo1)(luo2)"
+   ]
+  },
+  "w:bo2_shi4_mao4": {
+   "text": "博士帽",
+   "dict": [
+    "博士帽/(bo2)(shi4)(mao4)"
+   ]
+  },
+  "w:cai3_hong2": {
+   "text": "彩虹",
+   "dict": [
+    "彩虹/(cai3)(hong2)"
+   ]
+  },
+  "w:can2_si1": {
+   "text": "蚕丝",
+   "dict": [
+    "蚕丝/(can2)(si1)"
+   ]
+  },
+  "w:cao3_mei2": {
+   "text": "草莓",
+   "dict": [
+    "草莓/(cao3)(mei2)"
+   ]
+  },
+  "w:chang2_jing3_lu4": {
+   "text": "长颈鹿",
+   "dict": [
+    "长颈鹿/(chang2)(jing3)(lu4)"
+   ]
+  },
+  "w:chang4_ge1": {
+   "text": "唱歌",
+   "dict": [
+    "唱歌/(chang4)(ge1)"
+   ]
+  },
+  "w:cheng2_bao3": {
+   "text": "城堡",
+   "dict": [
+    "城堡/(cheng2)(bao3)"
+   ]
+  },
+  "w:chi1_fan4": {
+   "text": "吃饭",
+   "dict": [
+    "吃饭/(chi1)(fan4)"
+   ]
+  },
+  "w:chi3_zi5": {
+   "text": "尺子",
+   "dict": [
+    "尺子/(chi3)(zi5)"
+   ]
+  },
+  "w:chu1_zu1_che1": {
+   "text": "出租车",
+   "dict": [
+    "出租车/(chu1)(zu1)(che1)"
+   ]
+  },
+  "w:ci2_fan4_tuan2": {
+   "text": "粢饭团",
+   "dict": [
+    "粢饭团/(ci2)(fan4)(tuan2)"
+   ]
+  },
+  "w:ci4_wei5": {
+   "text": "刺猬",
+   "dict": [
+    "刺猬/(ci4)(wei5)"
+   ]
+  },
+  "w:cong1_you2_ban4_mian4": {
+   "text": "葱油拌面",
+   "dict": [
+    "葱油拌面/(cong1)(you2)(ban4)(mian4)"
+   ]
+  },
+  "w:da4_bai2_tu4_nai3_tang2": {
+   "text": "大白兔奶糖",
+   "dict": [
+    "大白兔奶糖/(da4)(bai2)(tu4)(nai3)(tang2)"
+   ]
+  },
+  "w:da4_shan1": {
+   "text": "大山",
+   "dict": [
+    "大山/(da4)(shan1)"
+   ]
+  },
+  "w:da4_xiang4": {
+   "text": "大象",
+   "dict": [
+    "大象/(da4)(xiang4)"
+   ]
+  },
+  "w:dan4_gao1": {
+   "text": "蛋糕",
+   "dict": [
+    "蛋糕/(dan4)(gao1)"
+   ]
+  },
+  "w:deng1_long5": {
+   "text": "灯笼",
+   "dict": [
+    "灯笼/(deng1)(long5)"
+   ]
+  },
+  "w:di4_qiu2": {
+   "text": "地球",
+   "dict": [
+    "地球/(di4)(qiu2)"
+   ]
+  },
+  "w:di4_tie3": {
+   "text": "地铁",
+   "dict": [
+    "地铁/(di4)(tie3)"
+   ]
+  },
+  "w:di4_tu2": {
+   "text": "地图",
+   "dict": [
+    "地图/(di4)(tu2)"
+   ]
+  },
+  "w:dian4_hua4": {
+   "text": "电话",
+   "dict": [
+    "电话/(dian4)(hua4)"
+   ]
+  },
+  "w:dian4_nao3": {
+   "text": "电脑",
+   "dict": [
+    "电脑/(dian4)(nao3)"
+   ]
+  },
+  "w:dian4_shi4": {
+   "text": "电视",
+   "dict": [
+    "电视/(dian4)(shi4)"
+   ]
+  },
+  "w:dong1_fang1_ming2_zhu1": {
+   "text": "东方明珠",
+   "dict": [
+    "东方明珠/(dong1)(fang1)(ming2)(zhu1)"
+   ]
+  },
+  "w:dong1_fang1_ming2_zhu1_zhen1_gao1": {
+   "text": "东方明珠真高",
+   "dict": [
+    "东方明珠真高/(dong1)(fang1)(ming2)(zhu1)(zhen1)(gao1)"
+   ]
+  },
+  "w:dong1_tian1_dao4_le5": {
+   "text": "冬天到了",
+   "dict": [
+    "冬天到了/(dong1)(tian1)(dao4)(le5)"
+   ]
+  },
+  "w:dou4_jiang1": {
+   "text": "豆浆",
+   "dict": [
+    "豆浆/(dou4)(jiang1)"
+   ]
+  },
+  "w:du2_shu1": {
+   "text": "读书",
+   "dict": [
+    "读书/(du2)(shu1)"
+   ]
+  },
+  "w:en4_men2_ling2": {
+   "text": "摁门铃",
+   "dict": [
+    "摁门铃/(en4)(men2)(ling2)"
+   ]
+  },
+  "w:er3_duo5": {
+   "text": "耳朵",
+   "dict": [
+    "耳朵/(er3)(duo5)"
+   ]
+  },
+  "w:fang2_wu1": {
+   "text": "房屋",
+   "dict": [
+    "房屋/(fang2)(wu1)"
+   ]
+  },
+  "w:fei1_ji1": {
+   "text": "飞机",
+   "dict": [
+    "飞机/(fei1)(ji1)"
+   ]
+  },
+  "w:fei1_ji1_fei1_shang4_tian1": {
+   "text": "飞机飞上天",
+   "dict": [
+    "飞机飞上天/(fei1)(ji1)(fei1)(shang4)(tian1)"
+   ]
+  },
+  "w:feng1_zheng5": {
+   "text": "风筝",
+   "dict": [
+    "风筝/(feng1)(zheng5)"
+   ]
+  },
+  "w:gang1_qin2": {
+   "text": "钢琴",
+   "dict": [
+    "钢琴/(gang1)(qin2)"
+   ]
+  },
+  "w:ge1_ge5_ti1_zu2_qiu2": {
+   "text": "哥哥踢足球",
+   "dict": [
+    "哥哥踢足球/(ge1)(ge5)(ti1)(zu2)(qiu2)"
+   ]
+  },
+  "w:ge1_zi5": {
+   "text": "鸽子",
+   "dict": [
+    "鸽子/(ge1)(zi5)"
+   ]
+  },
+  "w:gong1_ji1": {
+   "text": "公鸡",
+   "dict": [
+    "公鸡/(gong1)(ji1)"
+   ]
+  },
+  "w:gong1_ji1_da3_ming2": {
+   "text": "公鸡打鸣",
+   "dict": [
+    "公鸡打鸣/(gong1)(ji1)(da3)(ming2)"
+   ]
+  },
+  "w:gong1_jiao1_che1": {
+   "text": "公交车",
+   "dict": [
+    "公交车/(gong1)(jiao1)(che1)"
+   ]
+  },
+  "w:gong1_yuan2_cao3_di4": {
+   "text": "公园草地",
+   "dict": [
+    "公园草地/(gong1)(yuan2)(cao3)(di4)"
+   ]
+  },
+  "w:guang3_bo1": {
+   "text": "广播",
+   "dict": [
+    "广播/(guang3)(bo1)"
+   ]
+  },
+  "w:hai3_di3_shi4_jie4": {
+   "text": "海底世界",
+   "dict": [
+    "海底世界/(hai3)(di3)(shi4)(jie4)"
+   ]
+  },
+  "w:hai3_ou1": {
+   "text": "海鸥",
+   "dict": [
+    "海鸥/(hai3)(ou1)"
+   ]
+  },
+  "w:hai3_tun2": {
+   "text": "海豚",
+   "dict": [
+    "海豚/(hai3)(tun2)"
+   ]
+  },
+  "w:he1_shui3": {
+   "text": "喝水",
+   "dict": [
+    "喝水/(he1)(shui3)"
+   ]
+  },
+  "w:hong2_ri4": {
+   "text": "红日",
+   "dict": [
+    "红日/(hong2)(ri4)"
+   ]
+  },
+  "w:hong2_wei2_jin1": {
+   "text": "红围巾",
+   "dict": [
+    "红围巾/(hong2)(wei2)(jin1)"
+   ]
+  },
+  "w:hou2_zi5": {
+   "text": "猴子",
+   "dict": [
+    "猴子/(hou2)(zi5)"
+   ]
+  },
+  "w:hou2_zi5_ai4_chi1_xiang1_jiao1": {
+   "text": "猴子爱吃香蕉",
+   "dict": [
+    "猴子爱吃香蕉/(hou2)(zi5)(ai4)(chi1)(xiang1)(jiao1)"
+   ]
+  },
+  "w:hu2_die2": {
+   "text": "蝴蝶",
+   "dict": [
+    "蝴蝶/(hu2)(die2)"
+   ]
+  },
+  "w:hu2_die2_jie2": {
+   "text": "蝴蝶结",
+   "dict": [
+    "蝴蝶结/(hu2)(die2)(jie2)"
+   ]
+  },
+  "w:hu2_zi5": {
+   "text": "胡子",
+   "dict": [
+    "胡子/(hu2)(zi5)"
+   ]
+  },
+  "w:hu3_tou2_mao4": {
+   "text": "虎头帽",
+   "dict": [
+    "虎头帽/(hu3)(tou2)(mao4)"
+   ]
+  },
+  "w:hua1_kai1_le5": {
+   "text": "花开了",
+   "dict": [
+    "花开了/(hua1)(kai1)(le5)"
+   ]
+  },
+  "w:hua1_sheng1": {
+   "text": "花生",
+   "dict": [
+    "花生/(hua1)(sheng1)"
+   ]
+  },
+  "w:huo3_che1": {
+   "text": "火车",
+   "dict": [
+    "火车/(huo3)(che1)"
+   ]
+  },
+  "w:huo3_jian4": {
+   "text": "火箭",
+   "dict": [
+    "火箭/(huo3)(jian4)"
+   ]
+  },
+  "w:huo3_shan1": {
+   "text": "火山",
+   "dict": [
+    "火山/(huo3)(shan1)"
+   ]
+  },
+  "w:ji1_dan4": {
+   "text": "鸡蛋",
+   "dict": [
+    "鸡蛋/(ji1)(dan4)"
+   ]
+  },
+  "w:ji2_ta1": {
+   "text": "吉他",
+   "dict": [
+    "吉他/(ji2)(ta1)"
+   ]
+  },
+  "w:jian3_dao1": {
+   "text": "剪刀",
+   "dict": [
+    "剪刀/(jian3)(dao1)"
+   ]
+  },
+  "w:jiang3_bei1": {
+   "text": "奖杯",
+   "dict": [
+    "奖杯/(jiang3)(bei1)"
+   ]
+  },
+  "w:jie3_jie5_tan2_gang1_qin2": {
+   "text": "姐姐弹钢琴",
+   "dict": [
+    "姐姐弹钢琴/(jie3)(jie5)(tan2)(gang1)(qin2)"
+   ]
+  },
+  "w:jin1_pai2": {
+   "text": "金牌",
+   "dict": [
+    "金牌/(jin1)(pai2)"
+   ]
+  },
+  "w:jing1_yu2": {
+   "text": "鲸鱼",
+   "dict": [
+    "鲸鱼/(jing1)(yu2)"
+   ]
+  },
+  "w:jing3_che1": {
+   "text": "警车",
+   "dict": [
+    "警车/(jing3)(che1)"
+   ]
+  },
+  "w:jiu4_hu4_che1": {
+   "text": "救护车",
+   "dict": [
+    "救护车/(jiu4)(hu4)(che1)"
+   ]
+  },
+  "w:ju2_hua1": {
+   "text": "菊花",
+   "dict": [
+    "菊花/(ju2)(hua1)"
+   ]
+  },
+  "w:ju2_zi5": {
+   "text": "橘子",
+   "dict": [
+    "橘子/(ju2)(zi5)"
+   ]
+  },
+  "w:ke1_dou3": {
+   "text": "蝌蚪",
+   "dict": [
+    "蝌蚪/(ke1)(dou3)"
+   ]
+  },
+  "w:kong3_long2": {
+   "text": "恐龙",
+   "dict": [
+    "恐龙/(kong3)(long2)"
+   ]
+  },
+  "w:ku4_zi5": {
+   "text": "裤子",
+   "dict": [
+    "裤子/(ku4)(zi5)"
+   ]
+  },
+  "w:la3_ba5": {
+   "text": "喇叭",
+   "dict": [
+    "喇叭/(la3)(ba5)"
+   ]
+  },
+  "w:la4_jiao1": {
+   "text": "辣椒",
+   "dict": [
+    "辣椒/(la4)(jiao1)"
+   ]
+  },
+  "w:lan2_qiu2": {
+   "text": "篮球",
+   "dict": [
+    "篮球/(lan2)(qiu2)"
+   ]
+  },
+  "w:lao3_hu3": {
+   "text": "老虎",
+   "dict": [
+    "老虎/(lao3)(hu3)"
+   ]
+  },
+  "w:lao3_shu3": {
+   "text": "老鼠",
+   "dict": [
+    "老鼠/(lao3)(shu3)"
+   ]
+  },
+  "w:lao3_ying1": {
+   "text": "老鹰",
+   "dict": [
+    "老鹰/(lao3)(ying1)"
+   ]
+  },
+  "w:li3_wu4": {
+   "text": "礼物",
+   "dict": [
+    "礼物/(li3)(wu4)"
+   ]
+  },
+  "w:luo2_bo5": {
+   "text": "萝卜",
+   "dict": [
+    "萝卜/(luo2)(bo5)"
+   ]
+  },
+  "w:ma1_ma5": {
+   "text": "妈妈",
+   "dict": [
+    "妈妈/(ma1)(ma5)"
+   ]
+  },
+  "w:ma1_ma5_mai3_ping2_guo3": {
+   "text": "妈妈买苹果",
+   "dict": [
+    "妈妈买苹果/(ma1)(ma5)(mai3)(ping2)(guo3)"
+   ]
+  },
+  "w:ma3_lu4": {
+   "text": "马路",
+   "dict": [
+    "马路/(ma3)(lu4)"
+   ]
+  },
+  "w:ma3_ti2": {
+   "text": "马蹄",
+   "dict": [
+    "马蹄/(ma3)(ti2)"
+   ]
+  },
+  "w:ma3_yi3": {
+   "text": "蚂蚁",
+   "dict": [
+    "蚂蚁/(ma3)(yi3)"
+   ]
+  },
+  "w:mao4_zi5": {
+   "text": "帽子",
+   "dict": [
+    "帽子/(mao4)(zi5)"
+   ]
+  },
+  "w:mei2_gui5": {
+   "text": "玫瑰",
+   "dict": [
+    "玫瑰/(mei2)(gui5)"
+   ]
+  },
+  "w:mei4_mei5_zai4_hua4_hua4": {
+   "text": "妹妹在画画",
+   "dict": [
+    "妹妹在画画/(mei4)(mei5)(zai4)(hua4)(hua4)"
+   ]
+  },
+  "w:mi4_feng1": {
+   "text": "蜜蜂",
+   "dict": [
+    "蜜蜂/(mi4)(feng1)"
+   ]
+  },
+  "w:mian2_ao3": {
+   "text": "棉袄",
+   "dict": [
+    "棉袄/(mian2)(ao3)"
+   ]
+  },
+  "w:mian4_bao1": {
+   "text": "面包",
+   "dict": [
+    "面包/(mian4)(bao1)"
+   ]
+  },
+  "w:mian4_tiao2": {
+   "text": "面条",
+   "dict": [
+    "面条/(mian4)(tiao2)"
+   ]
+  },
+  "w:mo1_yi5_mo1": {
+   "text": "摸一摸",
+   "dict": [
+    "摸一摸/(mo1)(yi5)(mo1)"
+   ]
+  },
+  "w:mo2_gu5": {
+   "text": "蘑菇",
+   "dict": [
+    "蘑菇/(mo2)(gu5)"
+   ]
+  },
+  "w:mo2_shu4_mao4": {
+   "text": "魔术帽",
+   "dict": [
+    "魔术帽/(mo2)(shu4)(mao4)"
+   ]
+  },
+  "w:mo4_jing4": {
+   "text": "墨镜",
+   "dict": [
+    "墨镜/(mo4)(jing4)"
+   ]
+  },
+  "w:mu3_ji1": {
+   "text": "母鸡",
+   "dict": [
+    "母鸡/(mu3)(ji1)"
+   ]
+  },
+  "w:mu4_ma3": {
+   "text": "木马",
+   "dict": [
+    "木马/(mu4)(ma3)"
+   ]
+  },
+  "w:nai3_nai5": {
+   "text": "奶奶",
+   "dict": [
+    "奶奶/(nai3)(nai5)"
+   ]
+  },
+  "w:nao4_zhong1": {
+   "text": "闹钟",
+   "dict": [
+    "闹钟/(nao4)(zhong1)"
+   ]
+  },
+  "w:ning2_meng2": {
+   "text": "柠檬",
+   "dict": [
+    "柠檬/(ning2)(meng2)"
+   ]
+  },
+  "w:niu2_nai3": {
+   "text": "牛奶",
+   "dict": [
+    "牛奶/(niu2)(nai3)"
+   ]
+  },
+  "w:pang2_xie4": {
+   "text": "螃蟹",
+   "dict": [
+    "螃蟹/(pang2)(xie4)"
+   ]
+  },
+  "w:ping2_guo3": {
+   "text": "苹果",
+   "dict": [
+    "苹果/(ping2)(guo3)"
+   ]
+  },
+  "w:po1_shui3": {
+   "text": "泼水",
+   "dict": [
+    "泼水/(po1)(shui3)"
+   ]
+  },
+  "w:pu2_tao5": {
+   "text": "葡萄",
+   "dict": [
+    "葡萄/(pu2)(tao5)"
+   ]
+  },
+  "w:qi3_e2": {
+   "text": "企鹅",
+   "dict": [
+    "企鹅/(qi3)(e2)"
+   ]
+  },
+  "w:qi4_che1": {
+   "text": "汽车",
+   "dict": [
+    "汽车/(qi4)(che1)"
+   ]
+  },
+  "w:qi4_qiu2": {
+   "text": "气球",
+   "dict": [
+    "气球/(qi4)(qiu2)"
+   ]
+  },
+  "w:qie2_zi5": {
+   "text": "茄子",
+   "dict": [
+    "茄子/(qie2)(zi5)"
+   ]
+  },
+  "w:qing1_wa1": {
+   "text": "青蛙",
+   "dict": [
+    "青蛙/(qing1)(wa1)"
+   ]
+  },
+  "w:qing1_wa1_zai4_he2_ye4_shang5": {
+   "text": "青蛙在荷叶上",
+   "dict": [
+    "青蛙在荷叶上/(qing1)(wa1)(zai4)(he2)(ye4)(shang5)"
+   ]
+  },
+  "w:qun2_zi5": {
+   "text": "裙子",
+   "dict": [
+    "裙子/(qun2)(zi5)"
+   ]
+  },
+  "w:ri4_li4": {
+   "text": "日历",
+   "dict": [
+    "日历/(ri4)(li4)"
+   ]
+  },
+  "w:sha1_fa1": {
+   "text": "沙发",
+   "dict": [
+    "沙发/(sha1)(fa1)"
+   ]
+  },
+  "w:shan1_yang2": {
+   "text": "山羊",
+   "dict": [
+    "山羊/(shan1)(yang2)"
+   ]
+  },
+  "w:shan3_dian4": {
+   "text": "闪电",
+   "dict": [
+    "闪电/(shan3)(dian4)"
+   ]
+  },
+  "w:shang4_hai3": {
+   "text": "上海",
+   "dict": [
+    "上海/(shang4)(hai3)"
+   ]
+  },
+  "w:shi1_zi5": {
+   "text": "狮子",
+   "dict": [
+    "狮子/(shi1)(zi5)"
+   ]
+  },
+  "w:shu1_bao1": {
+   "text": "书包",
+   "dict": [
+    "书包/(shu1)(bao1)"
+   ]
+  },
+  "w:shu1_jia4": {
+   "text": "书架",
+   "dict": [
+    "书架/(shu1)(jia4)"
+   ]
+  },
+  "w:shu4_ye4": {
+   "text": "树叶",
+   "dict": [
+    "树叶/(shu4)(ye4)"
+   ]
+  },
+  "w:shui4_jiao4": {
+   "text": "睡觉",
+   "dict": [
+    "睡觉/(shui4)(jiao4)"
+   ]
+  },
+  "w:tai2_deng1": {
+   "text": "台灯",
+   "dict": [
+    "台灯/(tai2)(deng1)"
+   ]
+  },
+  "w:tai4_kong1": {
+   "text": "太空",
+   "dict": [
+    "太空/(tai4)(kong1)"
+   ]
+  },
+  "w:tai4_yang2": {
+   "text": "太阳",
+   "dict": [
+    "太阳/(tai4)(yang2)"
+   ]
+  },
+  "w:tai4_yang2_chu1_lai2_le5": {
+   "text": "太阳出来了",
+   "dict": [
+    "太阳出来了/(tai4)(yang2)(chu1)(lai2)(le5)"
+   ]
+  },
+  "w:tang1_yuan2": {
+   "text": "汤圆",
+   "dict": [
+    "汤圆/(tang1)(yuan2)"
+   ]
+  },
+  "w:tang2_guo3_wu1": {
+   "text": "糖果屋",
+   "dict": [
+    "糖果屋/(tang2)(guo3)(wu1)"
+   ]
+  },
+  "w:tian1_shang5_you3_bai2_yun2": {
+   "text": "天上有白云",
+   "dict": [
+    "天上有白云/(tian1)(shang5)(you3)(bai2)(yun2)"
+   ]
+  },
+  "w:tu3_dou4": {
+   "text": "土豆",
+   "dict": [
+    "土豆/(tu3)(dou4)"
+   ]
+  },
+  "w:tu4_zi5": {
+   "text": "兔子",
+   "dict": [
+    "兔子/(tu4)(zi5)"
+   ]
+  },
+  "w:tu4_zi5_ai4_chi1_luo2_bo5": {
+   "text": "兔子爱吃萝卜",
+   "dict": [
+    "兔子爱吃萝卜/(tu4)(zi5)(ai4)(chi1)(luo2)(bo5)"
+   ]
+  },
+  "w:wai4_tan1_ye4_jing3": {
+   "text": "外滩夜景",
+   "dict": [
+    "外滩夜景/(wai4)(tan1)(ye4)(jing3)"
+   ]
+  },
+  "w:wei2_jin1": {
+   "text": "围巾",
+   "dict": [
+    "围巾/(wei2)(jin1)"
+   ]
+  },
+  "w:wen1_nuan3_xiao3_wu1": {
+   "text": "温暖小屋",
+   "dict": [
+    "温暖小屋/(wen1)(nuan3)(xiao3)(wu1)"
+   ]
+  },
+  "w:wen2_zi5": {
+   "text": "蚊子",
+   "dict": [
+    "蚊子/(wen2)(zi5)"
+   ]
+  },
+  "w:wo3_ai4_chi1_xiao3_long2_bao1": {
+   "text": "我爱吃小笼包",
+   "dict": [
+    "我爱吃小笼包/(wo3)(ai4)(chi1)(xiao3)(long2)(bao1)"
+   ]
+  },
+  "w:wo3_ai4_du2_shu1": {
+   "text": "我爱读书",
+   "dict": [
+    "我爱读书/(wo3)(ai4)(du2)(shu1)"
+   ]
+  },
+  "w:wo3_da3_san3": {
+   "text": "我打伞",
+   "dict": [
+    "我打伞/(wo3)(da3)(san3)"
+   ]
+  },
+  "w:wo3_dui1_xue3_ren2": {
+   "text": "我堆雪人",
+   "dict": [
+    "我堆雪人/(wo3)(dui1)(xue3)(ren2)"
+   ]
+  },
+  "w:wo3_he2_ye2_ye5_qu4_gong1_yuan2": {
+   "text": "我和爷爷去公园",
+   "dict": [
+    "我和爷爷去公园/(wo3)(he2)(ye2)(ye5)(qu4)(gong1)(yuan2)"
+   ]
+  },
+  "w:wo3_men5_qu4_dong4_wu4_yuan2": {
+   "text": "我们去动物园",
+   "dict": [
+    "我们去动物园/(wo3)(men5)(qu4)(dong4)(wu4)(yuan2)"
+   ]
+  },
+  "w:wo3_you3_yi2_ge4_qi4_qiu2": {
+   "text": "我有一个气球",
+   "dict": [
+    "我有一个气球/(wo3)(you3)(yi2)(ge4)(qi4)(qiu2)"
+   ]
+  },
+  "w:wo3_zuo4_di4_tie3_qu4_wai4_tan1": {
+   "text": "我坐地铁去外滩",
+   "dict": [
+    "我坐地铁去外滩/(wo3)(zuo4)(di4)(tie3)(qu4)(wai4)(tan1)"
+   ]
+  },
+  "w:wu1_gui1": {
+   "text": "乌龟",
+   "dict": [
+    "乌龟/(wu1)(gui1)"
+   ]
+  },
+  "w:xi1_gua1": {
+   "text": "西瓜",
+   "dict": [
+    "西瓜/(xi1)(gua1)"
+   ]
+  },
+  "w:xi1_hong2_shi4": {
+   "text": "西红柿",
+   "dict": [
+    "西红柿/(xi1)(hong2)(shi4)"
+   ]
+  },
+  "w:xia4_yu3": {
+   "text": "下雨",
+   "dict": [
+    "下雨/(xia4)(yu3)"
+   ]
+  },
+  "w:xia4_yu3_le5": {
+   "text": "下雨了",
+   "dict": [
+    "下雨了/(xia4)(yu3)(le5)"
+   ]
+  },
+  "w:xiang1_jiao1": {
+   "text": "香蕉",
+   "dict": [
+    "香蕉/(xiang1)(jiao1)"
+   ]
+  },
+  "w:xiang4_ri4_kui2": {
+   "text": "向日葵",
+   "dict": [
+    "向日葵/(xiang4)(ri4)(kui2)"
+   ]
+  },
+  "w:xiao1_fang2_che1": {
+   "text": "消防车",
+   "dict": [
+    "消防车/(xiao1)(fang2)(che1)"
+   ]
+  },
+  "w:xiao3_cao3": {
+   "text": "小草",
+   "dict": [
+    "小草/(xiao3)(cao3)"
+   ]
+  },
+  "w:xiao3_chuang2": {
+   "text": "小床",
+   "dict": [
+    "小床/(xiao3)(chuang2)"
+   ]
+  },
+  "w:xiao3_gou3_pao3_de5_kuai4": {
+   "text": "小狗跑得快",
+   "dict": [
+    "小狗跑得快/(xiao3)(gou3)(pao3)(de5)(kuai4)"
+   ]
+  },
+  "w:xiao3_hong2_hua1": {
+   "text": "小红花",
+   "dict": [
+    "小红花/(xiao3)(hong2)(hua1)"
+   ]
+  },
+  "w:xiao3_huang2_guan1": {
+   "text": "小皇冠",
+   "dict": [
+    "小皇冠/(xiao3)(huang2)(guan1)"
+   ]
+  },
+  "w:xiao3_huo3_che1": {
+   "text": "小火车",
+   "dict": [
+    "小火车/(xiao3)(huo3)(che1)"
+   ]
+  },
+  "w:xiao3_ji1_chi1_mi3": {
+   "text": "小鸡吃米",
+   "dict": [
+    "小鸡吃米/(xiao3)(ji1)(chi1)(mi3)"
+   ]
+  },
+  "w:xiao3_ling2_dang5": {
+   "text": "小铃铛",
+   "dict": [
+    "小铃铛/(xiao3)(ling2)(dang5)"
+   ]
+  },
+  "w:xiao3_ling3_dai4": {
+   "text": "小领带",
+   "dict": [
+    "小领带/(xiao3)(ling3)(dai4)"
+   ]
+  },
+  "w:xiao3_long2_bao1": {
+   "text": "小笼包",
+   "dict": [
+    "小笼包/(xiao3)(long2)(bao1)"
+   ]
+  },
+  "w:xiao3_mao1_chi1_yu2": {
+   "text": "小猫吃鱼",
+   "dict": [
+    "小猫吃鱼/(xiao3)(mao1)(chi1)(yu2)"
+   ]
+  },
+  "w:xiao3_niao3_zai4_shu4_shang5_chang4_ge1": {
+   "text": "小鸟在树上唱歌",
+   "dict": [
+    "小鸟在树上唱歌/(xiao3)(niao3)(zai4)(shu4)(shang5)(chang4)(ge1)"
+   ]
+  },
+  "w:xiao3_xiong2": {
+   "text": "小熊",
+   "dict": [
+    "小熊/(xiao3)(xiong2)"
+   ]
+  },
+  "w:xiao3_yu2": {
+   "text": "小鱼",
+   "dict": [
+    "小鱼/(xiao3)(yu2)"
+   ]
+  },
+  "w:xiao3_yu2_zai4_shui3_li5_you2": {
+   "text": "小鱼在水里游",
+   "dict": [
+    "小鱼在水里游/(xiao3)(yu2)(zai4)(shui3)(li5)(you2)"
+   ]
+  },
+  "w:xie3_zi4": {
+   "text": "写字",
+   "dict": [
+    "写字/(xie3)(zi4)"
+   ]
+  },
+  "w:xie4_ke2_huang2": {
+   "text": "蟹壳黄",
+   "dict": [
+    "蟹壳黄/(xie4)(ke2)(huang2)"
+   ]
+  },
+  "w:xing1_xing5": {
+   "text": "星星",
+   "dict": [
+    "星星/(xing1)(xing5)"
+   ]
+  },
+  "w:xiong2_mao1": {
+   "text": "熊猫",
+   "dict": [
+    "熊猫/(xiong2)(mao1)"
+   ]
+  },
+  "w:xiong2_mao1_chi1_zhu2_zi5": {
+   "text": "熊猫吃竹子",
+   "dict": [
+    "熊猫吃竹子/(xiong2)(mao1)(chi1)(zhu2)(zi5)"
+   ]
+  },
+  "w:xue2_xiao4": {
+   "text": "学校",
+   "dict": [
+    "学校/(xue2)(xiao4)"
+   ]
+  },
+  "w:xue3_ren2": {
+   "text": "雪人",
+   "dict": [
+    "雪人/(xue3)(ren2)"
+   ]
+  },
+  "w:ya1_zi5": {
+   "text": "鸭子",
+   "dict": [
+    "鸭子/(ya1)(zi5)"
+   ]
+  },
+  "w:yan3_jing4": {
+   "text": "眼镜",
+   "dict": [
+    "眼镜/(yan3)(jing4)"
+   ]
+  },
+  "w:yan3_jing5": {
+   "text": "眼睛",
+   "dict": [
+    "眼睛/(yan3)(jing5)"
+   ]
+  },
+  "w:yao4_shi5": {
+   "text": "钥匙",
+   "dict": [
+    "钥匙/(yao4)(shi5)"
+   ]
+  },
+  "w:ye1_zi5": {
+   "text": "椰子",
+   "dict": [
+    "椰子/(ye1)(zi5)"
+   ]
+  },
+  "w:ye2_ye5": {
+   "text": "爷爷",
+   "dict": [
+    "爷爷/(ye2)(ye5)"
+   ]
+  },
+  "w:ye4_zi5": {
+   "text": "叶子",
+   "dict": [
+    "叶子/(ye4)(zi5)"
+   ]
+  },
+  "w:yi1_fu5": {
+   "text": "衣服",
+   "dict": [
+    "衣服/(yi1)(fu5)"
+   ]
+  },
+  "w:yin1_yue4": {
+   "text": "音乐",
+   "dict": [
+    "音乐/(yin1)(yue4)"
+   ]
+  },
+  "w:yin2_pai2": {
+   "text": "银牌",
+   "dict": [
+    "银牌/(yin2)(pai2)"
+   ]
+  },
+  "w:ying1_tao2": {
+   "text": "樱桃",
+   "dict": [
+    "樱桃/(ying1)(tao2)"
+   ]
+  },
+  "w:you2_tiao2": {
+   "text": "油条",
+   "dict": [
+    "油条/(you2)(tiao2)"
+   ]
+  },
+  "w:you2_yong3": {
+   "text": "游泳",
+   "dict": [
+    "游泳/(you2)(yong3)"
+   ]
+  },
+  "w:yu3_san3": {
+   "text": "雨伞",
+   "dict": [
+    "雨伞/(yu3)(san3)"
+   ]
+  },
+  "w:yu4_mi3": {
+   "text": "玉米",
+   "dict": [
+    "玉米/(yu4)(mi3)"
+   ]
+  },
+  "w:yuan2_quan1": {
+   "text": "圆圈",
+   "dict": [
+    "圆圈/(yuan2)(quan1)"
+   ]
+  },
+  "w:yuan2_yan3_jing4": {
+   "text": "圆眼镜",
+   "dict": [
+    "圆眼镜/(yuan2)(yan3)(jing4)"
+   ]
+  },
+  "w:yue4_liang5": {
+   "text": "月亮",
+   "dict": [
+    "月亮/(yue4)(liang5)"
+   ]
+  },
+  "w:yue4_liang5_wan1_wan1": {
+   "text": "月亮弯弯",
+   "dict": [
+    "月亮弯弯/(yue4)(liang5)(wan1)(wan1)"
+   ]
+  },
+  "w:yue4_ya2": {
+   "text": "月牙",
+   "dict": [
+    "月牙/(yue4)(ya2)"
+   ]
+  },
+  "w:zhang1_yu2": {
+   "text": "章鱼",
+   "dict": [
+    "章鱼/(zhang1)(yu2)"
+   ]
+  },
+  "w:zhi1_zhu1": {
+   "text": "蜘蛛",
+   "dict": [
+    "蜘蛛/(zhi1)(zhu1)"
+   ]
+  },
+  "w:zi4_xing2_che1": {
+   "text": "自行车",
+   "dict": [
+    "自行车/(zi4)(xing2)(che1)"
+   ]
+  },
+  "w:zu2_qiu2": {
+   "text": "足球",
+   "dict": [
+    "足球/(zu2)(qiu2)"
+   ]
+  },
+  "w:zui3_ba5": {
+   "text": "嘴巴",
+   "dict": [
+    "嘴巴/(zui3)(ba5)"
+   ]
+  }
+ }
+}
