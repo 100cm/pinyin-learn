@@ -1,0 +1,10 @@
+Pinyin recordings in this folder come from the audio-cmn project
+https://github.com/hugolpz/audio-cmn
+
+  s/  syllables recorded by Chen Wang
+  w/  words recorded by Yue Tan (Shtooka project)
+  Collection curated by Hugo Lopez.
+
+License: Creative Commons Attribution-ShareAlike (CC BY-SA)
+https://creativecommons.org/licenses/by-sa/4.0/
+Files were renamed to ASCII ids; audio content is unchanged.
