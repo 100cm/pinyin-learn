@@ -1,8 +1,10 @@
+import { existsSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { LETTERS, LETTER_MAP } from '../src/data/letters'
 import { QUIZ_LENGTH, STATIONS, TIPS } from '../src/data/stations'
 import { hasGlyphs } from '../src/data/strokes'
 import { SENTENCES, VOCAB, sentenceTokens } from '../src/data/vocab'
+import { parseSpeech } from '../src/lib/audio'
 import {
   SYLLABLE_SET,
   baseStation,
@@ -52,6 +54,15 @@ describe('letters', () => {
       const learn = STATIONS.filter((s) => s.kind === 'learn' && s.letters.includes(l.id))
       expect(learn.map((s) => s.n), l.id).toEqual([l.station])
     }
+  })
+
+  it('o plays the steady-o re-edits, not the recordings that slide into u', () => {
+    const urls = ['[o]', '{o1}', '{o2}', '{o3}', '{o4}', '{ou1}'].map((m) => {
+      const [seg] = parseSpeech(m)
+      return seg?.t === 'clip' ? seg.url.replace(/^.*audio\//, '') : null
+    })
+    expect(urls).toEqual(['s-edit/o1.mp3', 's-edit/o1.mp3', 's-edit/o2.mp3', 's-edit/o3.mp3', 's-edit/o4.mp3', 's/ou1.mp3'])
+    for (const url of urls) expect(existsSync(new URL(`../public/audio/${url}`, import.meta.url)), url!).toBe(true)
   })
 })
 

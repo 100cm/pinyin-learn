@@ -62,6 +62,7 @@
 ## 声音是怎么做的
 
 - **拼音读音**（`public/audio/s`、`public/audio/w`）：真人普通话录音，来自 audio-cmn。字母、音节的读音始终用真人录音。
+  - 例外：o 的四个声调用 `public/audio/s-edit` 里重新剪辑的版本。原录音的 o 会滑向 u，听起来像 ou。`scripts/remake-o.py` 取同一位录音人在 guō 里稳定的 o，按她 ā á ǎ à 的音高、长短和轻重重新合成。运行这个脚本需要 Python 的 `praat-parselmouth`、`numpy` 和 ffmpeg。
 - **配音讲解**（`public/audio/v`）和**多音节词语**（`public/audio/vw`）：用 MiniMax 语音合成（`minimax-speech-2.8-turbo`）**提前生成**好的 mp3，随网站一起发布。网页运行时不调用任何接口，也不需要密钥。
 - 所有要读出来的句子都登记在 `src/voice/catalog.ts`。新增或修改了题目、提示、引导的文字后，运行 `npm run voice` 补齐配音（需要 MiniMax 密钥，见下文）。单元测试会检查每一句都有对应的录音。
 - 万一某句缺少配音，会临时改用设备自带的语音合成朗读。

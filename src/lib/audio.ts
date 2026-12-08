@@ -8,7 +8,9 @@
  *
  * Recordings carry ~0.3 s of silence on each side, which we trim so blending
  * (b — ā — bā) sounds connected. The 'ong' sound is taken from hong1 with the
- * aspirated h cut off at the voicing onset. Narration clips come pre-trimmed.
+ * aspirated h cut off at the voicing onset. o1–o4 come from audio/s-edit: the
+ * originals slide into u and sound like "ou" (see scripts/remake-o.py).
+ * Narration clips come pre-trimmed.
  */
 import { LETTER_MAP } from '../data/letters'
 import voiceManifest from '../data/voiceManifest.json'
@@ -17,7 +19,8 @@ import { baseOf, makeId, toneOf, type Tone } from './pinyin'
 import { isNarratedWord, splitMarkup, voiceKey } from './speech'
 
 const BASE = import.meta.env.BASE_URL
-export const syllableUrl = (id: string) => `${BASE}audio/s/${id}.mp3`
+const EDITED: ReadonlySet<string> = new Set(['o1', 'o2', 'o3', 'o4'])
+export const syllableUrl = (id: string) => `${BASE}audio/${EDITED.has(id) ? 's-edit' : 's'}/${id}.mp3`
 export const wordUrl = (id: string) => `${BASE}audio/w/${id}.mp3`
 export const narrationUrl = (key: string) => `${BASE}audio/v/${key}.mp3`
 export const narratedWordUrl = (id: string) => `${BASE}audio/vw/${id}.mp3`
