@@ -41,7 +41,8 @@ let out: GainNode | null = null
 function bus(): { c: AudioContext; o: GainNode } | null {
   const c = audioContext()
   if (!c || c.state !== 'running') return null
-  if (!out) {
+  // iOS may have handed us a new context (see audio.ts).
+  if (out?.context !== c) {
     out = c.createGain()
     out.connect(c.destination)
   }

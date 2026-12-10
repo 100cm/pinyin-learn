@@ -127,12 +127,15 @@ export function Speaker({
   label = '听一听',
   className = '',
   autoPlay = false,
+  onPlay,
 }: {
   say: string
   size?: 'sm' | 'md' | 'lg'
   label?: string
   className?: string
   autoPlay?: boolean
+  /** Called when the child taps it. */
+  onPlay?: () => void
 }) {
   const { playing, play } = useSpeaker()
   useEffect(() => {
@@ -152,6 +155,7 @@ export function Speaker({
       data-sfx="none"
       onClick={(e) => {
         e.stopPropagation()
+        onPlay?.()
         void play(say)
       }}
     >

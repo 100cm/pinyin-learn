@@ -240,6 +240,30 @@ test('collection, pet and practice screens render', async ({ page }) => {
   expect(errors).toEqual([])
 })
 
+test('a 我会读 word heard before answering earns no coin; one read alone does', async ({ page }) => {
+  const errors = watchErrors(page)
+  await createChild(page)
+  await unlockAll(page)
+  await visit(page, '/station/3/game/read', '.qv.kind-word-pic')
+  const coins = () =>
+    page.evaluate((key) => {
+      const d = JSON.parse(localStorage.getItem(key) ?? '{}').state.data
+      return d.profiles[d.currentId].coins as number
+    }, STORAGE_KEY)
+  const before = await coins()
+  const stim = page.locator('.qv-stim')
+  await expect(stim).toContainText('不会再点喇叭')
+  await stim.getByRole('button', { name: '听一听' }).click()
+  await expect(stim).toContainText('听一听提示再找找')
+  await page.locator('.qv-opts button[data-ok="1"]').click()
+  await expect(page.locator('.qv-opts button.right')).toBeVisible()
+  expect(await coins()).toBe(before)
+  await expect(page.locator('.qv-opts button.right')).toHaveCount(0)
+  await page.locator('.qv-opts button[data-ok="1"]').click()
+  await expect.poll(coins).toBeGreaterThan(before)
+  expect(errors).toEqual([])
+})
+
 for (let n = 1; n <= STATION_COUNT; n++) {
   test(`station ${n}: hub, letters, every game and the quiz render`, async ({ page }) => {
     const errors = watchErrors(page)

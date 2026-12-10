@@ -129,9 +129,9 @@ function Stimulus({ q, s }: { q: Question; s: Session }) {
           {answered ? (
             <div className="qv-reveal zh">{q.show.reveal}</div>
           ) : (
-            <span className="small muted">{s.wrong.length ? '听一听提示再找找' : '自己拼一拼，读一读'}</span>
+            <span className="small muted">{s.wrong.length || s.heard ? '听一听提示再找找' : '先自己拼一拼、读一读，不会再点喇叭'}</span>
           )}
-          {(s.wrong.length > 0 || answered) && <Speaker say={`{w:${q.answer}}`} size="sm" label="听提示" />}
+          <Speaker say={`{w:${q.answer}}`} size="sm" label={s.wrong.length || answered ? '听提示' : '听一听'} onPlay={s.listen} />
         </div>
       )
     case 'blend':
@@ -203,7 +203,7 @@ function Stimulus({ q, s }: { q: Question; s: Session }) {
             ))}
           </p>
           {answered ? <div className="qv-reveal zh">{q.show.reveal}</div> : <span className="small muted">自己读一读；不会的音节，点一下听一听</span>}
-          {(s.wrong.length > 0 || answered) && <Speaker say={q.say} size="sm" label="听句子" />}
+          <Speaker say={q.say} size="sm" label="听句子" onPlay={s.listen} />
         </div>
       )
   }

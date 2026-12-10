@@ -39,25 +39,38 @@ function level() {
   return volume * 0.09 * (ducked ? 0.25 : 1)
 }
 
-function play(freq: number, t: number, dur: number, gain: number, type: OscillatorType) {
-  const c = audioContext()
-  if (!c || !out) return
-  const o = c.createOscillator()
+/** The music's own gain on context `c`; iOS may have handed us a new context (see audio.ts). */
+function busFor(c: AudioContext): GainNode {
+  if (out?.context !== c) {
+    out = c.createGain()
+    out.gain.value = 0.0001
+    out.connect(c.destination)
+    nextTime = 0
+  }
+  return out
+}
+
+function play(o: GainNode, freq: number, t: number, dur: number, gain: number, type: OscillatorType) {
+  const c = o.context
+  const osc = c.createOscillator()
   const g = c.createGain()
-  o.type = type
-  o.frequency.value = freq
+  osc.type = type
+  osc.frequency.value = freq
   g.gain.setValueAtTime(0.0001, t)
   g.gain.exponentialRampToValueAtTime(gain, t + 0.01)
   g.gain.exponentialRampToValueAtTime(0.0001, t + dur)
-  o.connect(g)
-  g.connect(out)
-  o.start(t)
-  o.stop(t + dur + 0.05)
+  osc.connect(g)
+  g.connect(o)
+  osc.start(t)
+  osc.stop(t + dur + 0.05)
 }
 
 function schedule() {
   const c = audioContext()
   if (!c || !out || c.state !== 'running') return
+  const moved = out.context !== c
+  const o = busFor(c)
+  if (moved) o.gain.setTargetAtTime(level() || 0.0001, c.currentTime, 0.3)
   if (nextTime < c.currentTime) nextTime = c.currentTime + 0.05
   while (nextTime < c.currentTime + 0.4) {
     const bar = Math.floor(step / 8)
@@ -65,10 +78,10 @@ function schedule() {
     if (i === 0 && bar % 4 === 0) newMotif()
     const shift = [0, 0, 2, -1][bar % 4]
     const m = motif[i]
-    if (m >= 0) play(midi(note(m + shift)), nextTime, STEP * 1.8, 0.5, 'sine')
+    if (m >= 0) play(o, midi(note(m + shift)), nextTime, STEP * 1.8, 0.5, 'sine')
     if (i === 0 || i === 4) {
       const bass = [0, 0, 3, 2][bar % 4]
-      play(midi(note(bass, -1)), nextTime, STEP * 3.5, 0.35, 'triangle')
+      play(o, midi(note(bass, -1)), nextTime, STEP * 3.5, 0.35, 'triangle')
     }
     nextTime += STEP
     step++
@@ -78,25 +91,26 @@ function schedule() {
 function start() {
   const c = audioContext()
   if (!c || timer) return
-  if (!out) {
-    out = c.createGain()
-    out.connect(c.destination)
-  }
-  out.gain.setValueAtTime(0.0001, c.currentTime)
-  out.gain.exponentialRampToValueAtTime(level() || 0.0001, c.currentTime + 1.5)
+  const o = busFor(c)
+  o.gain.setValueAtTime(0.0001, c.currentTime)
+  o.gain.exponentialRampToValueAtTime(level() || 0.0001, c.currentTime + 1.5)
   step = 0
   nextTime = 0
   timer = setInterval(schedule, 120)
 }
 
+/** Glide the music's gain to `v`, on whichever context it lives in. */
+function glide(v: number, tau: number, cancel = false) {
+  if (!out) return
+  const t = out.context.currentTime
+  if (cancel) out.gain.cancelScheduledValues(t)
+  out.gain.setTargetAtTime(v, t, tau)
+}
+
 function stopMusic() {
   if (timer) clearInterval(timer)
   timer = null
-  const c = audioContext()
-  if (c && out) {
-    out.gain.cancelScheduledValues(c.currentTime)
-    out.gain.setTargetAtTime(0.0001, c.currentTime, 0.2)
-  }
+  glide(0.0001, 0.2, true)
 }
 
 function sync() {
@@ -106,8 +120,7 @@ function sync() {
 
 onSpeaking((s) => {
   ducked = s
-  const c = audioContext()
-  if (c && out && timer) out.gain.setTargetAtTime(level() || 0.0001, c.currentTime, 0.15)
+  if (timer) glide(level() || 0.0001, 0.15)
 })
 
 /** Whether the current screen wants background music. */
@@ -119,13 +132,12 @@ export function setMusicWanted(v: boolean) {
 export function setMusicPrefs(p: { enabled?: boolean; volume?: number }) {
   if (p.enabled !== undefined) enabled = p.enabled
   if (p.volume !== undefined) volume = p.volume
-  const c = audioContext()
-  if (c && out && timer) out.gain.setTargetAtTime(level() || 0.0001, c.currentTime, 0.2)
+  if (timer) glide(level() || 0.0001, 0.2)
   sync()
 }
 
-// Audio only runs after a gesture; retry once the context is unlocked.
 if (typeof window !== 'undefined') {
+  // Audio only runs after a gesture; retry once the context is unlocked.
   window.addEventListener(
     'pointerdown',
     () => {
@@ -133,4 +145,6 @@ if (typeof window !== 'undefined') {
     },
     { capture: true, passive: true },
   )
+  // Played as media on iOS (see audio.ts), it could otherwise go on behind the lock screen.
+  document.addEventListener('visibilitychange', () => (document.hidden ? stopMusic() : sync()))
 }

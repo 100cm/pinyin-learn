@@ -14,6 +14,9 @@
  * puff of air (chi1 sounded like zhi1, te4 like de4, jiu4 like qiu4) and got
  * the consonant of another tone by the same speaker (scripts/fix-aspiration.py).
  * Narration clips come pre-trimmed.
+ *
+ * iPad/iPhone Safari can silently lose audio mid-game (screen lock, another app,
+ * the microphone); "context & unlocking" below brings it back on the next tap.
  */
 import { LETTER_MAP } from '../data/letters'
 import voiceManifest from '../data/voiceManifest.json'
@@ -73,17 +76,51 @@ export function setVoicePrefs(p: Partial<typeof prefs>) {
 }
 
 // ── context & unlocking ────────────────────────────────────────────────────
+//
+// iPad/iPhone Safari can lose sound mid-game without any error: after the
+// screen locks, another app takes the speaker or the microphone was used, the
+// AudioContext is left 'interrupted', or it says 'running' while its clock
+// stands still and everything "plays" in silence. So we keep an eye on that
+// clock. The next tap wakes a stalled context (suspend → resume) and, if it
+// still won't run, swaps in a new one. Decoded clips work in any context.
+
+type AudioCtor = typeof AudioContext
 
 let ctx: AudioContext | null = null
 let master: GainNode | null = null
 
+function audioCtor(): AudioCtor | undefined {
+  if (typeof window === 'undefined') return undefined
+  const w = window as unknown as { AudioContext?: AudioCtor; webkitAudioContext?: AudioCtor }
+  return w.AudioContext ?? w.webkitAudioContext
+}
+
+/**
+ * iOS 16.4+: play as media, so the audio session doesn't change under us (and isn't muted by
+ * the silent switch); while the microphone records, iOS has to choose ('auto').
+ */
+function setAudioSession(type: 'auto' | 'playback') {
+  const s = (navigator as unknown as { audioSession?: { type: string } }).audioSession
+  if (!s || s.type === type) return
+  try {
+    s.type = type
+  } catch {
+    // not supported
+  }
+}
+
 export function audioContext(): AudioContext | null {
-  if (ctx) return ctx
-  const w = window as unknown as { AudioContext?: typeof AudioContext; webkitAudioContext?: typeof AudioContext }
-  const AC = w.AudioContext ?? w.webkitAudioContext
+  if (ctx && ctx.state !== 'closed') return ctx
+  const AC = audioCtor()
   if (!AC) return null
-  ctx = new AC()
-  return ctx
+  setAudioSession(mic ? 'auto' : 'playback')
+  const c = new AC()
+  c.addEventListener('statechange', () => {
+    if (c === ctx) seen = null
+  })
+  ctx = c
+  master = null
+  return c
 }
 
 function voiceOut(): AudioNode | null {
@@ -96,51 +133,204 @@ function voiceOut(): AudioNode | null {
   return master
 }
 
-let primed = false
+/** The context clock when last checked; a clock that stood still while 'running' is `stalled`. */
+let seen: { wall: number; t: number } | null = null
+let stalled = false
+/** We were hidden (screen locked, another app): wake the context on the next tap to be safe. */
+let suspect = false
+/** A wake-up was tried and the clock hasn't been seen moving since. */
+let woke = false
+/** Replace the context on the next tap (waking didn't help, or the microphone was used). */
+let renew = false
+/** The recorder has the microphone: leave the audio session alone. */
+let mic = false
+let fixing: Promise<void> | null = null
+let lastFix = -Infinity
+let ttsPrimed = false
 
-/** Browsers only start audio inside a user gesture; call once at startup. */
+/** Waits for `p` (settled either way) but no longer than `ms`: WebKit sometimes never settles them. */
+const within = (p: Promise<unknown> | undefined, ms: number): Promise<void> =>
+  new Promise((resolve) => {
+    const timer = setTimeout(resolve, ms)
+    void Promise.resolve(p)
+      .catch(() => {})
+      .then(() => {
+        clearTimeout(timer)
+        resolve()
+      })
+  })
+
+function check(c: AudioContext) {
+  const wall = performance.now()
+  // A wake-up in progress: judge the clock only once it's done.
+  if (c.state !== 'running' || document.hidden || fixing) {
+    seen = null
+    return
+  }
+  if (!seen) {
+    seen = { wall, t: c.currentTime }
+    return
+  }
+  if (wall - seen.wall < 300) return
+  // A working clock keeps pace with the wall clock; a stalled one doesn't move at all.
+  const moving = c.currentTime - seen.t > ((wall - seen.wall) / 1000) * 0.5
+  seen = { wall, t: c.currentTime }
+  stalled = !moving
+  if (moving) suspect = woke = false
+  else if (woke) renew = true
+}
+
+/** Suspend, then resume: wakes iOS contexts left 'running' with a stalled clock. */
+function wake(c: AudioContext): Promise<void> {
+  if (fixing) return fixing
+  const now = performance.now()
+  if (now - lastFix < 2000) return Promise.resolve()
+  lastFix = now
+  woke = true
+  stalled = suspect = false
+  fixing = (async () => {
+    await within(c.suspend(), 1000)
+    await within(c.resume(), 1500)
+    seen = null
+  })().finally(() => {
+    fixing = null
+  })
+  return fixing
+}
+
+function resume(c: AudioContext): Promise<void> {
+  suspect = false
+  return within(c.resume(), 1500).then(() => {
+    // Still not running (iOS: "interrupted"): start over with a new context on the next tap.
+    if (c === ctx && c.state !== 'running' && !document.hidden && !mic) renew = true
+  })
+}
+
+/** A silent sound started inside a tap unlocks playback on iOS. */
+function prime(c: AudioContext) {
+  try {
+    const src = c.createBufferSource()
+    src.buffer = c.createBuffer(1, 1, 22050)
+    src.connect(c.destination)
+    src.start()
+  } catch {
+    // closed meanwhile
+  }
+}
+
+/** Swap in a new context; only inside a tap, where it may start right away. Speech carries on in it. */
+function replaceContext() {
+  renew = stalled = suspect = woke = false
+  seen = null
+  const old = ctx
+  ctx = null
+  master = null
+  try {
+    void old?.close().catch(() => {})
+  } catch {
+    // never mind
+  }
+  const c = audioContext()
+  if (!c) return
+  void resume(c)
+  prime(c)
+}
+
+function onTap(e: Event) {
+  if (mic) return
+  const c = audioContext()
+  if (!c) return
+  check(c)
+  // Audio may only start when a touch ends (or on a click or key), not when it begins.
+  if (e.type === 'pointerdown' && (e as PointerEvent).pointerType !== 'mouse') return
+  if (renew) replaceContext()
+  else if (c.state !== 'running') {
+    void resume(c)
+    prime(c)
+  } else if (stalled || suspect) void wake(c)
+  if (ttsPrimed || !('speechSynthesis' in window)) return
+  ttsPrimed = true
+  const u = new SpeechSynthesisUtterance(' ')
+  u.volume = 0
+  speechSynthesis.speak(u)
+  pickVoice()
+}
+
+/** Browsers only start audio inside a user gesture, and iOS may lose it later; call once at startup. */
 export function installAudioUnlock() {
-  const handler = () => {
-    const c = audioContext()
-    if (c && c.state !== 'running') void c.resume().catch(() => {})
-    if (primed) return
-    primed = true
-    if (c) {
-      const src = c.createBufferSource()
-      src.buffer = c.createBuffer(1, 1, 22050)
-      src.connect(c.destination)
-      src.start()
-    }
-    if ('speechSynthesis' in window) {
-      const u = new SpeechSynthesisUtterance(' ')
-      u.volume = 0
-      speechSynthesis.speak(u)
-      pickVoice()
-    }
+  for (const ev of ['pointerdown', 'touchend', 'click', 'keydown']) {
+    window.addEventListener(ev, onTap, { capture: true, passive: true })
   }
-  for (const ev of ['pointerdown', 'touchend', 'keydown']) {
-    window.addEventListener(ev, handler, { capture: true, passive: true })
+  const away = () => {
+    suspect = true
+    seen = null
   }
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) away()
+    else seen = null
+  })
+  window.addEventListener('pagehide', away)
+  window.addEventListener('pageshow', (e) => {
+    seen = null
+    if ((e as PageTransitionEvent).persisted) suspect = true
+  })
+  setInterval(() => {
+    if (ctx && !mic) check(ctx)
+  }, 1000)
+}
+
+/** The recorder is about to open the microphone. */
+export function micStarting() {
+  mic = true
+  setAudioSession('auto')
+}
+
+/** The microphone is released: playback again, on a fresh context from the next tap (iOS keeps it quiet otherwise). */
+export function micStopped() {
+  if (!mic) return
+  mic = false
+  setAudioSession('playback')
+  renew = true
+}
+
+/** Before speech: get the context running. Away from a tap iOS may refuse; the next tap retries. */
+function ready(): Promise<void> {
+  const c = audioContext()
+  if (!c || mic) return Promise.resolve()
+  if (fixing) return within(fixing, 2500)
+  if (c.state !== 'running') return within(c.resume(), 1500)
+  check(c)
+  return stalled ? within(wake(c), 2500) : Promise.resolve()
 }
 
 // ── loading & trimming ─────────────────────────────────────────────────────
 
-const clips = new Map<string, Promise<Clip | null>>()
+/** Decoded clips by key, least recently used first. Kept to ~40 MB: iPads give a tab little memory. */
+const clips = new Map<string, { p: Promise<Clip | null>; bytes: number }>()
+const CACHE_BYTES = 40e6
+let cachedBytes = 0
 
 async function decode(url: string): Promise<AudioBuffer | null> {
-  const c = audioContext()
-  if (!c) return null
+  if (!audioContext()) return null
+  // A download or decode that stalls would otherwise hold up this clip for good.
+  const abort = new AbortController()
+  const timer = setTimeout(() => abort.abort(), 15000)
   try {
-    const res = await fetch(url)
+    const res = await fetch(url, { signal: abort.signal })
     if (!res.ok) return null
     const data = await res.arrayBuffer()
+    const c = audioContext()
+    if (!c) return null
     // Callback form for older Safari.
     return await new Promise<AudioBuffer>((resolve, reject) => {
+      abort.signal.addEventListener('abort', reject)
       const p = c.decodeAudioData(data, resolve, reject)
       if (p && typeof p.catch === 'function') p.catch(reject)
     })
   } catch {
     return null
+  } finally {
+    clearTimeout(timer)
   }
 }
 
@@ -209,19 +399,35 @@ export function speechBounds(data: Float32Array, rate: number, onset: boolean): 
 
 function loadClip(url: string, onset = false, whole = false): Promise<Clip | null> {
   const key = onset ? `${url}#onset` : url
-  let p = clips.get(key)
-  if (!p) {
-    p = decode(url).then((buf) => {
-      if (!buf) return null
-      if (whole) return { buf, start: 0, end: buf.duration, fadeIn: 0.004 }
-      const { start, end } = speechBounds(buf.getChannelData(0), buf.sampleRate, onset)
-      return { buf, start, end, fadeIn: onset ? 0.015 : 0.004 }
-    })
-    clips.set(key, p)
-    void p.then((r) => {
-      if (!r) clips.delete(key)
-    })
+  const hit = clips.get(key)
+  if (hit) {
+    clips.delete(key)
+    clips.set(key, hit)
+    return hit.p
   }
+  const p = decode(url).then((buf) => {
+    if (!buf) return null
+    if (whole) return { buf, start: 0, end: buf.duration, fadeIn: 0.004 }
+    const { start, end } = speechBounds(buf.getChannelData(0), buf.sampleRate, onset)
+    return { buf, start, end, fadeIn: onset ? 0.015 : 0.004 }
+  })
+  const entry = { p, bytes: 0 }
+  clips.set(key, entry)
+  void p.then((r) => {
+    if (clips.get(key) !== entry) return
+    if (!r) {
+      clips.delete(key)
+      return
+    }
+    entry.bytes = r.buf.length * r.buf.numberOfChannels * 4
+    cachedBytes += entry.bytes
+    for (const [k, e] of clips) {
+      if (cachedBytes <= CACHE_BYTES) break
+      if (k === key || !e.bytes) continue
+      clips.delete(k)
+      cachedBytes -= e.bytes
+    }
+  })
   return p
 }
 
@@ -393,18 +599,19 @@ export function stopSpeech() {
   setSpeaking(false)
 }
 
-const sleep = (s: number) => new Promise((r) => setTimeout(r, s * 1000))
+const sleep = (s: number) => new Promise<void>((r) => setTimeout(r, s * 1000))
 
 function playClip(clip: Clip, seg: ClipSeg): Promise<void> {
   const c = audioContext()
   const out = voiceOut()
-  if (!c || !out) return Promise.resolve()
+  const dur = Math.max(0.05, (clip.end - clip.start) * (seg.keep ?? 1))
+  // Nothing can be heard now, and queued sounds would all burst out once it runs again: just keep the pace.
+  if (!c || !out || c.state !== 'running') return sleep(dur)
   return new Promise((resolve) => {
     const src = c.createBufferSource()
     src.buffer = clip.buf
     const g = c.createGain()
     const vol = (seg.gain ?? 1) * prefs.volume
-    const dur = Math.max(0.05, (clip.end - clip.start) * (seg.keep ?? 1))
     const t0 = c.currentTime + 0.02
     g.gain.setValueAtTime(0, t0)
     g.gain.linearRampToValueAtTime(vol, t0 + clip.fadeIn)
@@ -422,7 +629,25 @@ function playClip(clip: Clip, seg: ClipSeg): Promise<void> {
       resolve()
     }
     src.onended = finish
-    const timer = setTimeout(finish, (dur + 0.4) * 1000)
+    let last = c.currentTime
+    const watch = (s: number) =>
+      setTimeout(() => {
+        const now = c.currentTime
+        // Started late but playing: let it finish.
+        if (c.state === 'running' && now - last > 0.1 && now < t0 + dur) {
+          last = now
+          timer = watch(t0 + dur - now + 0.25)
+          return
+        }
+        // The clock stood still: don't let it play later, over other sounds.
+        try {
+          src.stop()
+        } catch {
+          // not started
+        }
+        finish()
+      }, s * 1000)
+    let timer = watch(dur + 0.4)
     src.start(t0, clip.start, dur)
   })
 }
@@ -436,14 +661,16 @@ export async function speak(markup: string): Promise<boolean> {
   const my = token
   const segs = parseSpeech(markup)
   if (!segs.length) return true
-  const c = audioContext()
-  if (c && c.state === 'suspended') void c.resume().catch(() => {})
   setSpeaking(true)
   const loads = segs.map((s) => (s.t === 'clip' ? loadClip(s.url, s.onset, s.whole) : null))
+  if (loads.some(Boolean)) await ready()
+  if (my !== token) return false
   for (let i = 0; i < segs.length; i++) {
     const s = segs[i]
     if (s.t === 'clip') {
       const clip = await loads[i]
+      // A tap may be waking the audio right now.
+      if (fixing) await within(fixing, 2500)
       if (my !== token) return false
       if (clip) await playClip(clip, s)
     } else {

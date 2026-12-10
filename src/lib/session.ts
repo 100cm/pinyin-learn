@@ -31,6 +31,8 @@ interface State {
   chosen: string | null
   combo: number
   phase: Phase
+  /** The child listened before answering (读一读 questions), which counts like a first miss. */
+  heard: boolean
 }
 
 export interface SessionResult {
@@ -51,6 +53,7 @@ const fresh = (qs: Question[]): State => ({
   chosen: null,
   combo: 0,
   phase: qs.length ? 'ask' : 'done',
+  heard: false,
 })
 
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms))
@@ -60,6 +63,16 @@ function retryCopy(q: Question): Question {
   const options = q.kind === 'listen-tone' ? q.options : [...q.options].sort(() => Math.random() - 0.5)
   return { ...q, uid: `${q.uid}#again`, options }
 }
+
+/** Bring the current question back a little later (game mode). */
+function withRetry(s: State): Slot[] {
+  const queue = [...s.queue]
+  queue.splice(Math.min(queue.length, s.idx + 3), 0, { q: retryCopy(s.queue[s.idx].q), again: true })
+  return queue
+}
+
+/** Reading questions: hearing the word or sentence before answering gives the answer away. */
+const isReading = (q: Question) => q.kind === 'word-pic' || q.kind === 'story'
 
 export function useSession(questions: Question[], mode: SessionMode, onDone: (r: SessionResult) => void) {
   const [st, setSt] = useState(() => fresh(questions))
@@ -131,7 +144,7 @@ export function useSession(questions: Question[], mode: SessionMode, onDone: (r:
 
   const pick = (key: string) => {
     if (!slot || !q || st.phase !== 'ask' || st.wrong.includes(key)) return
-    const first = st.wrong.length === 0 && !slot.again
+    const first = st.wrong.length === 0 && !slot.again && !st.heard
     const correct = key === q.answer
     const combo = correct ? st.combo + 1 : 0
     const r = act((p, fx) => applyAnswer(p, fx, { keys: q.keys, correct, first, combo }))
@@ -152,11 +165,23 @@ export function useSession(questions: Question[], mode: SessionMode, onDone: (r:
       void speak(q.after)
       return
     }
-    const queue = [...st.queue]
-    if (first) queue.splice(Math.min(queue.length, st.idx + 3), 0, { q: retryCopy(q), again: true })
-    setSt({ ...st, queue, wrong: [...st.wrong, key], combo })
+    setSt({ ...st, queue: first ? withRetry(st) : st.queue, wrong: [...st.wrong, key], combo })
     const hint = q.kind === 'word-pic' ? `{w:${q.answer}}` : q.say
     if (hint) setTimeout(() => void speak(hint), 350)
+  }
+
+  /**
+   * The child asks to hear a reading question before answering. Like a first miss: no coin, the
+   * SRS learns it isn't known yet, and in game mode it comes back later to read alone.
+   */
+  const listen = () => {
+    if (!slot || !q || st.phase !== 'ask' || st.heard || !isReading(q)) return
+    const first = st.wrong.length === 0 && !slot.again
+    if (first) {
+      act((p, fx) => applyAnswer(p, fx, { keys: q.keys, correct: false, first: true, combo: 0 }))
+      stats.current.missed.push(...q.keys)
+    }
+    setSt({ ...st, queue: first && mode === 'game' ? withRetry(st) : st.queue, heard: true, combo: 0 })
   }
 
   const next = () => {
@@ -165,7 +190,8 @@ export function useSession(questions: Question[], mode: SessionMode, onDone: (r:
 
   const replay = () => {
     if (!q) return
-    if (q.kind === 'word-pic') void speak(st.wrong.length || st.phase !== 'ask' ? `{w:${q.answer}}` : q.prompt)
+    if (isReading(q) && st.phase === 'ask' && !st.wrong.length && !st.heard) void speak(q.prompt)
+    else if (q.kind === 'word-pic') void speak(`{w:${q.answer}}`)
     else if (q.say) void speak(q.say)
     else void speak(q.prompt)
   }
@@ -177,12 +203,14 @@ export function useSession(questions: Question[], mode: SessionMode, onDone: (r:
     chosen: st.chosen,
     combo: st.combo,
     again: !!slot?.again,
+    heard: st.heard,
     /** Questions finished so far and the (possibly grown) total. */
     value: st.idx + (st.phase === 'right' || st.phase === 'reveal' ? 1 : 0),
     max: st.queue.length,
     pick,
     next,
     replay,
+    listen,
   }
 }
 
@@ -190,6 +218,6 @@ export type Session = ReturnType<typeof useSession>
 
 function advance(s: State): State {
   if (s.phase === 'done') return s
-  if (s.idx + 1 >= s.queue.length) return { ...s, phase: 'done', wrong: [], chosen: null }
-  return { ...s, idx: s.idx + 1, wrong: [], chosen: null, phase: 'ask' }
+  if (s.idx + 1 >= s.queue.length) return { ...s, phase: 'done', wrong: [], chosen: null, heard: false }
+  return { ...s, idx: s.idx + 1, wrong: [], chosen: null, phase: 'ask', heard: false }
 }
