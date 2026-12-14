@@ -1,11 +1,11 @@
 Third-party material in 拼音地铁 Pinyin Metro
 =============================================
 
-Pinyin recordings (audio/s, audio/w)
-  audio-cmn by Hugo Lopez, Chen Wang, Yue Tan (Shtooka) – CC BY-SA 4.0.
+Word recordings (audio/w)
+  audio-cmn by Hugo Lopez, Yue Tan (Shtooka) – CC BY-SA 4.0.
   See audio/LICENSE.txt.
 
-Narrator voice (audio/v, audio/vw)
+Syllables and narrator voice (audio/py, audio/v, audio/vw)
   Generated for this project with MiniMax speech synthesis (minimax-speech-2.8-turbo).
 
 Pinyin font
