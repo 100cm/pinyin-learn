@@ -114,16 +114,17 @@ BORROW = {'cei': 'zei'}  # the voice tends to split cei in two: zei's vowel unde
 
 INITIALS = ('zh', 'ch', 'sh', 'b', 'p', 'm', 'f', 'd', 't', 'n', 'l', 'g', 'k', 'h', 'j', 'q', 'x', 'r', 'z', 'c', 's')
 # Time from the first loud sound to the voicing of the vowel, in seconds: (least, most).
+# The ranges of a pair (zh–ch, b–p …) are kept well apart so that two takes can't meet in the middle.
 PUFF = {
     **dict.fromkeys(('b', 'd', 'g'), (0.0, 0.040)),
-    **dict.fromkeys(('z', 'zh', 'j'), (0.0, 0.085)),
+    **dict.fromkeys(('z', 'zh', 'j'), (0.0, 0.065)),
     **dict.fromkeys(('p', 't', 'k'), (0.060, 0.30)),
-    **dict.fromkeys(('c', 'ch', 'q'), (0.090, 0.30)),
+    **dict.fromkeys(('c', 'ch', 'q'), (0.095, 0.30)),
 }
 # What a repair aims for.
 PUFF_FIX = {
     **dict.fromkeys(('b', 'd', 'g'), 0.025),
-    **dict.fromkeys(('z', 'zh', 'j'), 0.060),
+    **dict.fromkeys(('z', 'zh', 'j'), 0.045),
     **dict.fromkeys(('p', 't', 'k'), 0.075),
     **dict.fromkeys(('c', 'ch', 'q'), 0.115),
 }
