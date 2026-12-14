@@ -6,7 +6,7 @@
 
 - 纯静态网站：不需要服务器、不用注册，学习记录保存在本机浏览器里。
 - 适合平板、手机和电脑，可以“添加到主屏幕”离线使用（PWA）。
-- 拼音的读音都是**真人普通话录音**；题目、提示和讲解由“熊猫站长”用自然的配音读出来，不认字也能自己玩。
+- 拼音读音、题目、提示和讲解都由“熊猫站长”的声音读出来（提前用 AI 语音生成好，每个音节都自动检查过声调和送气），不认字也能自己玩。
 
 ## 学习内容
 
@@ -61,10 +61,15 @@
 
 ## 声音是怎么做的
 
-- **拼音读音**（`public/audio/s`、`public/audio/w`）：真人普通话录音，来自 audio-cmn。字母、音节的读音始终用真人录音。
-  - 例外：o 的四个声调用 `public/audio/s-edit` 里重新剪辑的版本。原录音的 o 会滑向 u，听起来像 ou。`scripts/remake-o.py` 取同一位录音人在 guō 里稳定的 o，按她 ā á ǎ à 的音高、长短和轻重重新合成。运行这个脚本需要 Python 的 `praat-parselmouth`、`numpy` 和 ffmpeg。
-  - 另有 76 个音节也用 `s-edit` 里修过的版本。其中 72 个原录音里 p t k q c ch 后面那口气太短，chī 听起来像 zhī，tè 像 dè；4 个反过来多送了气（gǎo jiōng jiù zhàn），jiù 听起来像 qiù。`scripts/fix-aspiration.py` 保留原录音的韵母和声调，只把声母换成同一位录音人在别的声调里读清楚的那个，并按她平时的轻重对齐（依赖同上）。
-  - 播放前会裁掉录音前后的静音。f、h、s、x 和送气的气流很轻，以前会被当成静音剪掉一截，现在会保留。
+- **拼音读音**（`public/audio/py`）：全部 415 个音节的四个声调（1660 个），用配音同一个 MiniMax 声音、稍微放慢读，由 `scripts/gen-syllables.py` 提前生成。每个音节读一个这个音的字，并用发音词典锁定读音（如 `吃/(chi1)`），生成后自动测量，不合格就换字重读：
+  - 声调：用 Praat 测音高曲线，一声要高而平，二声上扬，三声先降后升（拐弯要靠后，尾音不能翘得比开头高太多，不然听起来像二声），四声从高处降下；
+  - 送气：p t k q c ch 后面要有一口明显的气，b d g j z zh 后面不能有（不然 chī 听起来像 zhī、tè 像 dè）；
+  - 没有多余的声音：ā ē 这类音节前面不能冒出辅音，后面不能拖出别的音，也不能读成两截（比如 jīng 读成 jī-īng）。
+  - 重读 8 次还不合格的，先换上同一声母、读得好的音节的辅音，不行再用 Praat 把送气调到正常长度；声调不对的修成标准声调（记录里标 `fix`）。cei 这个音节声音总爱读成两截，用 zei 的韵母配上 c 拼成（标 `borrow`）。o 的四个声调单独合成：从一段读得稳定的"喔"（`scripts/o-source.mp3`）里取不变的 o，配上 ā á ǎ à 的长短和轻重以及标准声调，不会滑成 ou 或 wo。
+  - 每个音节读的是哪个字、怎么做的、测量结果，都记录在 `scripts/syllable-index.json`。
+  - 字母按课本的呼读音读：b p m f 读 bō pō mō fō，d t n l 读 dē tē nē lē，r 读 rī，er 读 ēr。
+  - 播放前会裁掉录音前后的静音。f、h、s、x 和送气的气流很轻，不会被当成静音剪掉。
+- **词语录音**（`public/audio/w`）：一部分多音节词语用 audio-cmn 的真人录音。
 - **配音讲解**（`public/audio/v`）和**多音节词语**（`public/audio/vw`）：用 MiniMax 语音合成（`minimax-speech-2.8-turbo`）**提前生成**好的 mp3，随网站一起发布。网页运行时不调用任何接口，也不需要密钥。
 - 所有要读出来的句子都登记在 `src/voice/catalog.ts`。新增或修改了题目、提示、引导的文字后，运行 `npm run voice` 补齐配音（需要 MiniMax 密钥，见下文）。单元测试会检查每一句都有对应的录音。
 - 万一某句缺少配音，会临时改用设备自带的语音合成朗读。
@@ -93,7 +98,10 @@ npm run e2e        # 端到端冒烟测试（Playwright，平板和手机两种�
 - `npm run pics`：把代码里用到的图画（Fluent Emoji 3D）转成 `public/pic/*.webp`。
 - `npm run ui-icons`：生成界面图标（Phosphor Icons），`dev` 和 `build` 会自动运行。
 - `npm run icons`：从内置 SVG 重新生成 `public/` 下的 PWA 图标。
-- `npm run fetch-audio`：从 audio-cmn 重新下载录音到 `public/audio/`，并生成 `src/data/audioManifest.json`。
+- `npm run syllables`：生成缺少的拼音音节读音（需要 MiniMax 密钥，以及 Python 3 的 `praat-parselmouth numpy pypinyin jieba` 和 ffmpeg）。
+  - `npm run syllables -- --check`：重新测量全部音节文件，不需要密钥。
+  - `npm run syllables -- --redo chi1 zhi1`：重新生成指定音节（比如觉得某个读得不对）。
+- `npm run fetch-audio`：从 audio-cmn 重新下载词语录音到 `public/audio/w`，并更新 `src/data/audioManifest.json` 里的词语列表。
 
 ### 目录结构
 
@@ -113,7 +121,7 @@ src/
 scripts/       录音下载、配音生成、图画和图标生成
 tests/         单元测试
 e2e/           端到端测试
-public/audio/  真人录音和配音（约 31 MB，用到时才下载）
+public/audio/  拼音读音、词语录音和配音（约 24 MB，用到时才下载）
 public/pic/    图画（webp，约 2 MB）
 ```
 
@@ -134,8 +142,8 @@ public/pic/    图画（webp，约 2 MB）
 
 完整的第三方许可见 [`public/THIRD-PARTY-NOTICES.txt`](public/THIRD-PARTY-NOTICES.txt)。
 
-- 拼音和词语录音来自 [audio-cmn](https://github.com/hugolpz/audio-cmn) 项目（音节：Chen Wang；词语：Yue Tan / Shtooka；整理：Hugo Lopez），使用 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 协议，详见 `public/audio/LICENSE.txt`。
-- 配音讲解由 [MiniMax](https://www.minimaxi.com/) 语音合成生成。
+- 部分词语录音来自 [audio-cmn](https://github.com/hugolpz/audio-cmn) 项目（Yue Tan / Shtooka；整理：Hugo Lopez），使用 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 协议，详见 `public/audio/LICENSE.txt`。
+- 拼音读音和配音讲解由 [MiniMax](https://www.minimaxi.com/) 语音合成生成。
 - 图画来自 Microsoft [Fluent Emoji](https://github.com/microsoft/fluentui-emoji)（3D 风格，经 [@lobehub/fluent-emoji-3d](https://www.npmjs.com/package/@lobehub/fluent-emoji-3d)），MIT 许可。
 - 界面图标来自 [Phosphor Icons](https://phosphoricons.com/)，MIT 许可。
 - 拼音字体 [Andika](https://software.sil.org/andika/) 来自 SIL，使用 SIL Open Font License 1.1。

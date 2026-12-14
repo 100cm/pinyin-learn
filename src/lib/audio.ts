@@ -6,14 +6,13 @@
  * `npm run voice`. A sentence without a clip falls back to the device's Chinese
  * voice (the game never depends on it: everything spoken is also shown on screen).
  *
- * Recordings carry ~0.3 s of silence on each side, which we trim so blending
+ * Syllable clips (audio/py) are made by scripts/gen-syllables.py in the
+ * narrator's voice; every one passed an automatic check of its tone, of the
+ * puff of air after p t k q c ch (and its absence after b d g j z zh) and of
+ * stray sounds. They carry a little silence, which we trim so blending
  * (b — ā — bā) sounds connected; the trim keeps the quiet hiss of f, h, s, x
  * and of aspiration. The 'ong' sound is taken from hong1 with the aspirated h
- * cut off at the voicing onset. Clips in audio/s-edit are fixed copies: o1–o4
- * slid into u and sounded like "ou" (scripts/remake-o.py); 76 had the wrong
- * puff of air (chi1 sounded like zhi1, te4 like de4, jiu4 like qiu4) and got
- * the consonant of another tone by the same speaker (scripts/fix-aspiration.py).
- * Narration clips come pre-trimmed.
+ * cut off at the voicing onset. Narration clips come pre-trimmed.
  *
  * iPad/iPhone Safari can silently lose audio mid-game (screen lock, another app,
  * the microphone); "context & unlocking" below brings it back on the next tap.
@@ -25,18 +24,7 @@ import { baseOf, makeId, toneOf, type Tone } from './pinyin'
 import { isNarratedWord, splitMarkup, voiceKey } from './speech'
 
 const BASE = import.meta.env.BASE_URL
-// A new folder rather than overwriting, so players don't keep the cached originals.
-const EDITED: ReadonlySet<string> = new Set(
-  `o1 o2 o3 o4
-   pa1 pa2 pai1 pang1 pang3 pao1 pen2 peng1 peng4 piao1 pin1 ping1 pou2
-   ta2 te4 ti4 tian2 tiao1 tiao4 tie2 tie3 tong1 tuan3 tun4
-   ka1 ka3 kai1 kai2 kan1 kang1 kang4 kao1 kong1 kou2 kou4 kua4 kuai2 kuang1 kuang4 kuo4
-   qia1 qiang2 qiang3 qiao2 qiao3 qin1 qiong2 qiong3 qu3 quan1 quan2 quan3 que1 qun1
-   chai3 che3 che4 chi1 chi4 chong1 chong3 chou1 chuan2 chun3
-   can1 cao2 ceng1 ceng2 ceng3 ceng4 cui2 cun3
-   gao3 jiong1 jiu4 zhan4`.split(/\s+/),
-)
-export const syllableUrl = (id: string) => `${BASE}audio/${EDITED.has(id) ? 's-edit' : 's'}/${id}.mp3`
+export const syllableUrl = (id: string) => `${BASE}audio/py/${id}.mp3`
 export const wordUrl = (id: string) => `${BASE}audio/w/${id}.mp3`
 export const narrationUrl = (key: string) => `${BASE}audio/v/${key}.mp3`
 export const narratedWordUrl = (id: string) => `${BASE}audio/vw/${id}.mp3`

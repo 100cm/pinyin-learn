@@ -496,7 +496,7 @@ function SettingsPanel({ p }: { p: Profile }) {
 
       <section className="card">
         <h3>声音</h3>
-        <Toggle label="朗读题目和提示" desc="用配音老师的声音读出题目要求和提示。拼音读音都是真人录音，不受影响。" value={s.tts} onChange={(v) => set('tts', v)} />
+        <Toggle label="朗读题目和提示" desc="用配音老师的声音读出题目要求和提示。拼音和词语的读音不受影响。" value={s.tts} onChange={(v) => set('tts', v)} />
         <Toggle label="音效" value={s.sfx} onChange={(v) => set('sfx', v)} />
         <Toggle label="背景音乐" value={s.music} onChange={(v) => set('music', v)} />
       </section>
@@ -756,8 +756,8 @@ function Guide() {
       </G>
       <G emoji="🔊" title="标准读音">
         <p>
-          拼音字母和音节的读音都是真人录音（普通话，来自 audio-cmn 开源项目），可以放心跟读。题目要求、提示语和词语由 MiniMax
-          语音合成配音；题目和提示的朗读可以在「设置」里关掉。
+          拼音字母和音节的读音由 MiniMax 语音合成，每个音节都自动检查过声调、送气（如 chī 和 zhī 的区别），不合格的重新生成，可以放心跟读。字母按课本的呼读音读（b
+          读 bō，d 读 dē）。题目要求、提示语和词语也由同一个声音配音；题目和提示的朗读可以在「设置」里关掉。
         </p>
       </G>
       <G emoji="👨‍👩‍👧" title="家长可以这样帮忙">

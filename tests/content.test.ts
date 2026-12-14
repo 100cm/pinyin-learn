@@ -1,10 +1,10 @@
-import { existsSync, readdirSync } from 'node:fs'
+import { readdirSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { LETTERS, LETTER_MAP } from '../src/data/letters'
 import { QUIZ_LENGTH, STATIONS, TIPS } from '../src/data/stations'
 import { hasGlyphs } from '../src/data/strokes'
 import { SENTENCES, VOCAB, sentenceTokens } from '../src/data/vocab'
-import { parseSpeech, speechBounds, syllableUrl } from '../src/lib/audio'
+import { parseSpeech, speechBounds } from '../src/lib/audio'
 import {
   SYLLABLE_SET,
   baseStation,
@@ -56,21 +56,18 @@ describe('letters', () => {
     }
   })
 
-  it('o plays the steady-o re-edits, not the recordings that slide into u', () => {
-    const urls = ['[o]', '{o1}', '{o2}', '{o3}', '{o4}', '{ou1}'].map((m) => {
-      const [seg] = parseSpeech(m)
-      return seg?.t === 'clip' ? seg.url.replace(/^.*audio\//, '') : null
-    })
-    expect(urls).toEqual(['s-edit/o1.mp3', 's-edit/o1.mp3', 's-edit/o2.mp3', 's-edit/o3.mp3', 's-edit/o4.mp3', 's/ou1.mp3'])
-    for (const url of urls) expect(existsSync(new URL(`../public/audio/${url}`, import.meta.url)), url!).toBe(true)
+  it('are said the way the textbook calls them (呼读音, first tone: bō dē rī ēr)', () => {
+    for (const l of LETTERS) expect(toneOf(l.sound), `${l.id} sound ${l.sound}`).toBe(1)
   })
 })
 
 describe('recordings', () => {
-  it('play every fixed copy in audio/s-edit, and only those', () => {
-    const files = readdirSync(new URL('../public/audio/s-edit/', import.meta.url)).map((f) => f.replace(/\.mp3$/, ''))
-    const routed = [...SYLLABLE_SET].filter((id) => syllableUrl(id).includes('/s-edit/'))
-    expect(routed.sort()).toEqual(files.sort())
+  it('exist for all four tones of every syllable, one file each in audio/py', () => {
+    const files = readdirSync(new URL('../public/audio/py/', import.meta.url)).map((f) => f.replace(/\.mp3$/, ''))
+    expect(files.sort()).toEqual([...SYLLABLE_SET].sort())
+    for (const id of SYLLABLE_SET) expect(expandBase(baseOf(id)), id).toHaveLength(4)
+    const [seg] = parseSpeech('[o]')
+    expect(seg?.t === 'clip' && seg.url).toMatch(/audio\/py\/o1\.mp3$/)
   })
 
   it('keep the quiet hiss before a vowel when trimmed, but not a click in the silence', () => {

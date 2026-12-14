@@ -20,7 +20,7 @@ export function About() {
           <Pic e="🚇" /> 拼音地铁
         </h3>
         <p>
-          为上海一年级小朋友设计的拼音学习游戏。跟着统编版语文一年级上册的顺序，坐着地铁一站一站学会全部声母、韵母和整体认读音节。有真人发音、儿歌口诀、小游戏、成就徽章和可以养大的宠物，还有针对上海小朋友的平翘舌、前后鼻音、n/l 特训。
+          为上海一年级小朋友设计的拼音学习游戏。跟着统编版语文一年级上册的顺序，坐着地铁一站一站学会全部声母、韵母和整体认读音节。有标准发音、儿歌口诀、小游戏、成就徽章和可以养大的宠物，还有针对上海小朋友的平翘舌、前后鼻音、n/l 特训。
         </p>
       </section>
       <section className="card about">
@@ -40,11 +40,11 @@ export function About() {
         </h3>
         <ul>
           <li>
-            拼音和词语录音来自{' '}
+            部分词语录音来自{' '}
             <a href="https://github.com/hugolpz/audio-cmn" target="_blank" rel="noreferrer">
               audio-cmn
             </a>{' '}
-            项目（音节：Chen Wang；词语：Yue Tan / Shtooka；整理：Hugo Lopez），使用{' '}
+            项目（Yue Tan / Shtooka；整理：Hugo Lopez），使用{' '}
             <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">
               CC BY-SA 4.0
             </a>{' '}
@@ -65,7 +65,7 @@ export function About() {
             </a>
             （MIT 许可）。
           </li>
-          <li>配音：MiniMax 语音合成（提示语和词语）；拼音读音为真人录音。</li>
+          <li>配音：MiniMax 语音合成（拼音读音、提示语和词语）。</li>
         </ul>
       </section>
       <section className="card about">

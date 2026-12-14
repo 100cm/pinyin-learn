@@ -14,6 +14,7 @@
     "fetch-audio": "tsx scripts/fetch-audio.ts",
     "icons": "tsx scripts/make-icons.ts",
     "pics": "tsx scripts/pics.ts",
+    "syllables": "python3 scripts/gen-syllables.py",
     "ui-icons": "tsx scripts/ui-icons.ts",
     "voice": "tsx scripts/gen-voice.ts"
   },
